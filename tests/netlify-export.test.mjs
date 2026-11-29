@@ -60,7 +60,7 @@ test("exports every portfolio route as standalone Netlify HTML", async () => {
       assert.ok(jsonLd["@graph"].some((node) => node["@type"] === "ProfilePage"));
       assert.equal(
         jsonLd["@graph"].filter((node) => node["@type"] === "CreativeWork").length,
-        4,
+        3,
       );
     } else {
       assert.equal(
@@ -75,7 +75,7 @@ test("keeps page metadata in <head> on every exported page", async () => {
   // Static pages ship without runtime JavaScript, so metadata streamed into
   // <body> would never be hoisted for crawlers or link-preview scrapers.
   const htmlFiles = await exportedFiles(".html");
-  assert.ok(htmlFiles.length >= 7);
+  assert.equal(htmlFiles.length, pages.length + 1);
   for (const file of htmlFiles) {
     const html = await readFile(file, "utf8");
     const head = html.slice(0, html.search(/<\/head>/i));
@@ -132,9 +132,8 @@ test("exports crawl files for every canonical route", async () => {
     robots,
     /Sitemap: https:\/\/work\.prestonwimberly\.com\/sitemap\.xml/,
   );
-  for (const [, , canonicalUrl] of pages) {
-    assert.ok(sitemap.includes(`<loc>${canonicalUrl}</loc>`));
-  }
+  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+  assert.deepEqual(locations.sort(), pages.map(([, , url]) => url).sort());
 });
 
 test("every case-study project has a matching exported route and sitemap entry", async () => {

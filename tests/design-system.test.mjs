@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const css = (await Promise.all(["globals", "case-studies", "memoir"].map(name =>
+const css = (await Promise.all(["globals", "case-studies"].map(name =>
   readFile(new URL(`../app/${name}.css`, import.meta.url), "utf8")
 ))).join("\n");
 

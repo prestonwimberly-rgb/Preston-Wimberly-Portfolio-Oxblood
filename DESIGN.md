@@ -91,8 +91,8 @@ components:
 # Design System: Preston Wimberly Portfolio
 
 This file records the Prairie Airframe system as it is implemented in
-`app/globals.css`, `app/case-studies.css`, and `app/memoir.css` on November 23,
-2026. Tokens above are normative. The reasoning and dated decisions behind them
+`app/globals.css` and `app/case-studies.css`. Tokens above are normative.
+The reasoning and dated decisions behind them
 live in [docs/design-direction.md](docs/design-direction.md); when the two
 disagree, check the CSS and update whichever file is stale.
 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) records the superseded Oxblood direction.
@@ -101,8 +101,8 @@ disagree, check the CSS and update whichever file is stale.
 
 **Creative North Star: "Warm Object, Cool Frame"**
 
-The work is the warm object: documentary photographs of hay, guitars, stages,
-and manuscript pages, with captions that name the place, date, and credit. The
+The work is the warm object: documentary photographs of hay, guitars, and
+stages, with captions that name the place, date, and credit. The
 frame is cool and exact: Prairie Bone paper, Instrument Black ink, fine
 Aluminum rules, square edges, and an 8px rhythm. The governing tension is
 warmth without sentimentality, precision without sterility, history without
@@ -153,11 +153,11 @@ as a measured signal.
   field, image backgrounds, and the footer. AAA on Prairie Bone.
 - **Walnut** (#4b382c): secondary ink for caption credits, metadata lines, and
   list separators. AAA on Prairie Bone, AA on Airframe Aluminum.
-- **Airframe Aluminum** (#a7a8a3): rules, dividers, the gap between manuscript
-  pages, and the writing-row hover fill. Also secondary caption text on
+- **Airframe Aluminum** (#a7a8a3): rules, dividers, and the writing-row hover
+  fill. Also secondary caption text on
   Instrument Black, where it meets AA.
 - **White** (#ffffff): text on Aviation Blue, Instrument Black, and Wright
-  Brick; manuscript page fill.
+  Brick.
 
 ### Named Rules
 **The Measured Signal Rule.** Wright Brick marks; it never fills. Use it for a
@@ -189,8 +189,7 @@ human voice and consequence. Self-hosted through Fontsource: Archivo 400, 500,
   use their own display sizes. Case-study section headings use `--text-h2`
   (clamp(2rem, 1.45rem + 2.2vw, 4.1rem), at 1.1).
 - **Title** (Archivo 600, clamp(2.3rem, 3.6vw, 3.25rem), 1.04): homepage
-  project titles, capped near 52px. Sandpaper's title switches to Newsreader
-  400 to match the manuscript.
+  project titles, capped near 52px.
 - **Body** (Newsreader 400, 17px base, 1.6): reading text, held to a 46rem
   measure. Project premises and proof paragraphs share the fluid body size.
 - **Label** (Archivo 700, 0.75rem, 0.08 to 0.14em, uppercase): navigation,
@@ -242,7 +241,7 @@ Every corner is square: no `border-radius` anywhere in the shipped CSS. A
 Borders are 1px Aluminum rules, with three deliberate exceptions: the 3px
 Wright Brick opening rule, the 2px white underline on the contact link, and
 the 1px left rule on pull-quote excerpts. Images sit in fixed aspect-ratio
-frames (8:5 for projects, 4:3 for the manuscript spread, 16:9 for About) with
+frames (8:5 for projects, 16:9 for About) with
 `overflow: hidden` crops that keep the subject intact.
 
 ## Components
@@ -288,7 +287,7 @@ Fine-pointer hover switches the fill to Airframe Aluminum and the label and
 note to Instrument Black in the same frame.
 
 ### Opening Index
-Four rows under the opening headline, between translucent Bone rules: a Plex
+Three rows under the opening headline, between translucent Bone rules: a Plex
 Mono chapter number and a short fact in Airframe Aluminum, with the project
 name in Archivo 700 Bone. Each row links to its homepage project, with a 44px
 minimum height. The project name gains an underline on hover. At 1050px and

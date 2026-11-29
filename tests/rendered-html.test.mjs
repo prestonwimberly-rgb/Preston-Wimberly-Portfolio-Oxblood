@@ -30,8 +30,8 @@ test("homepage leads with selected work and gives hiring readers direct paths", 
   assert.match(html, /Clear direction/);
   assert.match(html, /Photograph by Preston Wimberly/);
   const rows = [...html.matchAll(/<article class="project-row[\s\S]*?<\/article>/g)].map(match => match[0]);
-  assert.equal(rows.length, 4);
-  for (const [index, title] of ["Texas Aviation Partners", "Wimberly Custom Guitars", "The Wild Feathers", "SANDPAPER"].entries()) {
+  assert.equal(rows.length, 3);
+  for (const [index, title] of ["Texas Aviation Partners", "Wimberly Custom Guitars", "The Wild Feathers"].entries()) {
     assert.ok(rows[index].includes(title));
   }
   assert.match(html, /href="https:\/\/thewildfeathersband\.com\/field-notes\/willie-in-las-vegas\/"/);
@@ -44,7 +44,7 @@ test("homepage leads with selected work and gives hiring readers direct paths", 
   assert.match(html, /From 2008 to 2011, I sold advertising at Texas Monthly/);
   assert.match(html, /Warner Bros\./);
   assert.match(html, /Jamestown Revival/);
-  assert.match(html, /href="\/sandpaper\/"/);
+  assert.doesNotMatch(html, /sandpaper/i);
   assert.match(html, /href="\/work\/preston-session-site\/"/);
   const contact = html.match(/<section class="contact-section"[\s\S]*?<\/section>/)[0];
   assert.match(contact, /<a href="mailto:preston\.wimberly@gmail\.com[^"]*">preston\.wimberly@gmail\.com<\/a>/);
@@ -75,19 +75,17 @@ test("case studies show ownership and artifacts before the process explanation",
   }
 });
 
-test("sequential project browsing includes the memoir before independent practice", async () => {
+test("sequential project browsing cycles through the four case studies", async () => {
   const sequence = [
     "/work/texas-aviation-partners",
     "/work/wimberly-guitars",
     "/work/wild-feathers",
-    "/sandpaper",
     "/work/preston-session-site",
   ];
   for (const [index, path] of sequence.entries()) {
     const html = await (await render(path)).text();
     const navigation = html.match(/<nav class="next-project"[\s\S]*?<\/nav>/)[0];
     assert.ok(navigation.includes(`href="${sequence[(index + 1) % sequence.length]}/"`));
-    assert.doesNotMatch(navigation, /href="\/work\/sandpaper"/);
   }
 });
 
@@ -137,29 +135,17 @@ test("project status distinguishes launched work from review and speculative wor
   assert.match(guitar.match(/<header class="case-hero">[\s\S]*?<\/header>/)[0], /href="https:\/\/wimberlycustomguitars\.com\/"/);
 });
 
-test("SANDPAPER includes accessible manuscript text, genuine pages, and a chapter download", async () => {
-  const html = await (await render("/sandpaper")).text();
-  assert.match(html, /Four Hundred/);
-  assert.match(html, /There is a part of the work I look forward to all week/);
-  assert.match(html, /The figure was in the walnut the whole time/);
-  assert.match(html, /The chapter continues in the manuscript/);
-  for (const page of [114, 115, 116, 117]) assert.match(html, new RegExp(`sandpaper-page-${page}`));
-  assert.match(html, /href="\/downloads\/sandpaper-four-hundred\.pdf"/);
-  assert.match(html, /The Finish/);
-  assert.match(html, /Removal/);
-  assert.match(html, /Finer Grits/);
-  assert.match(html, /Photographs, emails, contracts, medical records, and calendars/);
-});
+test("server-renders unknown and retired routes with the portfolio 404", async () => {
+  for (const path of ["/__missing-portfolio-route__", "/sandpaper"]) {
+    const response = await render(path);
+    assert.equal(response.status, 404, path);
 
-test("server-renders unknown routes with the portfolio 404", async () => {
-  const response = await render("/__missing-portfolio-route__");
-  assert.equal(response.status, 404);
-
-  const html = await response.text();
-  assert.match(html, /That page/);
-  assert.match(html, /Return to selected work/);
-  assert.match(html, /Preston Wimberly/);
-  assert.match(html, /mailto:preston\.wimberly@gmail\.com/);
-  assert.doesNotMatch(html, /preston@prestonwimberly\.com/);
-  assert.match(html, /name="robots" content="noindex/i);
+    const html = await response.text();
+    assert.match(html, /That page/);
+    assert.match(html, /Return to selected work/);
+    assert.match(html, /Preston Wimberly/);
+    assert.match(html, /mailto:preston\.wimberly@gmail\.com/);
+    assert.doesNotMatch(html, /preston@prestonwimberly\.com/);
+    assert.match(html, /name="robots" content="noindex/i);
+  }
 });

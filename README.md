@@ -111,7 +111,7 @@ all dependencies, including build tooling.
 ## Build and deployment
 
 Netlify runs `npm run build:netlify` and publishes `netlify-dist/`, as declared
-in `netlify.toml`. The export contains six public routes, a branded `404.html`,
+in `netlify.toml`. The export contains five public routes, a branded `404.html`,
 `robots.txt`, `sitemap.xml`, generated social cards, and responsive AVIF/WebP
 assets. No application JavaScript is required in the exported pages.
 
@@ -124,9 +124,12 @@ Generated assets live in `public/optimized/` and `public/social/`. They are not
 committed; `npm run build` recreates them from `config/images.json` and
 `config/social-cards.json`.
 
+To regenerate the résumé, run `python3 scripts/prepare-portfolio-pdfs.py resume`
+with ReportLab installed. Check the one-page PDF in `public/downloads/` before release.
+
 ## Project structure
 
-- `app/` — homepage, memoir, case-study routes, metadata, 404, and global styles
+- `app/` — homepage, case-study routes, metadata, 404, and global styles
 - `components/` — responsive image markup
 - `config/` — site, deployment, image, and social-card configuration
 - `data/projects.ts` — the four case-study records and internal verification notes

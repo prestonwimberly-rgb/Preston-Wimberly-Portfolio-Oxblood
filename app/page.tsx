@@ -4,7 +4,6 @@ import { SiteHeader } from "@/components/site-header";
 import { StructuredData } from "@/components/structured-data";
 import imageManifest from "@/config/images.json";
 import { featuredProjects } from "@/data/projects";
-import { sandpaperExcerpt } from "@/data/sandpaper";
 import { mailtoHref, siteConfig } from "@/lib/site";
 import { homeStructuredData } from "@/lib/structured-data";
 
@@ -12,24 +11,11 @@ const workingMethod = ["Report", "Position", "Direct", "Write", "Photograph", "B
 
 const inquiryHref = mailtoHref("Creative direction conversation");
 
-const sandpaperFeature = {
-  chapterNumber: "04",
-  chapter: "The Manuscript",
-  title: "SANDPAPER",
-  premise:
-    "A memoir about music, addiction, fatherhood, and the patient work of becoming useful.",
-  role: "Writer / Creative Director",
-  year: "2026",
-  outcome:
-    "A complete 50,000-word manuscript, edited into 38 chapters and typeset as a 141-page book.",
-};
-
-// Each fact restates a cleared homepage proof line in data/projects.ts or the SANDPAPER outcome.
+// Each fact restates a cleared homepage proof line in data/projects.ts.
 const heroIndex = [
   { number: "01", href: "#texas-aviation-partners", title: "Texas Aviation Partners", fact: "Live website, featured by the City of San Marcos" },
   { number: "02", href: "#wimberly-guitars", title: "Wimberly Guitars", fact: "Workshop with an open build waitlist" },
   { number: "03", href: "#wild-feathers", title: "The Wild Feathers", fact: "Public archive of 410 performances" },
-  { number: "04", href: "#sandpaper", title: "SANDPAPER", fact: "Finished memoir, 38 chapters" },
 ];
 
 const writing = [
@@ -206,46 +192,6 @@ export default function Home() {
               </article>
               );
             })}
-            <article className="project-row project-row-editorial" id="sandpaper">
-              <header className="project-heading">
-                <p className="project-kicker"><span className="project-index">{sandpaperFeature.chapterNumber}</span>{sandpaperFeature.chapter}</p>
-                <h3 className="sandpaper-title"><Link href="/sandpaper/">{sandpaperFeature.title}</Link></h3>
-              </header>
-              <figure className="project-visual project-visual-manuscript">
-                <Link
-                  className="project-image project-image-manuscript"
-                  href="/sandpaper/"
-                >
-                  {[114, 115].map(page => (
-                    <span className="manuscript-page" key={page}>
-                      <ResponsiveImage
-                        src={`/images/sandpaper-page-${page}.jpg`}
-                        alt={`SANDPAPER page ${page}: ${page === 114 ? "Part three, Finer Grits" : "the opening of Four Hundred"}`}
-                        sizes="(max-width: 760px) 46vw, 28vw"
-                        objectFit="contain"
-                      />
-                    </span>
-                  ))}
-                </Link>
-                <figcaption>
-                  Part three and the opening of Four Hundred · Pages 114–115
-                  <span>Original manuscript pages · EB Garamond · 6 × 9 inches</span>
-                </figcaption>
-              </figure>
-              <div className="project-copy">
-                <p className="project-premise">{sandpaperFeature.premise}</p>
-                <blockquote className="project-excerpt manuscript-excerpt"><p>“{sandpaperExcerpt[0]}”</p></blockquote>
-                <p className="project-meta">
-                  <span>{sandpaperFeature.role}</span><span className="project-year">{sandpaperFeature.year}</span>
-                </p>
-                <p className="project-proof">
-                  {sandpaperFeature.outcome}
-                </p>
-                <Link className="text-link" href="/sandpaper/">
-                  Read an excerpt <span aria-hidden="true">↗</span>
-                </Link>
-              </div>
-            </article>
           </div>
         </section>
 

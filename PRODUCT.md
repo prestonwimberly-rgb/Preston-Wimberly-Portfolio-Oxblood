@@ -46,7 +46,7 @@ A visit succeeds when the visitor does at least one of these:
 Preston's range is hands-on: he directs the work and also writes, photographs,
 designs, and ships it. Each case study is real, attributable work with dated
 evidence (a launched client website cited by its city, a public band archive
-with counted records, a founded guitar workshop, a finished memoir manuscript).
+with counted records, and a founded guitar workshop).
 Writing, photography, design, and digital production are proof of the
 direction, not competing job titles.
 
@@ -55,17 +55,13 @@ direction, not competing job titles.
 - Live at `https://work.prestonwimberly.com` (canonical origin in
   `config/site.json`). Kept separate from the session-musician site at
   `prestonwimberly.com`, even where that practice appears here as a case study.
-- Routes: homepage, four case studies under `/work/[slug]/`, `/sandpaper`, and a
+- Routes: homepage, four case studies under `/work/[slug]/`, and a
   branded 404. Two legacy paths redirect.
 - Primary path: scan the selected work, open the most relevant case study, then
   email or download the résumé.
-- Case studies, in homepage order: Texas Aviation Partners (The Airfield),
-  Wimberly Guitars (The Object), The Wild Feathers archive (The Road), and
-  Sandpaper (The Manuscript). The session-musician practice stays available as
-  compact independent practice.
-- The Sandpaper page is portfolio evidence of writing and book-design range for
-  the same two audiences. It is not a pitch to publishers or a reader-facing
-  book page.
+- Homepage features, in order: Texas Aviation Partners (The Airfield),
+  Wimberly Guitars (The Object), and The Wild Feathers archive (The Road).
+  The session-musician case study stays available as independent practice.
 
 ## Capabilities and Constraints
 
@@ -78,8 +74,7 @@ direction, not competing job titles.
   `robots.txt`.
 - Content lives in `data/projects.ts`, including internal `verificationNotes`
   that stay unresolved until Preston confirms them.
-- Downloads: `public/downloads/preston-wimberly-resume.pdf` and
-  `public/downloads/sandpaper-four-hundred.pdf`.
+- Download: `public/downloads/preston-wimberly-resume.pdf`.
 - Releases, domains, DNS, hosting settings, and the choice between Netlify and
   the Sites binding require Preston's explicit approval (see AGENTS.md).
 
@@ -107,8 +102,6 @@ direction, not competing job titles.
   The Heirloom is in development (checked November 10, 2026). Cleared images
   are listed in the launch checklist. Co-founder and offer language does not
   change without evidence and approval.
-- Sandpaper: complete memoir manuscript, three parts, 38 chapters, typeset in
-  EB Garamond at 6 × 9 inches, with an excerpt PDF.
 - Session musician: two decades across guitar, pedal steel, bass, studio,
   television, and touring are confirmed. No booking or inquiry evidence exists;
   do not invent it.

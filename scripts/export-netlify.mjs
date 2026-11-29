@@ -27,16 +27,8 @@ workerUrl.searchParams.set("netlify-export", `${Date.now()}`);
 
 const { default: worker } = await import(workerUrl.href);
 
-// "/" and "/sandpaper" are standalone pages, not case studies, so they stay
-// explicit here. The "/work/*" routes are derived from data/projects.ts —
-// the single source of truth for which case studies exist — so a project
-// added or removed there can't silently drift out of sync with what's
-// actually exported to netlify-dist/ and the sitemap.
-const routes = [
-  "/",
-  "/sandpaper",
-  ...projectSlugs.map((slug) => `/work/${slug}`),
-];
+// The case-study routes follow the same slug list as data/projects.ts.
+const routes = ["/", ...projectSlugs.map((slug) => `/work/${slug}`)];
 
 function makeEnvironment() {
   return {

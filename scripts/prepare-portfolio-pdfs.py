@@ -1,35 +1,11 @@
-"""Prepare source artifacts; not part of the Node/Netlify build.
+"""Prepare the portfolio résumé outside the Node/Netlify build.
 
-pages requires PyMuPDF and the original manuscript path.
 resume requires ReportLab. See docs/portfolio-agency-review.md.
 """
 import argparse
-import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def pages(source):
-    import pymupdf
-
-    manuscript = pymupdf.open(source)
-    if len(manuscript) != 141 or manuscript[0].rect != pymupdf.Rect(0, 0, 432, 648):
-        raise ValueError("Expected the 141-page, 6-by-9-inch manuscript")
-    manifest_path = ROOT / "config/images.json"
-    manifest = json.loads(manifest_path.read_text())
-    for index in range(118, 122):
-        name = f"sandpaper-page-{index - 4}.jpg"
-        image = manuscript[index].get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
-        image.save(ROOT / "public/images" / name, jpg_quality=92)
-        manifest[f"/images/{name}"] = {"width": image.width, "height": image.height}
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
-    excerpt = pymupdf.open()
-    excerpt.insert_pdf(manuscript, from_page=119, to_page=120)
-    excerpt.set_metadata({"title": "Four Hundred — an excerpt from SANDPAPER", "author": "Preston Wimberly"})
-    (ROOT / "public/downloads").mkdir(exist_ok=True)
-    excerpt.save(ROOT / "public/downloads/sandpaper-four-hundred.pdf", garbage=4, deflate=True)
-    print("Rendered four original pages and a two-page chapter PDF.")
 
 
 def resume():
@@ -54,7 +30,7 @@ def resume():
     add("CREATIVE DIRECTOR  /  WRITER  /  ART DIRECTION", label)
     add('San Marcos, Texas · Salt Lake City, Utah<br/><link href="mailto:preston.wimberly@gmail.com">preston.wimberly@gmail.com</link> · <link href="https://work.prestonwimberly.com/">work.prestonwimberly.com</link>')
     story.extend([Spacer(1, 8), HRFlowable(width="100%", thickness=0.6, color=blue), Spacer(1, 10)])
-    add("I set the creative direction for businesses and carry it through writing, photography, and design. My work spans aviation, musical instruments, music history, and long-form editorial projects.")
+    add("I set the creative direction for businesses and carry it through writing, photography, and design. My work spans aviation, musical instruments, and music history.")
     add("SELECTED CREATIVE WORK", label)
     add("Wimberly Custom Guitars — Founder / Creative Director · 2026", role)
     add("Led positioning, model naming, writing, art direction, and the website for a small-run guitar workshop. Developed product and workshop decisions with Jim Wimberly; led the brand and public expression. The Jack build waitlist is open.")
@@ -62,8 +38,6 @@ def resume():
     add("Set positioning and created copy, original airport photography, visual design, and implementation for TAP’s launched website. Connected operate, develop, and advise to the operating record and contact. Executed independently with company leadership review and approval.")
     add("The Wild Feathers — Independent Editorial Archive · 2025–2026", role)
     add("Researched, wrote, designed, and built the public archive: 410 performance records, 209 archive records, and 125 source records, verified October 5, 2026. Seven flagship stories and six chronological chapters distinguish documented history from attributed memory.")
-    add("SANDPAPER — Writer / Book Design · 2026", role)
-    add("Completed a 50,000-word memoir in three parts and 38 chapters. Designed and typeset the 141-page manuscript in EB Garamond.")
     add("BACKGROUND", label)
     add("Texas Monthly — Advertising sales, 2008–2011", role)
     add("The Wild Feathers — Lead guitarist, songwriter, and pedal steel player. Played on the band’s first two Warner Bros. studio albums and contributed photography and album artwork. Later toured and recorded with Jamestown Revival.")
@@ -77,12 +51,6 @@ def resume():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["pages", "resume"])
-    parser.add_argument("source", nargs="?")
-    args = parser.parse_args()
-    if args.mode == "pages":
-        if not args.source:
-            parser.error("pages requires the original manuscript path")
-        pages(args.source)
-    else:
-        resume()
+    parser.add_argument("mode", choices=["resume"])
+    parser.parse_args()
+    resume()

@@ -150,7 +150,7 @@ Use this page direction:
   builds, generates responsive assets and social cards, exports the Netlify
   site, runs tests, and audits all dependencies, including build tooling.
 - Netlify runs `npm run build:netlify` and publishes `netlify-dist/`. Review that
-  output after relevant changes: six public routes, the branded `404.html`,
+  output after relevant changes: five public routes, the branded `404.html`,
   `robots.txt`, `sitemap.xml`, canonical metadata, social cards, responsive
   AVIF/WebP assets, redirects, and security/cache headers.
 - Preserve the no-application-JavaScript static export. Exported pages must not
@@ -197,8 +197,8 @@ Use this page direction:
 
 - Run `npm run quality` after implementation changes before treating work as
   ready.
-- Review the generated `netlify-dist/` output and test `/`, `/sandpaper`, all four `/work/.../`
-  routes, both legacy redirects, the branded 404, crawl files, metadata, links,
+- Review the generated `netlify-dist/` output and test `/`, all four `/work/.../`
+  routes, both legacy redirects, retired URLs, the branded 404, crawl files, metadata, links,
   images, and the absence of unexpected runtime scripts.
 - Review at 1440px desktop, 390px mobile, and the 320px narrow-phone edge case.
   Check intentional crops, hierarchy, reading order, overflow, and touch targets.
