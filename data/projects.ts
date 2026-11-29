@@ -307,7 +307,7 @@ const projectRecords: Project[] = [
   },
   {
     "slug": "preston-session-site",
-    "chapterNumber": "05",
+    "chapterNumber": "04",
     "chapter": "The Musician",
     "title": "prestonwimberly.com",
     "navTitle": "Session musician",

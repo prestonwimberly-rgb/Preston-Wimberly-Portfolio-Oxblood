@@ -49,19 +49,16 @@ turning the portfolio into an aviation theme.
 - Keep captions factual and adjacent to the image. Material character comes from
   the photographs, type, rules, and spacing rather than gradients or global
   texture effects.
-- Frame the primary homepage work as four distinct editorial chapters: The
-  Airfield, The Object, The Road, and The Manuscript, in that order. Lead with
-  the launched client engagement, then the workshop, archive, and book. Keep the musician case
-  available as independent practice rather than asking a fourth website case to
-  carry the same weight as the client, archive, product, and book work.
+- Frame the primary homepage work as three editorial chapters: The Airfield,
+  The Object, and The Road, in that order. Keep the musician case available
+  through the Writing section and the case-study sequence.
 - Keep the case-study brief short, then show the strongest artifact before
   dense project detail. Selected work precedes the process explanation. The
   archive adds a direct writing sample, the workshop includes a clearly labeled
   campaign concept, and the musician case stays compact.
 - Put TAP’s organizing decision directly after its before-and-after comparison,
   with concise annotations connecting the visual changes to the business problem.
-- Use existing first-person excerpts within the homepage’s archive and manuscript
-  entries. The archive can carry humor; the manuscript keeps its quieter cadence.
+- Use the existing first-person excerpt within the homepage’s archive entry.
 - The guitar campaign, “The mark you’d never fix,” uses a new-instrument print
   concept and proposed player stories, film, and email. Label production treatments
   clearly; never invent participants, instrument wear, recorded answers, or results.
@@ -69,6 +66,13 @@ turning the portfolio into an aviation theme.
   tractor photograph a short landscape frame that keeps the vehicle intact.
 - Lead with the matching phone captures in the guitar and session case studies
   at widths up to 760px. Put a full-size desktop capture link in each caption.
+
+## Portfolio scope · November 29, 2026
+
+Preston requested the removal of the memoir feature, page, and all site
+references, including the résumé entry. The homepage index and Selected Work
+now list three projects. Sequential browsing goes from the archive to the
+session practice, then back to TAP. The dated entries below record earlier work.
 
 ## Art-direction refinement · September 13, 2026
 

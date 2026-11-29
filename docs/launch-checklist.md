@@ -21,8 +21,8 @@ Custom-domain release sequence:
 
 1. Add `work.prestonwimberly.com` to the existing Netlify site and configure the
    DNS record without changing the apex musician site.
-2. Wait for DNS and TLS to resolve, then verify all six routes (including `/sandpaper`) on the custom
-   hostname.
+2. Wait for DNS and TLS to resolve, then verify the homepage and four case-study
+   routes on the custom hostname.
 3. Set the Netlify production environment variable `SITE_URL` to
    `https://work.prestonwimberly.com` and rebuild production.
 4. Confirm canonical tags, Open Graph URLs, sitemap entries, and `robots.txt`

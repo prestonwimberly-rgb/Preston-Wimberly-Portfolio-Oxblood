@@ -9,7 +9,6 @@
         "value": "*",
         "files": [
           "netlify-dist/index.html",
-          "netlify-dist/sandpaper/index.html",
           "netlify-dist/work/preston-session-site/index.html",
           "netlify-dist/work/texas-aviation-partners/index.html",
           "netlify-dist/work/wild-feathers/index.html",
@@ -24,7 +23,6 @@
         "files": [
           "netlify-dist/404.html",
           "netlify-dist/index.html",
-          "netlify-dist/sandpaper/index.html",
           "netlify-dist/work/preston-session-site/index.html",
           "netlify-dist/work/texas-aviation-partners/index.html",
           "netlify-dist/work/wild-feathers/index.html",
@@ -68,15 +66,6 @@
         ],
         "createdAt": "2026-11-24T06:14:00.883Z",
         "reason": "Agent: no rendered paragraph, caption or heading matches the reported 1.22 ratio at 320, 390 or 1440px. The compact print headline belongs to a displayed artifact."
-      },
-      {
-        "rule": "kicker-above-heading",
-        "value": "*",
-        "files": [
-          "netlify-dist/sandpaper/index.html"
-        ],
-        "createdAt": "2026-11-24T06:16:15.961Z",
-        "reason": "Preston confirmed that “Inside the manuscript” should remain as the SANDPAPER section label."
       }
     ]
   }

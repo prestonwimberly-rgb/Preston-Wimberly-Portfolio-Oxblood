@@ -19,7 +19,7 @@
 .case-live-link { margin-top: 16px; }
 .case-image { margin: 0; }
 .case-image-frame { position: relative; width: 100%; background: var(--paper-deep); max-height: 720px; }
-.case-image figcaption, .artifact figcaption, .motion-study figcaption, .campaign-motion figcaption, .book-spread figcaption {
+.case-image figcaption, .artifact figcaption, .motion-study figcaption, .campaign-motion figcaption {
   font: 0.75rem/1.55 var(--font-interface);
   padding-top: 16px;
   border-top: 1px solid var(--line);

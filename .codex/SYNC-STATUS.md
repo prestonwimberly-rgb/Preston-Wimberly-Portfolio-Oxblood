@@ -1,5 +1,42 @@
 # Shared Codex and Claude handoff
 
+## November 29, 2026 portfolio memoir removal
+
+- Repository `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`, public
+  site `https://work.prestonwimberly.com`. Release branch `codex/remove-sandpaper`
+  starts at `98007bea2f1afd6a49328da2038b05b4a78c0099`. Preston requested the
+  removal of SANDPAPER and its references from the portfolio and authorized
+  release to `main` on November 29, 2026.
+- Removed the homepage index entry and feature, standalone route, excerpt,
+  schema, sitemap entry, social card, cover, four page images, and chapter PDF.
+  The Wild Feathers now links to the session case, numbered 04. Regenerated
+  the one-page portfolio résumé without the memoir entry or its introduction
+  reference.
+- Source and checks changed in `app/page.tsx`, `app/work/[slug]/page.tsx`,
+  `app/globals.css`, `app/case-studies.css`, `app/memoir.css`,
+  `app/sandpaper/page.tsx`, `config/images.json`, `config/social-cards.json`,
+  `data/project-order.mjs`, `data/projects.ts`, `data/sandpaper.ts`,
+  `lib/structured-data.ts`, `scripts/export-netlify.mjs`,
+  `scripts/prepare-portfolio-pdfs.py`, `tests/assets.test.mjs`,
+  `tests/design-system.test.mjs`, `tests/netlify-export.test.mjs`, and
+  `tests/rendered-html.test.mjs`. Public files changed in `public/downloads/`
+  (résumé and excerpt) and `public/images/` (five manuscript images).
+- Updated the active route, product, and design references in `AGENTS.md`,
+  `README.md`, `PRODUCT.md`, `DESIGN.md`, `docs/design-direction.md`,
+  `docs/launch-checklist.md`, `docs/portfolio-agency-review.md`,
+  `.impeccable/config.json`, and `.impeccable/design.json`.
+- The export contains five public routes and the branded 404. Lint, build,
+  all 23 tests, TypeScript, and the npm audit passed on fnm Node 24.22.3.
+  Chromium checked the [local preview](http://127.0.0.1:4172/) at 1440, 390,
+  and 320px. Nine retired URLs returned 404. The revised résumé returned 200
+  and was text-checked and visually inspected as one letter page.
+- Local review scores out of five were authenticity 5, hierarchy 4, material
+  character 5, evidence 4, restraint 5, usability 4, performance 4, and
+  accessibility 4. The performance and accessibility scores reflect the
+  local asset, layout, keyboard, and contrast checks.
+- The release pull request records the merge, synchronized local preview, and
+  production verification.
+
 ## November 26, 2026 mobile case-study captures
 
 - Repository `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`, public

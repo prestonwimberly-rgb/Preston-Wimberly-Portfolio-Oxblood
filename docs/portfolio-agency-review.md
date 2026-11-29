@@ -1,5 +1,8 @@
 # Portfolio creative review — September 12, 2026
 
+Historical review. The manuscript publishing commands below were retired on
+November 29, 2026. The résumé command remains documented in [README.md](../README.md).
+
 ## Scope and intent
 
 Refine the portfolio for hiring leaders who need to understand the idea,

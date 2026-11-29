@@ -57,13 +57,14 @@ export default async function WorkPage({ params }: WorkPageProps) {
   if (!project) notFound();
   const nextProjectLink = getNextProjectLink(project.slug);
   const nextProject = getProject(nextProjectLink.slug);
+  if (!nextProject) throw new Error(`Missing portfolio project: ${nextProjectLink.slug}`);
   const inquiryHref = mailtoHref("Creative direction conversation");
   return <>
     <StructuredData data={projectStructuredData(project)} />
     <SiteHeader skipHref="#case-content" variant="work" navAriaLabel="Primary navigation"
       workLink={{ href: "/#work", label: "Work" }} secondaryLink={{ href: "/#about", label: "About", narrow: true }}
       contactHref={inquiryHref} contactLongLabel="Let’s talk" />
-    <ProjectCase project={project} nextProject={{ href: nextProjectLink.href, title: nextProject?.navTitle ?? nextProject?.title ?? "SANDPAPER" }} />
+    <ProjectCase project={project} nextProject={{ href: nextProjectLink.href, title: nextProject.navTitle ?? nextProject.title }} />
     <footer className="site-footer"><p>© 2026 Preston Wimberly</p><Link href="/#work">Selected work</Link><a href={inquiryHref}>Let’s talk ↗</a></footer>
   </>;
 }
