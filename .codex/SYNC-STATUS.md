@@ -1,5 +1,11 @@
 # Shared Codex and Claude handoff
 
+## December 1, 2026 local Writing and About preview
+
+Preston requested two homepage edits for local review. Branch `codex/tap-writing-and-relocation` starts at `38cf548`. In `app/page.tsx`, Writing now leads with the [TAP service pages](https://texasaviationpartners.com/capabilities/) and retains all four existing samples in order. About uses the public résumé’s wording for San Marcos, Texas, with a planned move to Salt Lake City, Utah.
+
+The full quality check passed (lint, static export, 23 tests, zero audit findings). Chromium verified the first sample, keyboard activation to the published TAP page, About copy, and layout at 1440, 390 and 320px. Preston approved the [Writing](http://127.0.0.1:4172/#writing) and [About](http://127.0.0.1:4172/#about) previews and authorized merging these edits to main and updating the existing Sites mirror. The release pull request records the merge and deployment verification.
+
 ## December 1, 2026 Sites mirror version 11
 
 Preston authorized updating the existing [public Sites mirror](https://preston-wimberly-portfolio.preston-wimberly.chatgpt.site/) to match the [live portfolio](https://work.prestonwimberly.com/). Sites source branch `main` advanced from `7b300cd` to `df8e087`, incorporating the GitHub release `9345e19` and retaining the mirror's existing redirect and 404 handling. Version 11 was published at 11:30 a.m. MST.

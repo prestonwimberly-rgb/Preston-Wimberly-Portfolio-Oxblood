@@ -19,6 +19,13 @@ const heroIndex = [
 
 const writing = [
   {
+    type: "Website copy · Aviation",
+    title: "Texas Aviation Partners service pages",
+    description:
+      "I wrote these pages to help airport owners find the service they need and see where TAP has done that work.",
+    href: "https://texasaviationpartners.com/capabilities/",
+  },
+  {
     type: "Essay · Craft & brand voice",
     title: "On the slowness of oil",
     description:
@@ -256,8 +263,8 @@ export default function Home() {
             <p className="section-number">04 / About</p>
             <h2 id="about-title">Different fields. The same editorial judgment.</h2>
             <p className="about-lead">
-              I’m Preston Wimberly, a Creative Director based between San Marcos,
-              Texas, and Salt Lake City, Utah. I help businesses clarify their
+              I’m Preston Wimberly, a Creative Director based in San Marcos, Texas.
+              I’m planning to relocate to Salt Lake City, Utah. I help businesses clarify their
               position and carry it into the work people read, see, and use.
             </p>
             <p>
