@@ -39,6 +39,10 @@ steps remain separate approvals.
 
 ### Texas Aviation Partners
 
+- On December 1, 2026, Preston approved publishing the two 0:12 frames of
+  the 170-acre title card in the TAP case and its Sites mirror. The November 2
+  frame is labeled “Original cut” and the November 30 frame “Revised cut.”
+  Final sign-off and public release of the film remain unconfirmed.
 - Preston confirmed the newsletter feature on October 17, 2026. The original
   public [City Manager’s Weekly Report, October 2, 2026](https://storymaps.arcgis.com/stories/61b3e40ae8e04c339a7e1d7a9e3ed35d#ref-n-97qaa8)
   was checked through the City of San Marcos’s published ArcGIS content. Its

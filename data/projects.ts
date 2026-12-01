@@ -23,6 +23,7 @@ export type Project = {
   leadArtifactSource?: { href: string; label: string };
   detailArtifact?: ProjectArtifact;
   printAd?: { title: string; artifact: ProjectArtifact; transcript: string[]; programPhotos: ProjectArtifact[] };
+  filmComparison?: { title: string; direction: string; frames: [ProjectArtifact, ProjectArtifact] };
   comparisonNotes?: { title: string; detail: string }[];
   theme: "archive" | "field" | "workshop" | "studio";
   motionStudy?: { src: string; poster: string; description: string };
@@ -63,7 +64,7 @@ const projectRecords: Project[] = [
     "engagementType": "Client engagement",
     "status": "Live",
     "ownership": "I wrote the service pages and leadership profile, organized the navigation, and led the launch review. Company leadership reviewed and approved the work.",
-    "collaboration": "I developed the work independently. Leadership’s feedback shaped the editorial work below.",
+    "collaboration": "I developed the website independently. Leadership’s feedback shaped the profile below.",
     "collaborationExample": {
       "request": "Leadership wanted more of Jim Wimberly’s Southwest Airlines experience in the 1980s and 1990s, and his understanding of what makes an aviation culture work.",
       "response": "I wrote a dedicated profile connecting his airport and airline experience to TAP’s approach to people and operations. The published piece gives that leadership request a specific place in the site.",
@@ -176,8 +177,29 @@ const projectRecords: Project[] = [
         }
       ]
     },
+    "filmComparison": {
+      "title": "The 170-acre title card",
+      "direction": "In the first cut of a San Marcos Regional Airport film, the acreage was buried in a sentence across the aircraft. On November 17, I sent producer Jeff Goldblatt a reference edit with shorter copy. I asked him to make “170 Acres” the largest type and put the explanation beneath it. His team used that hierarchy in the revised cut.",
+      "frames": [
+        {
+          "src": "/images/tap-land-acquisition-original.jpg",
+          "alt": "Two lines of large, centered capitals across an aircraft at sunset read “170 acres of land purchased for airport.”",
+          "caption": "Original cut · November 2, 2026 · 0:12",
+          "format": "landscape",
+          "aspect": "16 / 9"
+        },
+        {
+          "src": "/images/tap-land-acquisition-revised.jpg",
+          "alt": "On the same sunset shot, a lower-left title reads “Land acquisition,” then “170 Acres” in large type, then “Purchased for the airport.”",
+          "caption": "Revised cut · November 30, 2026 · 0:12",
+          "format": "landscape",
+          "aspect": "16 / 9"
+        }
+      ]
+    },
     "theme": "field",
     "verificationNotes": [
+      "On December 1, 2026, Preston approved publication of both 0:12 frames in the portfolio and its Sites mirror with the November 30 frame labeled “Revised cut.” Final sign-off and public release of the film remain unconfirmed.",
       "The previous copy claimed a 40% increase in website traffic in the first month after launch, attributed to Google Analytics. Confirm the metric, comparison dates, and release measured before restoring this claim; the August 2026 review-build capture does not establish that attribution."
     ]
   },
