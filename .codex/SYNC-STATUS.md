@@ -1,5 +1,11 @@
 # Shared Codex and Claude handoff
 
+## December 1, 2026 Sites mirror version 11
+
+Preston authorized updating the existing [public Sites mirror](https://preston-wimberly-portfolio.preston-wimberly.chatgpt.site/) to match the [live portfolio](https://work.prestonwimberly.com/). Sites source branch `main` advanced from `7b300cd` to `df8e087`, incorporating the GitHub release `9345e19` and retaining the mirror's existing redirect and 404 handling. Version 11 was published at 11:30 a.m. MST.
+
+All 190 public files matched the production release after accounting for hosting-injected HTML scripts. Chromium opened the three homepage case links, both section shortcuts and Jim Wimberly's profile. The profile and Texas Capital Airshow ad precede the TAP strategy section. The ad images loaded and its transcript opened. Both résumé links served the same one-page PDF as the live portfolio. The homepage and TAP case fit at 1440, 390 and 320px. The expected fonts loaded, both legacy redirects preserved queries, and the retired URLs returned the branded 404. Mirror verification is complete.
+
 ## December 1, 2026 hiring portfolio release preparation
 
 - Preston authorized three local changes for `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`. Branch `codex/hiring-portfolio-preview` starts at `5bf2ed067167b253faa67322dc3d002e87fdb6ec`. After local review, Preston approved these edits and requested the audit fix and release to main.
