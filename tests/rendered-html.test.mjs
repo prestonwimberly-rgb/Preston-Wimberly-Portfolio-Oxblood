@@ -107,6 +107,12 @@ test("project status distinguishes launched work from review and speculative wor
   assert.match(tap, /tap-site-live-2026-09/);
   assert.match(tap, /Public website capture · August 2026/);
   assert.match(tap, /Live website capture · September 2026/);
+  const film = tap.match(/<section\b[^>]*id="film-direction"[^>]*>[\s\S]*?<\/section>/)[0];
+  const frames = [...film.matchAll(/<figure\b[^>]*>\s*<a\b[^>]*href="([^"]+)"[\s\S]*?<figcaption>([^<]+)<\/figcaption>/g)];
+  assert.deepEqual(frames.map(([, src, caption]) => [src, caption]), [
+    ["/images/tap-land-acquisition-original.jpg", "Original cut · November 2, 2026 · 0:12"],
+    ["/images/tap-land-acquisition-revised.jpg", "Revised cut · November 30, 2026 · 0:12"],
+  ]);
   const evidenceOrder = [...tap.matchAll(/(?:id="case-artifacts-title"|class="case-ownership"|id="case-print-title"|id="case-decision-title")/g)]
     .map(match => match[0]);
   assert.deepEqual(evidenceOrder, [

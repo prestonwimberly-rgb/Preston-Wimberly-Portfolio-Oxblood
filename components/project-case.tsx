@@ -167,6 +167,26 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         </section>
       ) : null}
 
+      {project.filmComparison ? (
+        <section className="case-artifacts" id="film-direction" aria-labelledby="film-direction-title">
+          <header className="case-section-heading">
+            <p className="section-number">Film direction</p>
+            <div>
+              <h2 id="film-direction-title">{project.filmComparison.title}</h2>
+              <p>{project.filmComparison.direction}</p>
+            </div>
+          </header>
+          <div className="artifact-grid">
+            {project.filmComparison.frames.map(frame => (
+              <figure className="artifact artifact-landscape" key={frame.src}>
+                <ArtifactImage artifact={frame} sizes="(max-width: 760px) calc(100vw - 32px), 45vw" />
+                <CaptureCaption artifact={frame} />
+              </figure>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {hasLeadArtifacts ? (
         <>
           <CaseDecision project={project} />

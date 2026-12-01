@@ -1,5 +1,11 @@
 # Shared Codex and Claude handoff
 
+## December 1, 2026 TAP film comparison
+
+Preston requested a local review of the 170-acre airport film example. Branch `codex/tap-film-direction-preview` starts at `f0f313c`. The [comparison](http://127.0.0.1:4172/work/texas-aviation-partners/#film-direction) follows the airshow ad. Both frames show 0:12. Their captions identify the November 2 original and the November 30 revised cut. The text credits Preston’s November 17 reference edit and producer Jeff Goldblatt’s team for the revision.
+
+Changed `data/projects.ts`, `components/project-case.tsx`, `config/images.json`, `tests/rendered-html.test.mjs`, this handoff, and the two `public/images/tap-land-acquisition-*.jpg` frames. The release audit flagged the TypeScript lint parser’s nested minimatch dependency. Updated its override in `package.json` and `package-lock.json` from 11.0.5 to 11.0.7. A clean locked install, lint, build, all 23 tests, TypeScript, and the dependency audit passed with zero vulnerabilities. Chromium verified both full-size links with the keyboard, the side-by-side layout at 1440px and the stacked layout at 390px and 320px. Preston approved publishing both frames with the “Revised cut” label and authorized the merge and Sites mirror update. The approval is recorded in `docs/launch-checklist.md`. The release pull request records the merge and deployment verification.
+
 ## December 1, 2026 local Writing and About preview
 
 Preston requested two homepage edits for local review. Branch `codex/tap-writing-and-relocation` starts at `38cf548`. In `app/page.tsx`, Writing now leads with the [TAP service pages](https://texasaviationpartners.com/capabilities/) and retains all four existing samples in order. About uses the public résumé’s wording for San Marcos, Texas, with a planned move to Salt Lake City, Utah.
