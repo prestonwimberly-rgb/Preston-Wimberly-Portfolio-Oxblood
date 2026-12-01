@@ -263,7 +263,7 @@ img {
   font-weight: 900;
   letter-spacing: -0.01em;
   line-height: 0.92;
-  margin: 48px 0 40px;
+  margin: 48px 0 24px;
   max-width: 980px;
 }
 
@@ -272,6 +272,13 @@ img {
   font-family: var(--font-body);
   font-style: italic;
   font-weight: 400;
+}
+
+.hero-summary {
+  font-size: clamp(1rem, 1.3vw, 1.22rem);
+  line-height: 1.45;
+  margin: 0 0 24px;
+  max-width: 52ch;
 }
 
 .hero-index {
@@ -305,7 +312,7 @@ img {
   font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: transparent;
+  text-decoration-color: rgba(232, 225, 212, 0.45);
   text-underline-offset: 4px;
 }
 
@@ -315,19 +322,10 @@ img {
 }
 
 .hero-bottom {
-  align-items: flex-end;
-  border-top: 1px solid rgba(232, 225, 212, 0.3);
   display: flex;
-  gap: 40px;
-  justify-content: space-between;
-  padding-top: 24px;
-}
-
-.hero-bottom > p {
-  font-size: clamp(1rem, 1.3vw, 1.22rem);
-  line-height: 1.45;
-  margin: 0;
-  max-width: 580px;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding-top: 16px;
 }
 
 .text-link {
@@ -854,11 +852,6 @@ img {
     grid-column: 2;
   }
 
-  .hero-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
   .practice-note {
     grid-template-columns: 1fr;
   }
@@ -929,8 +922,11 @@ img {
   }
 
   .hero-bottom {
-    gap: 16px;
-    padding-top: 16px;
+    column-gap: 24px;
+  }
+
+  .hero-bottom .text-link {
+    gap: 8px;
   }
 
   .hero-visual {

@@ -122,7 +122,6 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
       </header>
 
       {hasLeadArtifacts || isWorkshop ? <CaseArtifacts project={project} leading mobileCapture={mobileCapture} desktopCapture={desktopCapture} /> : image}
-      {hasLeadArtifacts ? <CaseDecision project={project} /> : null}
 
       <section className="case-ownership" aria-label="Role and collaboration">
         <div><h2>My role</h2>
@@ -132,7 +131,7 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         </div>
         <div><h2>Working together</h2><p>{project.collaboration}</p>
           {project.collaborationExample ? <>
-            <h3 className="collaboration-label">The request</h3>
+            <h3 className="collaboration-label" id="case-collaboration-example">The request</h3>
             <p>{project.collaborationExample.request}</p>
             <h3 className="collaboration-label">My response</h3>
             <p>{project.collaborationExample.response}</p>
@@ -142,27 +141,6 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         </div>
       </section>
 
-      {hasLeadArtifacts ? image : null}
-
-      {project.slug === "wild-feathers" ? (
-        <aside className="case-reading" aria-label="Read the writing">
-          <p className="section-number">From “Willie in Las Vegas”</p>
-          <blockquote>“We left the most spiritual moment of my professional life and walked straight to a craps table.”</blockquote>
-          <p>A firsthand account from the 2013 tour, written from memory and labeled as such.</p>
-          <a className="text-link" href="https://thewildfeathersband.com/field-notes/willie-in-las-vegas/" target="_blank" rel="noreferrer">Read the essay <span aria-hidden="true">↗</span></a>
-        </aside>
-      ) : null}
-
-      {!isWorkshop ? <CaseArtifacts project={project} mobileCapture={mobileCapture} /> : null}
-
-      {!hasLeadArtifacts ? <CaseDecision project={project} /> : null}
-
-      <section className="case-outcome" aria-labelledby="case-outcome-title">
-        <p className="section-number">What changed</p>
-        <div><h2 id="case-outcome-title">{project.outcomeTitle}</h2>{project.outcome.map(p => <p key={p}>{p}</p>)}
-          {project.liveUrl ? <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">{project.liveLabel} <span aria-hidden="true">↗</span></a> : null}
-        </div>
-      </section>
       {project.printAd ? (
         <section className="case-print" aria-labelledby="case-print-title">
           <p className="section-number">Print advertisement</p>
@@ -188,6 +166,33 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
           </div>
         </section>
       ) : null}
+
+      {hasLeadArtifacts ? (
+        <>
+          <CaseDecision project={project} />
+          {image}
+        </>
+      ) : null}
+
+      {project.slug === "wild-feathers" ? (
+        <aside className="case-reading" aria-label="Read the writing">
+          <p className="section-number">From “Willie in Las Vegas”</p>
+          <blockquote>“We left the most spiritual moment of my professional life and walked straight to a craps table.”</blockquote>
+          <p>A firsthand account from the 2013 tour, written from memory and labeled as such.</p>
+          <a className="text-link" href="https://thewildfeathersband.com/field-notes/willie-in-las-vegas/" target="_blank" rel="noreferrer">Read the essay <span aria-hidden="true">↗</span></a>
+        </aside>
+      ) : null}
+
+      {!isWorkshop ? <CaseArtifacts project={project} mobileCapture={mobileCapture} /> : null}
+
+      {!hasLeadArtifacts ? <CaseDecision project={project} /> : null}
+
+      <section className="case-outcome" aria-labelledby="case-outcome-title">
+        <p className="section-number">What changed</p>
+        <div><h2 id="case-outcome-title">{project.outcomeTitle}</h2>{project.outcome.map(p => <p key={p}>{p}</p>)}
+          {project.liveUrl ? <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">{project.liveLabel} <span aria-hidden="true">↗</span></a> : null}
+        </div>
+      </section>
       {isWorkshop ? <GuitarCampaign motionStudy={project.motionStudy} /> : null}
       {project.motionStudy && !isWorkshop ? (
         <section className="motion-study" aria-labelledby="motion-study-title">

@@ -1,5 +1,16 @@
 # Shared Codex and Claude handoff
 
+## December 1, 2026 hiring portfolio release preparation
+
+- Preston authorized three local changes for `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`. Branch `codex/hiring-portfolio-preview` starts at `5bf2ed067167b253faa67322dc3d002e87fdb6ec`. After local review, Preston approved these edits and requested the audit fix and release to main.
+- The one-page résumé follows the November 29 Utah application’s employment history. It leads with the TAP coordinator role and includes links to writing, brand and web samples. The public version uses email and retains the Salt Lake City relocation plan.
+- The homepage introduces Preston’s contribution above the three project links. They open the full case studies. The overview and writing shortcuts jump to their sections. TAP now follows the website comparison with the leadership request, published Jim Wimberly profile, airshow ad and printed program.
+- Changed files: `app/page.tsx`, `app/globals.css`, `components/project-case.tsx`, `app/case-studies.css`, `scripts/prepare-portfolio-pdfs.py`, `public/downloads/preston-wimberly-resume.pdf`, `tests/rendered-html.test.mjs`, `docs/design-direction.md`, `docs/launch-checklist.md`, `DESIGN.md`, `.impeccable/design.json`, `package-lock.json` and this handoff.
+- Updated only the transitive ESLint dependency `cross-spawn` in the lockfile, from 7.0.6 to 7.1.2. A clean locked install, the full quality gate (lint, build, 23 tests, audit), TypeScript and Git whitespace checks passed. npm reported zero vulnerabilities.
+- The [local preview](http://127.0.0.1:4172/) serves the verified PDF, byte-identical to the source. It is one Letter page with six round bullets and eight links. Chromium checked the homepage, four cases and branded 404 at 1440, 390 and 320px. Images rendered, pages fit horizontally, the case links and writing shortcut worked, and the TAP print transcript opened. Netlify handles the two configured legacy redirects in production.
+- Local review scores out of five: authenticity 5, hierarchy 4, material character 5, evidence 5, restraint 5, usability 5, performance 4 and accessibility 4. Performance is based on the checked static export and responsive images. Accessibility covers the tested keyboard, layout, link-target and contrast checks.
+- This entry records the checked branch before merge. The release pull request records the merged commit, local preview and matching production deployment.
+
 ## November 29, 2026 portfolio memoir removal
 
 - Repository `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`, public

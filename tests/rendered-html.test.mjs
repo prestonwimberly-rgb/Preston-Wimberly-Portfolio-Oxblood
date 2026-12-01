@@ -29,6 +29,15 @@ test("homepage leads with selected work and gives hiring readers direct paths", 
   const html = await response.text();
   assert.match(html, /Clear direction/);
   assert.match(html, /Photograph by Preston Wimberly/);
+  const opening = html.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
+  const index = opening.match(/<ol class="hero-index"[\s\S]*?<\/ol>/)[0];
+  assert.deepEqual([...index.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [
+    "/work/texas-aviation-partners/",
+    "/work/wimberly-guitars/",
+    "/work/wild-feathers/",
+  ]);
+  assert.match(opening, /<a\b[^>]*href="#writing"[^>]*>Writing samples/);
+  assert.match(html, /id="writing"/);
   const rows = [...html.matchAll(/<article class="project-row[\s\S]*?<\/article>/g)].map(match => match[0]);
   assert.equal(rows.length, 3);
   for (const [index, title] of ["Texas Aviation Partners", "Wimberly Custom Guitars", "The Wild Feathers"].entries()) {
@@ -98,7 +107,14 @@ test("project status distinguishes launched work from review and speculative wor
   assert.match(tap, /tap-site-live-2026-09/);
   assert.match(tap, /Public website capture · August 2026/);
   assert.match(tap, /Live website capture · September 2026/);
-  assert.ok(tap.indexOf('id="case-artifacts-title"') < tap.indexOf('class="case-ownership"'));
+  const evidenceOrder = [...tap.matchAll(/(?:id="case-artifacts-title"|class="case-ownership"|id="case-print-title"|id="case-decision-title")/g)]
+    .map(match => match[0]);
+  assert.deepEqual(evidenceOrder, [
+    'id="case-artifacts-title"',
+    'class="case-ownership"',
+    'id="case-print-title"',
+    'id="case-decision-title"',
+  ]);
   assert.ok(tap.indexOf('tap-site-live-2026-09') < tap.indexOf('class="case-image"'));
   assert.match(tap.match(/<header class="case-hero">[\s\S]*?<\/header>/)[0], /href="https:\/\/texasaviationpartners\.com\/"/);
   const collaboration = tap.match(/<section class="case-ownership"[\s\S]*?<\/section>/)[0];

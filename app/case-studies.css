@@ -41,7 +41,6 @@
 .case-section-heading { margin-bottom: 40px; }
 .case-section-heading h2, .case-decision h2, .case-outcome h2, .case-print h2 { font: 400 var(--text-h2)/1.1 var(--font-body); letter-spacing: -0.025em; text-wrap: balance; margin: 0 0 24px; max-width: 850px; }
 .case-section-heading p:not(.section-number), .case-decision > div > p, .case-outcome > div > p { font-size: var(--text-body); line-height: 1.65; max-width: var(--measure-reading); margin: 0 0 16px; }
-.case-artifacts-lead + .case-decision { padding-top: 32px; }
 .case-comparison-notes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 0; margin: 0; list-style: none; }
 .case-comparison-notes li { border-top: 2px solid var(--authority); padding-top: 16px; }
 .case-comparison-notes h3 { font: 700 1rem/1.4 var(--font-interface); margin: 0 0 12px; }

@@ -287,11 +287,11 @@ Fine-pointer hover switches the fill to Airframe Aluminum and the label and
 note to Instrument Black in the same frame.
 
 ### Opening Index
-Three rows under the opening headline, between translucent Bone rules: a Plex
-Mono chapter number and a short fact in Airframe Aluminum, with the project
-name in Archivo 700 Bone. Each row links to its homepage project, with a 44px
-minimum height. The project name gains an underline on hover. At 1050px and
-below, the fact sits beneath the project name.
+Three rows follow the first-person introduction. Translucent Bone rules
+separate a Plex Mono chapter number, an Archivo 700 Bone project name and
+a short description in Airframe Aluminum. Each row opens its case study and
+has a 44px minimum height. The name stays underlined, with a brighter
+underline on hover. At 1050px and below, the description sits beneath the name.
 
 ### Contact Section
 A full-width Aviation Blue block, at least 500px tall, with the display-weight
