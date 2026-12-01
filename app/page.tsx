@@ -11,11 +11,10 @@ const workingMethod = ["Report", "Position", "Direct", "Write", "Photograph", "B
 
 const inquiryHref = mailtoHref("Creative direction conversation");
 
-// Each fact restates a cleared homepage proof line in data/projects.ts.
 const heroIndex = [
-  { number: "01", href: "#texas-aviation-partners", title: "Texas Aviation Partners", fact: "Live website, featured by the City of San Marcos" },
-  { number: "02", href: "#wimberly-guitars", title: "Wimberly Guitars", fact: "Workshop with an open build waitlist" },
-  { number: "03", href: "#wild-feathers", title: "The Wild Feathers", fact: "Public archive of 410 performances" },
+  { number: "01", href: "/work/texas-aviation-partners/", title: "Texas Aviation Partners", fact: "Website redesign, service copy, and airport photography" },
+  { number: "02", href: "/work/wimberly-guitars/", title: "Wimberly Guitars", fact: "Workshop with an open build waitlist" },
+  { number: "03", href: "/work/wild-feathers/", title: "The Wild Feathers", fact: "Public archive of 410 performances" },
 ];
 
 const writing = [
@@ -72,25 +71,27 @@ export default function Home() {
               Clear direction.<br />
               <em>Finished work.</em>
             </h1>
-            <ol className="hero-index" aria-label="Selected work">
+            <p className="hero-summary">
+              I led an airport company’s website redesign, founded a guitar
+              workshop, and built a public archive of my years on tour.
+            </p>
+            <ol className="hero-index" aria-label="Selected case studies">
               {heroIndex.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href}>
-                    <span className="hero-index-number">{item.number}</span>
+                  <Link href={item.href}>
+                    <span className="hero-index-number" aria-hidden="true">{item.number}</span>
                     <span className="hero-index-title">{item.title}</span>
                     <span className="hero-index-fact">{item.fact}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ol>
             <div className="hero-bottom">
-              <p>
-                I lead brand positioning and creative direction, carrying the
-                work from interviews and strategy through writing, photography,
-                design, and launch.
-              </p>
               <a className="text-link" href="#work">
-                Read the work <span aria-hidden="true">↓</span>
+                All work <span aria-hidden="true">↓</span>
+              </a>
+              <a className="text-link" href="#writing">
+                Writing samples <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>

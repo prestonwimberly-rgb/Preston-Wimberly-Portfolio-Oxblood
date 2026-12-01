@@ -79,8 +79,8 @@ steps remain separate approvals.
 - Rechecked October 5, 2026: the authoritative archive's `content/concerts.json`,
   `content/photos.json`, and `content/sources.json` contain 410, 209, and 125
   records respectively. The public `/shows/`, `/archive/`, and `/sources/`
-  ledgers show the same totals. The résumé and case study date these counts
-  October 5, 2026; existing clearance and coverage are unchanged.
+  ledgers showed the same totals. The case study dates these counts October 5,
+  2026. The hiring résumé links to the published essay “Willie in Las Vegas.”
 - The archive is verified live at `https://thewildfeathersband.com`, checked
   September 12, 2026: HTTP 200 from Netlify on a production deploy of `main`,
   valid TLS with HSTS, canonical origin and `robots.txt` pointing at that

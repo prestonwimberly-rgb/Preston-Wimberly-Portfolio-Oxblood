@@ -40,8 +40,8 @@ turning the portfolio into an aviation theme.
 
 - Keep the homepage opening concise and evidence-led. The first screen must
   establish Creative Director before it introduces mediums or services.
-- Move directly from the opening into selected work. Do not restore a dashboard-
-  like project rail or résumé-style metadata stack on the homepage.
+- Introduce Preston’s work above the project index. Each project opens its case
+  study directly. Keep links to the selected-work overview and writing samples.
 - Present working method as one editorial note rather than a grid of capability
   cards.
 - Put the strongest artifact directly after a short brief and before dense
@@ -56,8 +56,9 @@ turning the portfolio into an aviation theme.
   dense project detail. Selected work precedes the process explanation. The
   archive adds a direct writing sample, the workshop includes a clearly labeled
   campaign concept, and the musician case stays compact.
-- Put TAP’s organizing decision directly after its before-and-after comparison,
-  with concise annotations connecting the visual changes to the business problem.
+- Follow TAP’s website comparison with the leadership request, the published
+  profile, and the airshow advertisement with its printed program. Keep the
+  website decision and its annotated detail together later in the case.
 - Use the existing first-person excerpt within the homepage’s archive entry.
 - The guitar campaign, “The mark you’d never fix,” uses a new-instrument print
   concept and proposed player stories, film, and email. Label production treatments
