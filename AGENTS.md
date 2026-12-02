@@ -82,38 +82,26 @@ are the source of truth for implementation details.
 
 ## 3. Design direction
 
-- Follow Preston's current creative direction. Existing styles, palettes,
-  typography, layouts, and aesthetic guidance here or in supporting documents
-  are editable defaults; change them when requested.
-- No shared design skill is required or canonical. Use aesthetic skills only
-  when Preston explicitly requests them.
+Prairie Airframe is the current portfolio design. Use the palette, typography,
+spacing, and components in `docs/design-direction.md` and `DESIGN.md` for
+routine changes. Use another Preston website as a visual reference only when
+he names it. Use aesthetic skills only on request.
 
-The following describes the current Prairie Airframe direction:
+When Preston asks for a local design exploration, start with the actual work a
+hiring leader or collaborator needs to assess. The opening, case-study sequence,
+type, color, grid, and image treatment are open. For example, a compact project
+index could show Preston's role and an outcome before a visitor opens a case.
+Other concepts can start with a finished piece and show the decision behind it.
 
-- Governing tension: **warmth without sentimentality; precision without
-  sterility; history without nostalgia; modernism without coldness.**
-- Build with structure before decoration, horizontal gravity, honest materials,
-  a warm object inside a cool frame, and utility that creates beauty.
-- Start with real audience, content, evidence, assets, and conversion goal
-  before changing code.
-- Let photography, typography, proportion, captions, and spacing carry the
-  identity.
-- Preserve fast, legible, responsive, accessible, obvious navigation.
-- Reject fake age, decorative aviation motifs, generic agency theatrics, stock
-  atmosphere, bubbly UI, and mood without evidence.
-- Use one dominant visual idea per page and remove unsupported decoration.
-- Review desktop and mobile and fix the weakest of authenticity, hierarchy,
-  material character, evidence, restraint, usability, performance, and
-  accessibility first.
-
-Use the named Prairie Airframe palette, type roles, contrast pairings, 8px spacing
-system, and square construction rules documented in `docs/design-direction.md`.
-When uncertain, remove one visual device and strengthen the photograph,
-headline, caption, or spacing.
+Evaluate each concept on whether a visitor can find a relevant project, see
+Preston's contribution, and get in touch. Credits, permissions, accessibility,
+performance, and the static export still apply. Preston chooses which concept,
+if any, becomes the portfolio's design default. That choice applies only here.
+Release requires separate authorization.
 
 ## 4. Project-specific direction
 
-Use this page direction:
+For routine work, follow the current Prairie Airframe direction.
 
 > A modern editorial portfolio for hiring leaders and collaborators that feels
 > field-tested, tactile, and exacting and helps visitors see what Preston owned,
@@ -204,9 +192,10 @@ Use this page direction:
   Check intentional crops, hierarchy, reading order, overflow, and touch targets.
 - Check keyboard focus order, visible focus, skip links, semantics, labels, alt
   text, contrast, reduced motion, and 44px touch targets.
-- Score authenticity, editorial hierarchy, material character, evidence,
-  restraint, usability, performance, and accessibility from 1 to 5. Fix the
-  weakest category first; strong atmosphere does not excuse a weakness elsewhere.
+- Check a local concept against the visitor tasks in section 3. For routine
+  Prairie Airframe work, score authenticity, editorial hierarchy, material
+  character, evidence, restraint, usability, performance, and accessibility
+  from 1 to 5 and address the weakest category first.
 - For design pull requests, complete the evidence and desktop/mobile review in
   `.github/PULL_REQUEST_TEMPLATE/design-qa.md`.
 
