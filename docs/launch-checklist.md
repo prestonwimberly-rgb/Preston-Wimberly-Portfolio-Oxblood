@@ -96,6 +96,9 @@ steps remain separate approvals.
 
 ### Wimberly Guitars
 
+- On December 12, 2026, Preston approved the Blender print spread for the
+  portfolio. It uses the existing Jack photograph and ad copy. The campaign
+  remains speculative. No print placement or launch is claimed.
 - Preston is the founder. The [workshop website](https://wimberlycustomguitars.com/)
   has a build waitlist for The Jack and accepts expressions of interest for
   The Heirloom, which is in development. Checked November 10, 2026.

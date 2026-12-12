@@ -237,7 +237,7 @@ const projectRecords: Project[] = [
       "The archive contains 410 performance records, 209 archive records, and 125 source records, verified October 5, 2026. Each source note distinguishes documented fact from memory, inference, or an open question."
     ],
     "artifactTitle": "Stories with their sources close by.",
-    "artifactIntro": "The reading path and source ledger make the archive useful both to a casual reader and to someone checking a date or credit.",
+    "artifactIntro": "Readers can follow the story, then check a date or credit against the source ledger.",
     "outcomeTitle": "A scattered band history is now a readable, searchable public archive.",
     "outcome": [
       "The finished archive connects the stories to their chronology, surviving objects, sources, and rights information."
@@ -337,7 +337,7 @@ const projectRecords: Project[] = [
     "kicker": "Creative direction · Positioning · Music",
     "headline": "The right part, played like it matters.",
     "cardSummary": "A focused session-musician site where producers can hear the work, understand the process, and start a project.",
-    "summary": "Producers need to hear the work, understand the offer, and know how to book the session. I reduced two decades across touring, studio recording, and television—on guitar, pedal steel, and bass—to those three decisions.",
+    "summary": "Producers need to hear the work, understand the offer, and know how to book the session. I reduced two decades of touring, studio recording, and television work on guitar, pedal steel, and bass to those three decisions.",
     "image": "/images/preston-session-site.jpg",
     "imageAlt": "prestonwimberly.com homepage with a musician playing guitar",
     "imageCaption": "Earlier desktop capture",
@@ -350,7 +350,7 @@ const projectRecords: Project[] = [
     "ownership": "I wrote the offer, selected the work samples, and designed and built the site for my session practice.",
     "collaboration": "Independent work for my own session practice.",
     "liveUrl": "https://prestonwimberly.com/",
-    "liveLabel": "Visit prestonwimberly.com",
+    "liveLabel": "Listen at prestonwimberly.com",
     "decisionTitle": "Let producers listen before they read the résumé.",
     "decision": [
       "I organized the page around work samples, instruments, process, availability, and inquiry. Guitar, pedal steel, and bass support one clear offer to artists and producers.",

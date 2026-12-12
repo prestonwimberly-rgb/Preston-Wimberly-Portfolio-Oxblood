@@ -1,5 +1,64 @@
 # Shared Codex and Claude handoff
 
+## December 12, 2026 · Guitar print spread and portfolio refinements · Release branch
+
+Preston requested a Blender improvement for `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`
+(`work.prestonwimberly.com`). Started `codex/guitar-print-spread` from
+`main` at `406d9786be75815cee6819d28073042fb3d5c68e`, matching fetched
+`origin/main` and the published Netlify commit. Preston approved the spread and
+the reviewed refinements for release to main. This snapshot precedes the merge.
+No override applied. Pre-existing untracked skills and the Sites mirror stay separate.
+
+The homepage keeps the Jack photograph and links to the
+[local print concept](http://127.0.0.1:4178/work/wimberly-guitars/#print-concept).
+Port 4172 was serving a different project. The spread uses the existing ad
+copy and a detail of the original product photograph. The caption labels it
+as unpublished. A native disclosure retains the original poster, selectable
+copy and uncropped photograph before the existing user-initiated motion study.
+Blender 5.3.1 reopened the local `outputs/blender-spread/The first mark.blend`
+with both textures packed. Only the 2240 × 1600 WebP and its responsive
+variants enter the export. The Blender scene and QA files stay in ignored
+`outputs/blender-spread/`.
+
+Selected work names Preston’s TAP contribution, links to the film comparison
+and counts archive records. The method note gives the leadership profile as an
+example. Updated the tablet crop and TAP share card. The session case links
+to listening before the earlier screenshots and groups the mobile evidence.
+The static export omits nine unused originals totaling 2,468,446 bytes and
+removes inherited social tags from the 404. All originals remain in source.
+
+Changed files
+
+- `app/page.tsx`, `app/globals.css`, `app/case-studies.css`, `components/guitar-campaign.tsx`, `components/project-case.tsx`, `data/projects.ts`
+- `config/images.json`, `config/social-cards.json`, `public/images/wimberly-jack-print-spread.webp`
+- `package.json`, `package-lock.json`, `scripts/export-netlify.mjs`, `scripts/optimize-images.mjs`
+- `tests/rendered-html.test.mjs`, `tests/netlify-export.test.mjs`
+- `README.md`, `docs/design-direction.md`, `docs/launch-checklist.md`, `.codex/SYNC-STATUS.md`
+
+Updated the Cloudflare build tools, minimatch override and locked dependencies.
+On fnm Node 24.23.0, the clean locked install, TypeScript and Git whitespace
+checks passed. `npm run quality` passed lint, built five routes plus the branded
+404, generated 148 responsive images and five social cards, and passed all 24
+tests. The full audit fell from 12 development findings to zero. All eight
+export tests passed in deploy-preview, branch-deploy and production contexts.
+
+Chromium checked all five routes and 404 at 1440, 390 and 320px, 35 internal
+links and fragments, the jump, full-size image, keyboard disclosure, skip links,
+focus, reduced motion, target sizes, image loading, alt text and overflow.
+Nine retired paths and one unknown path returned 404. Both configured redirect
+targets loaded. The local server does not emulate Netlify redirects or headers.
+WebKit also checked the spread and disclosure at all three widths. An initial
+font swap could shift the spread above the viewport. The final anchor spacing
+kept the label and full-size link visible. The preview homepage matches the
+export. The WebP source, export and served copy have identical SHA-256 hashes.
+
+Checked the tractor, film jump and listening link at 768, 820 and 1024px too.
+Local scores out of five were authenticity 5, hierarchy 5, material character 5,
+evidence 4, restraint 5, usability 5, performance 4 and accessibility 4. The
+campaign has no placement or measured result. Keep the unpublished label.
+No local blocker remains. Record the merge, synchronized preview and verified
+production deployment in the release pull request.
+
 ## December 1, 2026 TAP film comparison
 
 Preston requested a local review of the 170-acre airport film example. Branch `codex/tap-film-direction-preview` starts at `f0f313c`. The [comparison](http://127.0.0.1:4172/work/texas-aviation-partners/#film-direction) follows the airshow ad. Both frames show 0:12. Their captions identify the November 2 original and the November 30 revised cut. The text credits Preston’s November 17 reference edit and producer Jeff Goldblatt’s team for the revision.
