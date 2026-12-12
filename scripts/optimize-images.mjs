@@ -77,7 +77,7 @@ for (const [source, expected] of Object.entries(imageManifest)) {
 for (const card of socialCards) {
   const input = path.join(publicDirectory, card.source.replace(/^\//, ""));
   const photograph = await sharp(input)
-    .resize(480, 630, { fit: "cover", position: "centre" })
+    .resize(480, 630, { fit: "cover", position: card.position ?? "centre" })
     .toBuffer();
   await sharp({
     create: { width: 1200, height: 630, channels: 3, background: "#252624" },

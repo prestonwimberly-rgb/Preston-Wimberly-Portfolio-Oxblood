@@ -31,6 +31,7 @@ test("homepage leads with selected work and gives hiring readers direct paths", 
   assert.match(html, /Photograph by Preston Wimberly/);
   const opening = html.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
   const index = opening.match(/<ol class="hero-index"[\s\S]*?<\/ol>/)[0];
+  assert.match(index, /410 performance records/);
   assert.deepEqual([...index.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [
     "/work/texas-aviation-partners/",
     "/work/wimberly-guitars/",
@@ -40,6 +41,9 @@ test("homepage leads with selected work and gives hiring readers direct paths", 
   assert.match(html, /id="writing"/);
   const rows = [...html.matchAll(/<article class="project-row[\s\S]*?<\/article>/g)].map(match => match[0]);
   assert.equal(rows.length, 3);
+  assert.match(rows[0], /Led the website redesign and launch/);
+  assert.match(rows[0], /href="\/work\/texas-aviation-partners\/#film-direction"/);
+  assert.match(rows[1], /href="\/work\/wimberly-guitars\/#print-concept"/);
   for (const [index, title] of ["Texas Aviation Partners", "Wimberly Custom Guitars", "The Wild Feathers"].entries()) {
     assert.ok(rows[index].includes(title));
   }
@@ -145,6 +149,12 @@ test("project status distinguishes launched work from review and speculative wor
   assert.match(guitar, /Jim Wimberly/);
   assert.match(guitar, /Speculative · Not launched/);
   assert.match(guitar, /Print advertisement concept/);
+  const print = guitar.match(/<div class="campaign-print" id="print-concept">[\s\S]*?<\/details>/)?.[0];
+  assert.ok(print, "The homepage print link should land on the spread and its transcript");
+  assert.match(print, /href="\/images\/wimberly-jack-print-spread\.webp"/);
+  assert.match(print, /<img\b[^>]*src="\/images\/wimberly-jack-print-spread\.webp"[^>]*loading="lazy"/);
+  assert.match(print, /<figcaption>[^<]*Unpublished Blender mockup/);
+  assert.match(print, /<details>[\s\S]*Read the ad[\s\S]*We choose the walnut\.[\s\S]*Join the waitlist\./);
   assert.match(guitar, /Three-frame social sequence concept/);
   assert.match(guitar, /Launch email concept/);
   assert.match(guitar, /join the waitlist/i);
@@ -155,6 +165,18 @@ test("project status distinguishes launched work from review and speculative wor
   assert.doesNotMatch(guitarMain, /class="case-image"/);
   assert.ok(guitar.indexOf('id="case-artifacts-title"') < guitar.indexOf('id="campaign-title"'));
   assert.match(guitar.match(/<header class="case-hero">[\s\S]*?<\/header>/)[0], /href="https:\/\/wimberlycustomguitars\.com\/"/);
+});
+
+test("session case leads with listening and keeps mobile context with the capture", async () => {
+  const html = await (await render("/work/preston-session-site")).text();
+  const hero = html.match(/<header class="case-hero">[\s\S]*?<\/header>/)[0];
+  assert.match(hero, /href="https:\/\/prestonwimberly\.com\/"[^>]*>Listen at prestonwimberly\.com/);
+  assert.match(html, /Screenshots from an earlier version/);
+  const phone = html.match(/<div class="case-mobile-capture">[\s\S]*?<p class="case-capture-intro">[\s\S]*?<\/p>/)[0];
+  assert.match(phone, /href="\/images\/preston-session-mobile.jpg"/);
+  assert.match(phone, /href="\/images\/preston-session-site.jpg"/);
+  assert.match(phone, /Audio, services, process, and direct contact/);
+  assert.match(html, /<section class="case-artifacts case-wide-only"/);
 });
 
 test("server-renders unknown and retired routes with the portfolio 404", async () => {

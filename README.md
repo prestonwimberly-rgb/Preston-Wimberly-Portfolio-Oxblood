@@ -122,7 +122,13 @@ and a fully disallowing robots file.
 
 Generated assets live in `public/optimized/` and `public/social/`. They are not
 committed; `npm run build` recreates them from `config/images.json` and
-`config/social-cards.json`.
+`config/social-cards.json`. A card can set `position` for a specific crop.
+The default is centered.
+
+`scripts/export-netlify.mjs` excludes archived photographs and video by exact
+path. Keep the originals in source and remove a path from `archivedMedia`
+before linking it again. The export tests check linked files and flag unused
+copies in the published images and video directories.
 
 To regenerate the résumé, run `python3 scripts/prepare-portfolio-pdfs.py resume`
 with ReportLab installed. Check the one-page PDF in `public/downloads/` before release.

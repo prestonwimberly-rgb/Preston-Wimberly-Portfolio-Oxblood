@@ -224,7 +224,7 @@ img {
   grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
   margin: 0 auto;
   max-width: none;
-  min-height: calc(100svh - 72px);
+  min-height: min(100svh - 72px, 95vw);
 }
 
 .hero-copy {
@@ -358,6 +358,10 @@ img {
   background: var(--paper-deep);
   overflow: hidden;
   position: relative;
+}
+
+.hero-image img {
+  object-position: 20% center;
 }
 
 .hero-visual figcaption {
@@ -571,35 +575,12 @@ img {
 
 .practice-note-copy {
   align-self: end;
-}
-
-.practice-note-copy > p {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: clamp(1.08rem, 1.4vw, 1.3rem);
   line-height: 1.65;
-  margin: 0 0 44px;
-  max-width: 600px;
-}
-
-.practice-note-copy ul {
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  font-size: 0.76rem;
-  font-weight: 700;
-  gap: 8px 0;
-  letter-spacing: 0.1em;
-  list-style: none;
   margin: 0;
-  padding: 20px 0;
-  text-transform: uppercase;
-}
-
-.practice-note-copy li:not(:last-child)::after {
-  color: var(--ink-soft);
-  content: " / ";
-  padding: 0 var(--space-1);
+  max-width: 600px;
 }
 
 .compact-heading {
@@ -835,6 +816,12 @@ img {
 }
 
 
+@media (min-width: 761px) and (max-aspect-ratio: 6/5) {
+  .hero-image img {
+    object-position: 12% center;
+  }
+}
+
 @media (max-width: 1050px) {
   .hero {
     grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
@@ -854,6 +841,7 @@ img {
 
   .practice-note {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .writing-card {

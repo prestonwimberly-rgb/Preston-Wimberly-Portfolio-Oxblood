@@ -254,3 +254,24 @@ selects an image at the viewport width.
 The guitar case study labels its opening gallery as earlier website captures.
 The TAP case study links the October 2 City Manager’s Weekly Report beside
 the Before / After comparison.
+
+### Guitar print spread and case-study links · December 12, 2026
+
+Selected Work keeps the Jack photograph and links directly to the unpublished
+print concept. The Blender spread puts the headline on the left and a detail
+of the original photograph on the right. The caption identifies the mockup
+at the link destination. The original poster opens beneath it with selectable
+copy and the uncropped photograph. The motion study follows as before.
+
+The site uses a static WebP master and the existing responsive image pipeline.
+If the ad copy changes, update both the page artwork in Blender and the HTML
+poster. Keep the scene and source textures outside the public export.
+
+The aviation row names the contribution and links to the two film titles.
+The opening index counts performance records. The working method note shows
+how a request from leadership became a published profile. Keep both tractor
+wheels in the portrait tablet crop and the windsock visible on the TAP card.
+
+Lead the session case with a link to the current listening page. Label the
+earlier captures and keep the service sequence beside the phone example on
+small screens.

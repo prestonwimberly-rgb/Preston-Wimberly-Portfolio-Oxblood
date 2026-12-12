@@ -93,8 +93,25 @@ async function render(route, expectedStatus = 200) {
   return html;
 }
 
+// Keep the historical originals in public/ without publishing them. Other
+// files can be direct downloads even when no portfolio page links to them.
+const archivedMedia = new Set([
+  "images/tap-projects-live.png",
+  "images/tap-san-marcos-live.png",
+  "images/tap-site-after.jpg",
+  "images/wild-feathers-mobile.jpg",
+  "images/wild-feathers-site.jpg",
+  "images/wild-feathers-timeline-live.png",
+  "images/wimberly-reference.avif",
+  "images/wimberly-workshop-hero.avif",
+  "video/wimberly-material-study.mp4",
+].map((file) => path.join(clientDirectory, file)));
+
 await rm(outputDirectory, { recursive: true, force: true });
-await cp(clientDirectory, outputDirectory, { recursive: true });
+await cp(clientDirectory, outputDirectory, {
+  recursive: true,
+  filter: (source) => !archivedMedia.has(source),
+});
 
 // stripRuntime removes every script reference, so the framework's client
 // chunks, build-id manifests, and Vite metadata are unreachable. Keep only
@@ -145,7 +162,8 @@ await writeFile(
   path.join(outputDirectory, "404.html"),
   (await render("/__portfolio-not-found__/", 404))
     .replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/gi, "")
-    .replace(/<meta\b(?=[^>]*\bproperty=["']og:url["'])[^>]*>/gi, "")
+    // The layout's homepage card does not describe missing pages.
+    .replace(/<meta\b(?=[^>]*\b(?:property|name)=["'](?:og|twitter):)[^>]*>/gi, "")
     // The framework's noindex tag and inherited layout robots can conflict.
     .replace(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi, "")
     .replace(/<\/head>/i, '<meta name="robots" content="noindex, nofollow"/></head>'),

@@ -2,6 +2,12 @@ import assert from "node:assert/strict";
 import { readdir, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 import { projectSlugs } from "../data/project-order.mjs";
+import { isIndexableContext } from "../lib/deployment.mjs";
+
+const deployment = JSON.parse(
+  await readFile(new URL("../config/deployment.json", import.meta.url), "utf8"),
+);
+const isIndexable = isIndexableContext(process.env.CONTEXT, deployment.nonIndexableContexts);
 
 const pages = [
   ["../netlify-dist/index.html", /Clear direction/, "https://work.prestonwimberly.com/", "home", "Preston Wimberly | Creative Director"],
@@ -41,9 +47,13 @@ test("exports every portfolio route as standalone Netlify HTML", async () => {
     assert.ok(html.includes(`<title>${title}</title>`));
     assert.ok(html.includes(`rel="canonical" href="${canonicalUrl}"`));
     assert.ok(html.includes(`property="og:url" content="${canonicalUrl}"`));
-    assert.match(html, /name="robots" content="index, follow"/i);
+    const robots = [...html.matchAll(/<meta\b[^>]*name="robots"[^>]*>/gi)];
+    assert.equal(robots.length, 1, `${relativePath} must have one robots directive`);
+    assert.match(
+      robots[0][0],
+      isIndexable ? /content="index, follow"/i : /content="noindex, nofollow, noarchive"/i,
+    );
     assert.match(html, /name="twitter:card" content="summary_large_image"/i);
-    assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/i);
     assert.match(html, /rel="icon" href="\/favicon\.svg"/i);
     assert.match(html, /<picture class="responsive-picture">/i);
     assert.match(html, /srcset="\/optimized\/[^"']+\.avif [0-9]+w/i);
@@ -80,22 +90,27 @@ test("keeps page metadata in <head> on every exported page", async () => {
     const html = await readFile(file, "utf8");
     const head = html.slice(0, html.search(/<\/head>/i));
     const body = html.slice(head.length);
-    for (const pattern of [/<title>/i, /name="description"/i, /name="robots"/i, /property="og:title"/i, /name="twitter:card"/i]) {
+    const patterns = [/<title>/i, /name="description"/i, /name="robots"/i];
+    if (!file.pathname.endsWith("/404.html")) {
+      patterns.push(/property="og:title"/i, /name="twitter:card"/i);
+    }
+    for (const pattern of patterns) {
       assert.match(head, pattern, `${file.pathname} is missing ${pattern} in <head>`);
       assert.doesNotMatch(body, pattern, `${file.pathname} renders ${pattern} in <body>`);
     }
   }
 });
 
-test("every local asset referenced by exported HTML and CSS exists", async () => {
+test("exports all linked assets and leaves unused photos and videos out", async () => {
   const references = new Set();
   for (const file of await exportedFiles(".html")) {
     const html = await readFile(file, "utf8");
-    for (const [, attribute, value] of html.matchAll(/\b(src|srcset|href|content)="([^"]+)"/g)) {
+    for (const [, attribute, value] of html.matchAll(/\b(src|srcset|href|content|poster)="([^"]+)"/g)) {
       const candidates = attribute === "srcset" ? value.split(",").map((part) => part.trim().split(/\s+/)[0]) : [value];
       for (const candidate of candidates) {
-        if (/^\/(?:_next|optimized|images|social|video|downloads)\/|^\/favicon\./.test(candidate)) {
-          references.add(decodeURI(candidate.split(/[?#]/)[0]));
+        const localPath = candidate.replace(/^https:\/\/work\.prestonwimberly\.com(?=\/)/, "");
+        if (/^\/(?:_next|optimized|images|social|video|downloads)\/|^\/favicon\./.test(localPath)) {
+          references.add(decodeURI(localPath.split(/[?#]/)[0]));
         }
       }
     }
@@ -109,6 +124,12 @@ test("every local asset referenced by exported HTML and CSS exists", async () =>
   assert.ok(references.size > 20);
   for (const reference of references) {
     await assert.doesNotReject(stat(new URL(`.${reference}`, exportRoot)), `${reference} is referenced but not exported`);
+  }
+  for (const directory of ["images/", "video/"]) {
+    for (const file of await exportedFiles("", new URL(directory, exportRoot))) {
+      const reference = decodeURI(file.pathname.slice(exportRoot.pathname.length - 1));
+      assert.ok(references.has(reference), `${reference} was published without a page or CSS reference`);
+    }
   }
 });
 
@@ -127,10 +148,11 @@ test("exports crawl files for every canonical route", async () => {
     "utf8",
   );
 
-  assert.match(robots, /Allow: \//);
-  assert.match(
+  assert.equal(
     robots,
-    /Sitemap: https:\/\/work\.prestonwimberly\.com\/sitemap\.xml/,
+    isIndexable
+      ? "User-agent: *\nAllow: /\n\nSitemap: https://work.prestonwimberly.com/sitemap.xml\n"
+      : "User-agent: *\nDisallow: /\n",
   );
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
   assert.deepEqual(locations.sort(), pages.map(([, , url]) => url).sort());
@@ -190,7 +212,7 @@ test("exports a branded, non-indexable 404 page", async () => {
   assert.equal(robots.length, 1, "404 must have one unambiguous robots directive");
   assert.match(robots[0][0], /content="noindex, nofollow"/i);
   assert.doesNotMatch(html, /rel="canonical"/i);
-  assert.doesNotMatch(html, /property="og:url"/i);
+  assert.doesNotMatch(html, /(?:property|name)=["'](?:og|twitter):/i);
   assert.doesNotMatch(
     html,
     /<script\b(?![^>]*\btype=["']application\/ld\+json["'])/i,

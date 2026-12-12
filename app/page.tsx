@@ -7,14 +7,17 @@ import { featuredProjects } from "@/data/projects";
 import { mailtoHref, siteConfig } from "@/lib/site";
 import { homeStructuredData } from "@/lib/structured-data";
 
-const workingMethod = ["Report", "Position", "Direct", "Write", "Photograph", "Build"];
+const projectLinks: Record<string, { anchor: string; label: string } | undefined> = {
+  "texas-aviation-partners": { anchor: "film-direction", label: "Compare the film titles" },
+  "wimberly-guitars": { anchor: "print-concept", label: "View the print concept" },
+};
 
 const inquiryHref = mailtoHref("Creative direction conversation");
 
 const heroIndex = [
   { number: "01", href: "/work/texas-aviation-partners/", title: "Texas Aviation Partners", fact: "Website redesign, service copy, and airport photography" },
   { number: "02", href: "/work/wimberly-guitars/", title: "Wimberly Guitars", fact: "Workshop with an open build waitlist" },
-  { number: "03", href: "/work/wild-feathers/", title: "The Wild Feathers", fact: "Public archive of 410 performances" },
+  { number: "03", href: "/work/wild-feathers/", title: "The Wild Feathers", fact: "Public archive of 410 performance records" },
 ];
 
 const writing = [
@@ -109,7 +112,6 @@ export default function Home() {
                 alt="A green tractor tows runway-maintenance equipment across a runway beneath large clouds."
                 priority
                 sizes="(max-width: 760px) 100vw, 1280px"
-                style={{ objectPosition: "20% center" }}
               />
             </div>
             <figcaption>
@@ -127,6 +129,7 @@ export default function Home() {
 
           <div className="project-list">
             {featuredProjects.map((project, index) => {
+              const projectLink = projectLinks[project.slug];
               const image = project.homepageImage ?? project.image;
               const imageAlt = project.homepageImageAlt ?? project.imageAlt;
               const imageCaption =
@@ -187,7 +190,7 @@ export default function Home() {
                     </blockquote>
                   ) : null}
                   <p className="project-meta">
-                    <span>{project.role}</span><span className="project-year">{project.year}</span>
+                    <span>{project.caseRole ?? project.role}</span><span className="project-year">{project.year}</span>
                   </p>
                   <p className="project-proof">
                     {project.homepageProof ?? project.outcomeTitle}
@@ -195,6 +198,13 @@ export default function Home() {
                   <Link className="text-link" href={`/work/${project.slug}/`}>
                     Read the case study <span aria-hidden="true">↗</span>
                   </Link>
+                  {projectLink ? (
+                    <p className="project-live-link">
+                      <Link className="text-link" href={`/work/${project.slug}/#${projectLink.anchor}`}>
+                        {projectLink.label} <span aria-hidden="true">↗</span>
+                      </Link>
+                    </p>
+                  ) : null}
                   {project.slug === "wild-feathers" ? <p className="project-live-link"><a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">Visit the live archive <span aria-hidden="true">↗</span></a></p> : null}
                 </div>
               </article>
@@ -208,17 +218,11 @@ export default function Home() {
             <p className="section-number">02 / Working method</p>
             <h2 id="practice-title">Start with the people doing the work.</h2>
           </div>
-          <div className="practice-note-copy">
-            <p>
-              I interview the people doing the work, establish the position, and
-              carry it through writing, photography, design, and the finished site.
-            </p>
-            <ul aria-label="Working method disciplines">
-              {workingMethod.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
+          <p className="practice-note-copy">
+            Texas Aviation Partners wanted readers to know more about Jim
+            Wimberly’s years at Southwest Airlines. I wrote a profile that
+            connects his time at the airline to how TAP runs airports today.
+          </p>
         </section>
 
         <section className="section writing-section" id="writing" aria-labelledby="writing-title">
@@ -295,8 +299,7 @@ export default function Home() {
             I’m open to agency and in-house roles in creative direction, brand,
             and editorial work. For independent projects, I can help with brand
             positioning, a website launch or refresh, or photography and sales
-            materials. I’m most useful where setting the direction and making
-            the work belong together. Tell me about the team or assignment.
+            materials. Tell me about the team or assignment.
           </p>
           <a href={inquiryHref}>Start a conversation ↗</a>
           <p className="contact-email"><a href={inquiryHref}>{siteConfig.email}</a></p>

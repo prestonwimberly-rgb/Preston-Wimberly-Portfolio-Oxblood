@@ -37,10 +37,12 @@ function CaseArtifacts({ project, leading = false, mobileCapture, desktopCapture
   mobileCapture?: ProjectArtifact;
   desktopCapture?: string;
 }) {
-  const artifacts = leading ? project.leadArtifacts ?? project.artifacts : project.artifacts;
+  const artifacts = (leading ? project.leadArtifacts ?? project.artifacts : project.artifacts)
+    .filter(artifact => artifact.src !== project.image);
+  const onlyPhoneCapture = !leading && artifacts.length === 1 && artifacts[0] === mobileCapture;
   const showHeading = leading || !project.leadArtifacts?.length;
   return (
-    <section className={`case-artifacts${leading ? " case-artifacts-lead" : ""}`}
+    <section className={`case-artifacts${leading ? " case-artifacts-lead" : ""}${onlyPhoneCapture ? " case-wide-only" : ""}`}
       aria-labelledby={showHeading ? "case-artifacts-title" : undefined}
       aria-label={showHeading ? undefined : "Supporting photographs"}>
       {showHeading ? leading ? (
@@ -54,7 +56,7 @@ function CaseArtifacts({ project, leading = false, mobileCapture, desktopCapture
         </header>
       ) : <header className="case-section-heading"><p className="section-number">The work</p><div><h2 id="case-artifacts-title">{project.artifactTitle}</h2><p>{project.artifactIntro}</p></div></header> : null}
       <div className="artifact-grid">
-        {artifacts.filter(a => a.src !== project.image).map(artifact => {
+        {artifacts.map(artifact => {
           const isPhoneCapture = artifact === mobileCapture;
           const wideOnly = leading ? artifact.src === desktopCapture : isPhoneCapture;
           const leadOnPhone = leading && isPhoneCapture;
@@ -93,6 +95,7 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
   const desktopCapture = mobileCapture ? project.artifacts.find(artifact => artifact.format === "landscape")?.src : undefined;
   const image = isWorkshop ? null : (
     <>
+      {project.slug === "preston-session-site" ? <p className="case-capture-label">Screenshots from an earlier version</p> : null}
       <figure className={`case-image${mobileCapture ? " case-wide-only" : ""}`}>
         <div className="case-image-frame" style={{ aspectRatio: project.imageAspect ?? (project.imageFit === "cover" ? "16 / 9" : "8 / 5") }}>
           <ResponsiveImage src={project.image} alt={project.imageAlt} priority={!hasLeadArtifacts && !mobileCapture} sizes="100vw"
@@ -100,10 +103,13 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         </div>
         <figcaption>{project.imageCaption}{project.imageCredit ? <span>{project.imageCredit}</span> : null}</figcaption>
       </figure>
-      {mobileCapture ? <figure className="artifact artifact-portrait case-phone-evidence case-mobile-capture">
-        <ArtifactImage artifact={mobileCapture} sizes={phoneCaptureSizes} />
-        <CaptureCaption artifact={mobileCapture} desktopCapture={desktopCapture} />
-      </figure> : null}
+      {mobileCapture ? <div className="case-mobile-capture">
+        <figure className="artifact artifact-portrait case-phone-evidence">
+          <ArtifactImage artifact={mobileCapture} sizes={phoneCaptureSizes} />
+          <CaptureCaption artifact={mobileCapture} desktopCapture={desktopCapture} />
+        </figure>
+        <p className="case-capture-intro">{project.artifactIntro}</p>
+      </div> : null}
     </>
   );
   return (
@@ -116,7 +122,7 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         <p className="case-role-line">{project.caseRole ?? project.role}</p>
         {project.caseRole ? <p className="case-role-summary">{project.ownership}</p> : null}
         <div className="case-status"><span>{project.engagementType}</span><strong>{project.status}</strong></div>
-        {project.liveUrl && project.slug !== "preston-session-site" ? (
+        {project.liveUrl ? (
           <a className="text-link case-live-link" href={project.liveUrl} target="_blank" rel="noreferrer">{project.liveLabel} <span aria-hidden="true">↗</span></a>
         ) : null}
       </header>
