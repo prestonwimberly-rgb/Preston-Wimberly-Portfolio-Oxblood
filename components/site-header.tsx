@@ -21,7 +21,7 @@ export function SiteHeader({ skipHref, home = false, contactHref }: SiteHeaderPr
         )}
         <nav className="site-nav" aria-label="Primary navigation">
           <a href={`${root}#work`}>Work</a>
-          <a className="nav-secondary" href={`${root}#writing`}>Writing</a>
+          <a href={`${root}#writing`}>Writing</a>
           <a className="nav-secondary" href={`${root}#about`}>About</a>
           <a href="/downloads/preston-wimberly-resume.pdf">Résumé</a>
           <a href={contactHref}>Contact <span aria-hidden="true">↗</span></a>

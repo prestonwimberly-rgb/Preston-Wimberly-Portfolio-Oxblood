@@ -15,6 +15,7 @@ const pages = [
   ["../netlify-dist/work/wild-feathers/index.html", /A band’s history, told from inside/, "https://work.prestonwimberly.com/work/wild-feathers/", "wild-feathers", "The Wild Feathers Archive Creative Direction | Preston Wimberly"],
   ["../netlify-dist/work/wimberly-guitars/index.html", /Building a guitar brand/, "https://work.prestonwimberly.com/work/wimberly-guitars/", "wimberly-guitars", "Wimberly Custom Guitars Creative Direction | Preston Wimberly"],
   ["../netlify-dist/work/preston-session-site/index.html", /The right part, played like it matters/, "https://work.prestonwimberly.com/work/preston-session-site/", "preston-session-site", "prestonwimberly.com Creative Direction | Preston Wimberly"],
+  ["../netlify-dist/writing/becoming-sir/index.html", /We meet our fathers somewhere in the middle of their lives/, "https://work.prestonwimberly.com/writing/becoming-sir/", "becoming-sir", "Becoming Sir | Preston Wimberly"],
 ];
 
 const exportRoot = new URL("../netlify-dist/", import.meta.url);
@@ -55,8 +56,10 @@ test("exports every portfolio route as standalone Netlify HTML", async () => {
     );
     assert.match(html, /name="twitter:card" content="summary_large_image"/i);
     assert.match(html, /rel="icon" href="\/favicon\.svg"/i);
-    assert.match(html, /<picture class="responsive-picture">/i);
-    assert.match(html, /srcset="\/optimized\/[^"']+\.avif [0-9]+w/i);
+    if (socialSlug !== "becoming-sir") {
+      assert.match(html, /<picture class="responsive-picture">/i);
+      assert.match(html, /srcset="\/optimized\/[^"']+\.avif [0-9]+w/i);
+    }
     assert.ok(html.includes(`/social/${socialSlug}.jpg`));
     const [jsonLd] = structuredData(html);
     assert.equal(jsonLd["@context"], "https://schema.org");
@@ -72,6 +75,12 @@ test("exports every portfolio route as standalone Netlify HTML", async () => {
         jsonLd["@graph"].filter((node) => node["@type"] === "CreativeWork").length,
         3,
       );
+    } else if (socialSlug === "becoming-sir") {
+      const essay = jsonLd["@graph"].find((node) => node["@type"] === "Article");
+      assert.equal(essay?.headline, "Becoming Sir");
+      assert.equal(essay.url, canonicalUrl);
+      assert.equal(essay.author["@id"], person["@id"]);
+      assert.match(html, /property="og:type" content="article"/);
     } else {
       assert.equal(
         jsonLd["@graph"].filter((node) => node["@type"] === "CreativeWork").length,

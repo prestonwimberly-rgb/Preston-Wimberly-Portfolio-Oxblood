@@ -35,6 +35,11 @@ typography:
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.6
+  essay:
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem)"
+    fontWeight: 400
+    lineHeight: 1.55
   label:
     fontFamily: "Archivo, Arial, sans-serif"
     fontSize: "0.75rem"
@@ -97,7 +102,7 @@ The runway photograph leads the homepage. Preston’s name sits across the
 sky. A small Creative Director label and the navigation sit above it. The
 image and its caption link to the Texas Aviation Partners case study.
 
-Khand and italic Newsreader share the name and contact heading. Newsreader
+Khand and italic Newsreader share the name. Upright Newsreader
 carries the narrative. Archivo handles navigation and captions. IBM Plex
 Mono marks numbers, dates and identifiers.
 
@@ -161,8 +166,8 @@ and IBM Plex Mono 400 and 500.
 ### Hierarchy
 - **Display** pairs “Preston” in Khand 560 at 14.78cqw with “Wimberly” in
   Newsreader 400 italic at 0.96em. The small-screen size is 14.5cqw. Keep
-  both words on one line. The Writing heading repeats the pairing. Contact
-  uses Khand 610 with the same italic accent.
+  both words on one line. Reserve italics for the surname in this pairing.
+  Section headings and Contact use upright Khand.
 - **Headline** uses Newsreader for editorial headings and the introduction
   to Selected Work.
 - **Title** uses Khand for homepage project names, case titles and
@@ -188,8 +193,8 @@ and identifiers, never as texture.
 The homepage opens with a full-width runway photograph. Its caption leads
 into a short first-person introduction under Selected Work. Alternate the
 first two project photographs and text columns. Run the band photograph
-across the page. Set the first-person excerpt in italic Newsreader on
-Instrument Black. Follow it with Writing, About, contact and the footer.
+across the page. Set the first-person excerpt in upright Newsreader on
+Instrument Black. Follow it with Writing, Independent work, About, contact and the footer.
 Keep the Southwest Airlines request with the Jim Wimberly profile.
 
 Use the project name as the main heading on each case. Keep the role and
@@ -236,7 +241,7 @@ and all five members of The Wild Feathers in the panorama.
   On interior pages, show Preston’s name as a home link in Instrument Black
   on Prairie Bone.
 - Offer Work, Writing, About, Résumé and Contact on desktop. Keep Work,
-  Résumé and Contact on phones. Use a plain text link for Contact.
+  Writing, Résumé and Contact on phones. Use a plain text link for Contact.
 - Show the hover underline immediately and retain the translucent Aluminum
   tap highlight on touch devices.
 
@@ -253,10 +258,15 @@ or public archive. Rows alternate sides on desktop and stack on phones.
 
 ### Guitar campaign
 Keep the speculative label and “The mark you’d never fix.” inside the
-print link target, above the open spread. Set the headline in Newsreader
-with “you’d never fix.” in italic. Leave the proposed test in the disclosure.
+print link target, above the open spread. Set the headline in upright
+Newsreader. Leave the proposed test in the disclosure.
 
 ### Writing Rows
+Lead with the essay title beside an excerpt. Stack them on phones.
+The reading page opens with the title, byline and month. Set the essay
+in upright Newsreader at 19–23px with a 40rem maximum line width.
+Preserve the four indents from the original PDF.
+
 Set the label, title, note and arrow in four columns between 1px Aluminum
 rules. Desktop rows start at 120px tall. Use Newsreader 400 for the title.
 Fine-pointer hover switches the fill to Airframe Aluminum and the label and
@@ -268,8 +278,8 @@ photograph opens across the tractor over 2.5 seconds. Show the final image
 immediately when the visitor requests reduced motion.
 
 ### Contact Section
-Use a full-width Aviation Blue section with “Let’s talk.” in white. Set
-“talk.” in italic Newsreader. Keep one short paragraph and one visible,
+Use a full-width Aviation Blue section with “Let’s talk.” in white Khand.
+Keep one short paragraph and one visible,
 underlined email address.
 
 ## Do's and Don'ts

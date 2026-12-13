@@ -10,7 +10,7 @@ export function GuitarCampaign({ motionStudy }: { motionStudy?: Project["motionS
       <div className="campaign-print" id="print-concept">
         <header className="campaign-intro">
           <p className="section-number">Speculative · Not launched</p>
-          <h2 id="campaign-title">The mark <em>you’d never fix.</em></h2>
+          <h2 id="campaign-title">The mark you’d never fix.</h2>
         </header>
         <figure>
           <a className="campaign-spread" href={printSpread}>

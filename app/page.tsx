@@ -22,13 +22,6 @@ const chapters = [
 
 const writing = [
   {
-    type: "Website copy · Aviation",
-    title: "Texas Aviation Partners service pages",
-    description:
-      "I paired each service with examples from airports TAP runs.",
-    href: "https://texasaviationpartners.com/capabilities/",
-  },
-  {
     type: "Essay · Guitar making",
     title: "On the slowness of oil",
     description:
@@ -48,13 +41,6 @@ const writing = [
     description:
       "TAP asked for more about Jim’s time at Southwest Airlines. I traced its influence on how TAP runs airports today.",
     href: "https://texasaviationpartners.com/about/jim-wimberly/",
-  },
-  {
-    type: "Website · Session musician",
-    title: "The right part, played like it matters.",
-    description:
-      "A website built around the first question a producer asks. What does he sound like?",
-    href: "/work/preston-session-site/",
   },
 ];
 
@@ -196,6 +182,11 @@ export default function Home() {
                         {projectLink.label} <span aria-hidden="true">↗</span>
                       </Link>
                     ) : null}
+                    {project.slug === "texas-aviation-partners" ? (
+                      <a className="text-link" href="https://texasaviationpartners.com/capabilities/" target="_blank" rel="noreferrer">
+                        Service pages <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : null}
                     {project.slug === "wild-feathers" ? (
                       <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">
                         Visit the live archive <span aria-hidden="true">↗</span>
@@ -220,7 +211,35 @@ export default function Home() {
         </section>
 
         <section className="section writing-section" id="writing" aria-labelledby="writing-title">
-          <h2 id="writing-title"><span className="section-number">02 / </span>Writing <em>&amp; independent work</em></h2>
+          <h2 id="writing-title"><span className="section-number">02 / </span>Writing</h2>
+          <Link className="essay-feature" href="/writing/becoming-sir/" aria-labelledby="essay-title essay-action">
+            <div>
+              <p className="project-kicker">Personal essay</p>
+              <h3 id="essay-title">Becoming Sir</h3>
+            </div>
+            <div>
+              <blockquote>
+                “We meet our fathers somewhere in the middle of their lives and assume they have always been that age.”
+              </blockquote>
+              <span className="text-link" id="essay-action">
+                Read the essay <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </Link>
+          <div className="writing-list">
+            {writing.map((item) => (
+              <a className="writing-card" href={item.href} key={item.title} target="_blank" rel="noreferrer">
+                <p>{item.type}</p>
+                <h3>{item.title}</h3>
+                <span>{item.description}</span>
+                <b aria-hidden="true">↗</b>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section className="section independent-section" id="independent" aria-labelledby="independent-title">
+          <h2 id="independent-title"><span className="section-number">03 / </span>Independent work</h2>
           <a
             className="film-feature"
             id="afterlight"
@@ -249,25 +268,12 @@ export default function Home() {
               </span>
             </div>
           </a>
-          <div className="writing-list">
-            {writing.map((item) => {
-              const external = item.href.startsWith("http");
-              return (
-                <a
-                  className="writing-card"
-                  href={item.href}
-                  key={item.title}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noreferrer" : undefined}
-                >
-                  <p>{item.type}</p>
-                  <h3>{item.title}</h3>
-                  <span>{item.description}</span>
-                  <b aria-hidden="true">{external ? "↗" : "→"}</b>
-                </a>
-              );
-            })}
-          </div>
+          <Link className="writing-card" href="/work/preston-session-site/">
+            <p>Website · Session musician</p>
+            <h3>The right part, played like it matters.</h3>
+            <span>A website built around the first question a producer asks. What does he sound like?</span>
+            <b aria-hidden="true">→</b>
+          </Link>
         </section>
 
         <section className="about-section" id="about" aria-labelledby="about-title">
@@ -283,11 +289,11 @@ export default function Home() {
             <figcaption>Preston Wimberly in performance.</figcaption>
           </figure>
           <div className="about-copy">
-            <h2 id="about-title" className="section-number">03 / About</h2>
+            <h2 id="about-title" className="section-number">04 / About</h2>
             <p className="about-lead">
               I’ve sold advertising at Texas Monthly, toured the country in a band,
-              founded a guitar company and led creative work for airports.{" "}
-              <em>I write, photograph, design and direct.</em>
+              founded a guitar company and led creative work for airports.
+              I write, photograph, design and direct.
             </p>
             <p>
               Texas Monthly was my first job out of college. From 2008 to 2011,
@@ -311,7 +317,7 @@ export default function Home() {
         </section>
 
         <section className="contact-section" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">Let’s <em>talk.</em></h2>
+          <h2 id="contact-title">Let’s talk.</h2>
           <p className="contact-fit">
             I’m open to agency and in-house roles in creative direction, brand
             and editorial work. I also take on independent projects in branding,
