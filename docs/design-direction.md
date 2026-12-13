@@ -23,7 +23,7 @@ The primary path is to scan the work, open the most relevant case study, and the
 
 ## Portfolio-specific decisions
 
-- Use Archivo for orientation, headlines, and structure; Newsreader for narrative, captions, and human consequence; and IBM Plex Mono only for true dates and identifiers.
+- The [local preview](#full-width-portfolio--december-13-2026) pairs Khand with Newsreader italic for Preston’s name. Khand carries project names, Newsreader handles narrative, Archivo sets navigation and captions, and IBM Plex Mono marks dates and identifiers.
 - Keep square geometry. Do not introduce rounded cards or soft shadows unless a future interaction has a functional need for them.
 - Use the verified Prairie Airframe palette: Prairie Bone, Airframe Aluminum, Aviation Blue, Instrument Black, Saddle, Walnut, Field Olive, and Wright Brick.
 - Preserve the large display scale and occasional sub-1.0 line height where the type is acting as composition rather than body copy.
@@ -38,33 +38,37 @@ Prairie Airframe provides the governing visual system. Its warm-object / cool-fr
 tension connects aviation, music, craft, writing, photography, and web work without
 turning the portfolio into an aviation theme.
 
-- Keep the homepage opening concise and evidence-led. The first screen must
-  establish Creative Director before it introduces mediums or services.
-- Introduce Preston’s work above the project index. Each project opens its case
-  study directly. Keep links to the selected-work overview and writing samples.
-- Present working method as one editorial note rather than a grid of capability
-  cards.
-- Put the strongest artifact directly after a short brief and before dense
-  project details. Keep ownership and collaboration compact and easy to scan.
-- Keep captions factual and adjacent to the image. Material character comes from
-  the photographs, type, rules, and spacing rather than gradients or global
-  texture effects.
-- Frame the primary homepage work as three editorial chapters: The Airfield,
-  The Object, and The Road, in that order. Keep the musician case available
-  through the Writing section and the case-study sequence.
-- Keep the case-study brief short, then show the strongest artifact before
-  dense project detail. Selected work precedes the process explanation. The
-  archive adds a direct writing sample, the workshop includes a clearly labeled
-  campaign concept, and the musician case stays compact.
+- Lead with the full-width runway photograph. Place Preston’s name across
+  the sky with Creative Director and the navigation above it. Keep the name
+  still during the reveal. The photograph opens Texas Aviation Partners.
+- Use the 3:2 Lightroom crop of `IMG_6319.DNG` for the cover. The 2880px
+  source keeps the tractor, driver and machinery in frame on phones. Apply
+  contrast and a single gradient in CSS for a deeper blue sky behind the
+  lettering and warm pavement. Keep the credit beside the case link on
+  desktop and below it on phones. The TAP case retains its separate edit.
+- Introduce the three chapters once, under Selected Work. Follow The
+  Airfield, The Object and The Road in order. Place the first-person excerpt
+  below the band panorama. Keep the musician case available through Writing
+  and the case-study sequence.
+- Open Writing & independent work with [Afterlight](https://prestonwimberly.com/afterlight).
+  Pair the uncropped 2:1 cover with Preston’s account of playing both steel
+  parts. The entire feature opens the film and playable E9 on the musician
+  site. Load only the still on the portfolio. Keep the TAP service pages
+  first among the writing samples.
+- Give each case the project name as its main heading. Identify Preston’s
+  role and link to the live work. Show the first artifact before the longer
+  brief. Keep captions with the evidence and distinguish the campaign
+  concept from launched work.
+- Put TAP’s request about Jim Wimberly’s Southwest Airlines years in the
+  profile entry under Writing. Keep the full exchange in the TAP case.
 - Follow TAP’s website comparison with the leadership request, the published
   profile, and the airshow advertisement with its printed program. Keep the
   website decision and its annotated detail together later in the case.
-- Use the existing first-person excerpt within the homepage’s archive entry.
 - The guitar campaign, “The mark you’d never fix,” uses a new-instrument print
   concept and proposed player stories, film, and email. Label production treatments
   clearly; never invent participants, instrument wear, recorded answers, or results.
-- At phone widths, retain Work, Résumé, and Contact in the header and give the
-  tractor photograph a short landscape frame that keeps the vehicle intact.
+- At phone widths, retain Work, Résumé and Contact in the header. Keep the
+  tractor, its wheels and the runway markings visible.
 - Lead with the matching phone captures in the guitar and session case studies
   at widths up to 760px. Put a full-size desktop capture link in each caption.
 
@@ -90,7 +94,7 @@ Sharpen hierarchy and project expression through the following refinements:
   case-study headings. Reserve the heaviest display weight for the opening and
   contact statements. Keep interface metadata at 12px or larger; use IBM Plex
   Mono only for numbers, dates, and identifiers.
-- Keep working method and About on Prairie Bone. Aviation Blue carries contact
+- Keep Writing and About on Prairie Bone. Aviation Blue carries contact
   controls and the final contact section. Wright Brick marks occasional labels
   and the opening rule; the photographs supply the broad areas of material warmth.
 - Shorten case-study introductions, identify the role near the top, and bring
@@ -295,3 +299,40 @@ Preston approved the second pass on these four interactions for the portfolio.
 Use the existing photographs and static HTML. Reduced motion shows the
 finished compositions immediately. Browsers without scroll animations keep
 the full images in place during scrolling. Print keeps both film frames.
+
+### Fontshare preview · December 13, 2026
+
+Preston requested a more distinctive type treatment. The initial comparison
+paired [Khand](https://www.fontshare.com/fonts/khand) with Newsreader italic
+in a two-line headline. Archivo carried the labels, navigation and captions.
+
+Keep the [variable WOFF2](../app/fonts/Khand-Variable.woff2) and its
+[SIL Open Font License](../app/fonts/Khand-OFL.txt) together. Vite bundles the
+file with the site. The preview adds no third-party requests.
+
+### Full-width portfolio · December 13, 2026
+
+Preston preferred the full-width runway preview and requested a pass through
+the rest of the site. This local version supersedes the split opening,
+slogan and extra project index described in earlier entries. Release requires
+separate approval.
+
+The homepage sets Preston in Khand and Wimberly in Newsreader italic. On
+interior pages the same pairing links home. The header scrolls with the page.
+The introduction now belongs to Selected Work. The “Willie in Las Vegas”
+excerpt sits on Instrument Black below the band photograph. Writing and
+About follow on Prairie Bone. Aviation Blue (`#203747`) picks up the sky
+in the project labels and contact section. Keep one visible email link.
+
+Preston requested the palette and writing changes on December 13. Keep the
+archive totals and verification date together once in the case study. Let
+the 170-acre title comparison show the film direction. The print link
+lands on “The mark you’d never fix.” with its speculative label and spread.
+Keep the live workshop result before the proposed campaign.
+
+The case studies open with the project name, Preston’s role and a link to
+the work. Show the website comparison, earlier captures or archive photograph
+before the longer explanation of the project. Retain each source date,
+credit, launch status and distinction between client and independent work.
+End each case with a linked photograph and the name of the next project.
+Keep the separate return to Selected Work in the footer.

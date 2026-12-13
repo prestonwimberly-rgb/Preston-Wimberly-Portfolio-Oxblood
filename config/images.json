@@ -1,4 +1,5 @@
 {
+  "/images/afterlight.webp": {"width": 2240, "height": 1120},
   "/images/san-marcos-regional-airport-print-ad.webp": {"width": 1536, "height": 2048},
   "/images/preston-stage.jpeg": {"width": 1672, "height": 941},
   "/images/preston-session-mobile.jpg": {"width": 390, "height": 844},
@@ -6,6 +7,7 @@
   "/images/tap-hay-windsock.jpg": {"width": 1280, "height": 853},
   "/images/tap-land-acquisition-original.jpg": {"width": 1152, "height": 648},
   "/images/tap-land-acquisition-revised.jpg": {"width": 1152, "height": 648},
+  "/images/tap-runway-cover.jpg": {"width": 2880, "height": 1920},
   "/images/tap-site-before.jpg": {"width": 1363, "height": 852},
   "/images/tap-site-live-2026-09.jpg": {"width": 1425, "height": 891},
   "/images/tap-surveyor.jpg": {"width": 1280, "height": 960},

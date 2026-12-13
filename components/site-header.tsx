@@ -1,59 +1,30 @@
 import Link from "next/link";
 
-type NavLink = {
-  href: string;
-  label: string;
-  narrow?: boolean;
-};
-
 type SiteHeaderProps = {
   skipHref: string;
-  skipLabel?: string;
-  variant?: "work";
-  navAriaLabel: string;
-  workLink: NavLink;
-  secondaryLink?: NavLink;
+  home?: boolean;
   contactHref: string;
-  contactLongLabel: string;
-  contactShortLabel?: string;
 };
 
-export function SiteHeader({
-  skipHref,
-  skipLabel = "Skip to content",
-  variant,
-  navAriaLabel,
-  workLink,
-  secondaryLink,
-  contactHref,
-  contactLongLabel,
-  contactShortLabel = "Contact",
-}: SiteHeaderProps) {
+export function SiteHeader({ skipHref, home = false, contactHref }: SiteHeaderProps) {
+  const root = home ? "" : "/";
   return (
     <>
-      <a className="skip-link" href={skipHref}>
-        {skipLabel}
-      </a>
-      <header className={variant === "work" ? "site-header work-header" : "site-header"}>
-        <Link className="wordmark" href="/" aria-label="Preston Wimberly, home">
-          <span>Preston Wimberly</span>
-          <small>Creative Director</small>
-        </Link>
-        <nav className="site-nav" aria-label={navAriaLabel}>
-          <Link href={workLink.href}>{workLink.label}</Link>
-          {secondaryLink ? (
-            <Link
-              className={secondaryLink.narrow ? "nav-narrow-secondary" : undefined}
-              href={secondaryLink.href}
-            >
-              {secondaryLink.label}
-            </Link>
-          ) : null}
-          <a className="nav-resume" href="/downloads/preston-wimberly-resume.pdf">Résumé</a>
-          <a className="nav-contact" href={contactHref}>
-            <span className="nav-contact-long">{contactLongLabel}</span>
-            <span className="nav-contact-short">{contactShortLabel}</span>
-          </a>
+      <a className="skip-link" href={skipHref}>Skip to content</a>
+      <header className={home ? "site-header home-header" : "site-header"} id="top">
+        {home ? (
+          <p className="occupation">Creative Director</p>
+        ) : (
+          <Link className="wordmark" href="/" aria-label="Preston Wimberly, home">
+            Preston <span>Wimberly</span>
+          </Link>
+        )}
+        <nav className="site-nav" aria-label="Primary navigation">
+          <a href={`${root}#work`}>Work</a>
+          <a className="nav-secondary" href={`${root}#writing`}>Writing</a>
+          <a className="nav-secondary" href={`${root}#about`}>About</a>
+          <a href="/downloads/preston-wimberly-resume.pdf">Résumé</a>
+          <a href={contactHref}>Contact <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
     </>

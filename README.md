@@ -130,8 +130,11 @@ path. Keep the originals in source and remove a path from `archivedMedia`
 before linking it again. The export tests check linked files and flag unused
 copies in the published images and video directories.
 
-To regenerate the résumé, run `python3 scripts/prepare-portfolio-pdfs.py resume`
-with ReportLab installed. Check the one-page PDF in `public/downloads/` before release.
+To regenerate the résumé after `npm ci`, run `python3 scripts/prepare-portfolio-pdfs.py resume`
+in a Python environment with ReportLab and fontTools installed. The script embeds
+the portfolio fonts from `@fontsource` and checks that the résumé fits one page
+before replacing the PDF in `public/downloads/`. Check the rendered PDF and its
+links before release.
 
 ## Project structure
 

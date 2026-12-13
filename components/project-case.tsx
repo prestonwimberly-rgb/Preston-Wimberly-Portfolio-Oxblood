@@ -31,41 +31,47 @@ function CaptureCaption({ artifact, desktopCapture }: { artifact: ProjectArtifac
   </figcaption>;
 }
 
-function CaseArtifacts({ project, leading = false, mobileCapture, desktopCapture }: {
-  project: Project;
-  leading?: boolean;
-  mobileCapture?: ProjectArtifact;
-  desktopCapture?: string;
-}) {
-  const artifacts = (leading ? project.leadArtifacts ?? project.artifacts : project.artifacts)
-    .filter(artifact => artifact.src !== project.image);
-  const onlyPhoneCapture = !leading && artifacts.length === 1 && artifacts[0] === mobileCapture;
+function CaseArtifacts({ project, leading = false }: { project: Project; leading?: boolean }) {
+  const artifacts = leading
+    ? project.leadArtifacts ?? project.artifacts
+    : project.artifacts.filter(artifact => artifact.src !== project.image);
+  const desktop = project.mobileLeadArtifact
+    ? artifacts.find(artifact => artifact.format === "landscape")
+    : undefined;
   const showHeading = leading || !project.leadArtifacts?.length;
+  const isSession = project.theme === "studio";
   return (
-    <section className={`case-artifacts${leading ? " case-artifacts-lead" : ""}${onlyPhoneCapture ? " case-wide-only" : ""}`}
+    <section className={leading ? "case-artifacts case-artifacts-lead" : "case-artifacts"}
       aria-labelledby={showHeading ? "case-artifacts-title" : undefined}
       aria-label={showHeading ? undefined : "Supporting photographs"}>
-      {showHeading ? leading ? (
+      {leading ? (
         <header className="case-artifact-label">
-          <h2 id="case-artifacts-title">{project.artifactTitle}</h2>
-          {project.leadArtifactSource ? (
-            <a className="text-link" href={project.leadArtifactSource.href} target="_blank" rel="noreferrer">
-              {project.leadArtifactSource.label} <span aria-hidden="true">↗</span>
-            </a>
-          ) : null}
+          <h2 id="case-artifacts-title">{isSession ? "Screenshots from an earlier version" : project.artifactTitle}</h2>
         </header>
-      ) : <header className="case-section-heading"><p className="section-number">The work</p><div><h2 id="case-artifacts-title">{project.artifactTitle}</h2><p>{project.artifactIntro}</p></div></header> : null}
+      ) : showHeading ? (
+        <header className="case-section-heading">
+          <p className="section-number">The work</p>
+          <div><h2 id="case-artifacts-title">{project.artifactTitle}</h2><p>{project.artifactIntro}</p></div>
+        </header>
+      ) : null}
       <div className="artifact-grid">
         {artifacts.map(artifact => {
-          const isPhoneCapture = artifact === mobileCapture;
-          const wideOnly = leading ? artifact.src === desktopCapture : isPhoneCapture;
-          const leadOnPhone = leading && isPhoneCapture;
-          return <figure className={`artifact artifact-${artifact.format}${wideOnly ? " case-wide-only" : ""}${leadOnPhone ? " case-phone-evidence" : ""}`} key={artifact.src}>
-            <ArtifactImage artifact={artifact} priority={leading && !wideOnly} sizes={leadOnPhone ? phoneCaptureSizes : undefined} />
-            <CaptureCaption artifact={artifact} desktopCapture={leadOnPhone ? desktopCapture : undefined} />
-          </figure>;
+          const phone = artifact.src === project.mobileLeadArtifact;
+          const variant = artifact === desktop ? " case-wide-only" : phone ? " case-phone-evidence" : "";
+          return (
+            <figure className={`artifact artifact-${artifact.format}${variant}`} key={artifact.src}>
+              <ArtifactImage artifact={artifact} priority={leading && artifact !== desktop} sizes={phone ? phoneCaptureSizes : undefined} />
+              <CaptureCaption artifact={artifact} desktopCapture={phone ? desktop?.src : undefined} />
+            </figure>
+          );
         })}
       </div>
+      {project.leadArtifactSource && leading ? (
+        <a className="text-link case-source" href={project.leadArtifactSource.href} target="_blank" rel="noreferrer">
+          {project.leadArtifactSource.label} <span aria-hidden="true">↗</span>
+        </a>
+      ) : null}
+      {isSession ? <p className="case-capture-intro">{project.artifactIntro}</p> : null}
     </section>
   );
 }
@@ -79,79 +85,89 @@ function CaseDecision({ project }: { project: Project }) {
         <ArtifactImage artifact={project.detailArtifact} />
         <figcaption>{project.detailArtifact.caption}<span>{project.detailArtifact.credit}</span></figcaption>
       </figure> : null}
-      {project.comparisonNotes ? (
-        <ol className="case-comparison-notes" aria-label="What changed in the redesign">
-          {project.comparisonNotes.map(note => <li key={note.title}><h3>{note.title}</h3><p>{note.detail}</p></li>)}
-        </ol>
-      ) : null}
     </section>
   );
 }
 
-export function ProjectCase({ project, nextProject }: { project: Project; nextProject: { href: string; title: string } }) {
+export function ProjectCase({ project, nextProject }: { project: Project; nextProject: Project }) {
   const hasLeadArtifacts = Boolean(project.leadArtifacts?.length);
-  const isWorkshop = project.slug === "wimberly-guitars";
-  const mobileCapture = project.artifacts.find(artifact => artifact.src === project.mobileLeadArtifact);
-  const desktopCapture = mobileCapture ? project.artifacts.find(artifact => artifact.format === "landscape")?.src : undefined;
-  const image = isWorkshop ? null : (
-    <>
-      {project.slug === "preston-session-site" ? <p className="case-capture-label">Screenshots from an earlier version</p> : null}
-      <figure className={`case-image${mobileCapture ? " case-wide-only" : ""}`}>
-        <div className="case-image-frame" style={{ aspectRatio: project.imageAspect ?? (project.imageFit === "cover" ? "16 / 9" : "8 / 5") }}>
-          <ResponsiveImage src={project.image} alt={project.imageAlt} priority={!hasLeadArtifacts && !mobileCapture} sizes="100vw"
-            style={{ objectPosition: project.imagePosition ?? "center" }} objectFit={project.imageFit ?? "contain"} />
-        </div>
-        <figcaption>{project.imageCaption}{project.imageCredit ? <span>{project.imageCredit}</span> : null}</figcaption>
-      </figure>
-      {mobileCapture ? <div className="case-mobile-capture">
-        <figure className="artifact artifact-portrait case-phone-evidence">
-          <ArtifactImage artifact={mobileCapture} sizes={phoneCaptureSizes} />
-          <CaptureCaption artifact={mobileCapture} desktopCapture={desktopCapture} />
-        </figure>
-        <p className="case-capture-intro">{project.artifactIntro}</p>
-      </div> : null}
-    </>
+  const isWorkshop = project.theme === "workshop";
+  const pairedCaptures = Boolean(project.mobileLeadArtifact);
+  const image = (
+    <figure className="case-image">
+      <div className="case-image-frame" style={{ aspectRatio: project.imageAspect ?? "16 / 9" }}>
+        <ResponsiveImage src={project.image} alt={project.imageAlt} priority={!hasLeadArtifacts} sizes="100vw"
+          style={{ objectPosition: project.imagePosition ?? "center" }} objectFit={project.imageFit ?? "contain"} />
+      </div>
+      <figcaption>{project.imageCaption}{project.imageCredit ? <span>{project.imageCredit}</span> : null}</figcaption>
+    </figure>
   );
   return (
     <main className={`case-study case-theme-${project.theme}`} id="case-content">
       <header className="case-hero">
-        <p className="section-number">{project.chapterNumber} / {project.chapter} · {project.year}</p>
-        <p className="case-project-title">{project.title}</p>
-        <h1>{project.headline}</h1>
-        <p className="case-summary">{project.summary}</p>
-        <p className="case-role-line">{project.caseRole ?? project.role}</p>
-        {project.caseRole ? <p className="case-role-summary">{project.ownership}</p> : null}
-        <div className="case-status"><span>{project.engagementType}</span><strong>{project.status}</strong></div>
-        {project.liveUrl ? (
-          <a className="text-link case-live-link" href={project.liveUrl} target="_blank" rel="noreferrer">{project.liveLabel} <span aria-hidden="true">↗</span></a>
-        ) : null}
+        <div>
+          <p className="project-kicker">
+            <span className="project-index">{project.chapterNumber}</span>
+            {project.chapter}
+            <span className="project-year">{project.year}</span>
+          </p>
+          <h1>{project.title}</h1>
+        </div>
+        <div>
+          <p className="case-role-line">{project.caseRole ?? project.role}</p>
+          {project.liveUrl ? (
+            <a className="text-link case-live-link" href={project.liveUrl} target="_blank" rel="noreferrer">
+              {project.liveLabel} <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
+        </div>
       </header>
 
-      {hasLeadArtifacts || isWorkshop ? <CaseArtifacts project={project} leading mobileCapture={mobileCapture} desktopCapture={desktopCapture} /> : image}
+      {hasLeadArtifacts || pairedCaptures ? <CaseArtifacts project={project} leading /> : image}
 
-      <section className="case-ownership" aria-label="Role and collaboration">
-        <div><h2>My role</h2>
-          {project.caseRole ? <p>{project.scope}</p> : <>
-            <p className="case-role">{project.role}</p><p>{project.ownership}</p>
-          </>}
+      <section className="case-ownership" aria-label="Project overview">
+        <div className="case-brief">
+          <h2>{project.headline}</h2>
+          <p>{project.summary}</p>
+          <div className="case-status">
+            {project.theme !== "archive" ? <span>{project.engagementType}</span> : null}
+            <strong>{project.status}</strong>
+          </div>
         </div>
-        <div><h2>Working together</h2><p>{project.collaboration}</p>
-          {project.collaborationExample ? <>
-            <h3 className="collaboration-label" id="case-collaboration-example">The request</h3>
-            <p>{project.collaborationExample.request}</p>
-            <h3 className="collaboration-label">My response</h3>
-            <p>{project.collaborationExample.response}</p>
-            <a className="text-link" href={project.collaborationExample.href} target="_blank" rel="noreferrer">{project.collaborationExample.label} <span aria-hidden="true">↗</span></a>
-          </> : null}
+        <div>
+          <h2>My role</h2>
+          {project.caseRole ? <p className="case-role">{project.scope}</p> : null}
+          <p>{project.ownership}</p>
+        </div>
+        <div>
+          <h2>{project.theme === "archive" ? "Sources" : project.theme === "studio" ? "Session work" : "Working together"}</h2>
+          <p>{project.collaboration}</p>
           <p className="case-place">{project.place}</p>
         </div>
+        {project.collaborationExample ? (
+          <>
+            <div className="case-example">
+              <h3 className="collaboration-label" id="case-collaboration-example">The request</h3>
+              <p>{project.collaborationExample.request}</p>
+            </div>
+            <div className="case-example">
+              <h3 className="collaboration-label">My response</h3>
+              <p>{project.collaborationExample.response}</p>
+              <a className="text-link" href={project.collaborationExample.href} target="_blank" rel="noreferrer">
+                {project.collaborationExample.label} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </>
+        ) : null}
       </section>
 
       {project.printAd ? (
         <section className="case-print" aria-labelledby="case-print-title">
-          <p className="section-number">Print advertisement</p>
           <div className="case-print-content">
+            <p className="section-number">Print advertisement</p>
             <h2 id="case-print-title">{project.printAd.title}</h2>
+          </div>
+          <div className="case-print-ad">
             <figure className="artifact">
               <ArtifactImage artifact={project.printAd.artifact} sizes="(max-width: 760px) min(560px, calc(100vw - 32px)), 560px" />
               <figcaption>{project.printAd.artifact.caption}</figcaption>
@@ -160,6 +176,8 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
               <summary>Read the ad copy</summary>
               {project.printAd.transcript.map(line => <p key={line}>{line}</p>)}
             </details>
+          </div>
+          <div className="case-program">
             <h3>In the printed program</h3>
             <div className="case-print-photos">
               {project.printAd.programPhotos.map(photo => (
@@ -209,12 +227,12 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         <aside className="case-reading" aria-label="Read the writing">
           <p className="section-number">From “Willie in Las Vegas”</p>
           <blockquote>“We left the most spiritual moment of my professional life and walked straight to a craps table.”</blockquote>
-          <p>A firsthand account from the 2013 tour, written from memory and labeled as such.</p>
+          <p>From memory, on tour in 2013.</p>
           <a className="text-link" href="https://thewildfeathersband.com/field-notes/willie-in-las-vegas/" target="_blank" rel="noreferrer">Read the essay <span aria-hidden="true">↗</span></a>
         </aside>
       ) : null}
 
-      {!isWorkshop ? <CaseArtifacts project={project} mobileCapture={mobileCapture} /> : null}
+      {!pairedCaptures ? <CaseArtifacts project={project} /> : null}
 
       {!hasLeadArtifacts ? <CaseDecision project={project} /> : null}
 
@@ -240,9 +258,17 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         </section>
       ) : null}
       <nav className="next-project" aria-label="Next project">
-        <p className="section-number inverse">Next project</p>
-        <Link href={nextProject.href}><span>{nextProject.title}</span><span aria-hidden="true">↗</span></Link>
-        <Link className="all-work" href="/#work">All selected work</Link>
+        <Link href={`/work/${nextProject.slug}/`} className="next-link">
+          <span className="next-photo">
+            <ResponsiveImage src={nextProject.theme === "studio" ? "/images/preston-stage.jpeg" : nextProject.image}
+              alt="" sizes="(max-width: 760px) 100vw, 32vw" />
+          </span>
+          <span>
+            <span className="section-number inverse">Next project</span>
+            <span className="next-title">{nextProject.navTitle ?? nextProject.title}</span>
+          </span>
+          <span className="next-arrow" aria-hidden="true">→</span>
+        </Link>
       </nav>
     </main>
   );

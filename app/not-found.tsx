@@ -11,14 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <SiteHeader
-        skipHref="#not-found-content"
-        variant="work"
-        navAriaLabel="Page not found navigation"
-        workLink={{ href: "/#work", label: "Work" }}
-        contactHref={mailtoHref()}
-        contactLongLabel="Get in touch"
-      />
+      <SiteHeader skipHref="#not-found-content" contactHref={mailtoHref()} />
       <main className="not-found-page" id="not-found-content">
         <p className="eyebrow">404 / Page not found</p>
         <h1>That page<br />is not here.</h1>
@@ -26,7 +19,7 @@ export default function NotFound() {
           The address may have changed, or the page may no longer be part of the
           portfolio.
         </p>
-        <Link className="text-link" href="/">
+        <Link className="text-link" href="/#work">
           Return to selected work <span aria-hidden="true">→</span>
         </Link>
       </main>
