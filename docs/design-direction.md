@@ -275,3 +275,23 @@ wheels in the portrait tablet crop and the windsock visible on the TAP card.
 Lead the session case with a link to the current listening page. Label the
 earlier captures and keep the service sequence beside the phone example on
 small screens.
+
+### Portfolio interactions · December 13, 2026
+
+Preston approved the second pass on these four interactions for the portfolio.
+
+- Open the runway photograph from a narrow strip across the tractor.
+  Let the image settle over 2.5 seconds while the type stays still.
+- On a direct print link, the Blender camera rises from the Jack’s leather
+  and circles back to the full spread. The three-second move ends on the
+  original still. Preserve the unpublished caption and full-size link.
+  On the homepage, hovering over the photo brings the tooling closer.
+- Wipe from the original TAP title to the revision at 0:12. The three
+  controls span the image width. Visitors can switch cuts in place or
+  compare both dated frames together.
+- Grow the Wild Feathers photograph from 44% to the full page width on
+  scroll. Keep all five people in frame.
+
+Use the existing photographs and static HTML. Reduced motion shows the
+finished compositions immediately. Browsers without scroll animations keep
+the full images in place during scrolling. Print keeps both film frames.

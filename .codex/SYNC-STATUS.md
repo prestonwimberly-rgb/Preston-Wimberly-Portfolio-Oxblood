@@ -1,5 +1,62 @@
 # Shared Codex and Claude handoff
 
+## December 13, 2026 · Portfolio interactions · Release branch
+
+Preston requested four interactions for `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`
+(`work.prestonwimberly.com`). Branch `codex/jack-photo-feedback` starts at
+local `main` commit `34928bd5222c4c1a74b771f75a0c4984a9ab9e1c` (PR #65).
+Preston approved the stronger second pass for release to main. At the
+start of release, local main, fetched origin/main and Netlify production
+matched at `34928bd`. This snapshot precedes the merge. No extra worktrees
+or missing environment requirements. Untracked skill folders stay local.
+
+- `app/globals.css` opens the [runway photograph](http://127.0.0.1:4172/)
+  over 2.5 seconds while the type stays still. The band photograph expands
+  from 44% to page width on scroll. A pointer hover brings the Jack’s tooling
+  closer. The project title still changes color on hover and keyboard focus.
+- `app/case-studies.css` and `components/guitar-campaign.tsx` replace the
+  initial fade with a pullback from the Jack’s leather to the full
+  [print concept](http://127.0.0.1:4172/work/wimberly-guitars/#print-concept).
+  A direct link plays a three-second Blender camera move once, then
+  restores the approved still. Scrolling through the case uses the
+  responsive still. The unpublished label and full-size link stay visible.
+- `public/images/wimberly-jack-reveal.avif` contains 72 frames at 24 fps.
+  `public/images/wimberly-jack-reveal-start.webp` holds the opening view
+  during loading. Blender 5.3.1 reopened the separate animated scene at
+  `outputs/motion-02/The Jack - magazine reveal.blend` with both textures
+  packed. The December 12 source remains intact.
+- `components/project-case.tsx` and the case study CSS add native controls
+  for [both TAP film titles](http://127.0.0.1:4172/work/texas-aviation-partners/#film-direction).
+  A wipe reveals Revised over Original. Select Both cuts to see the two
+  captioned frames together. Print and browsers without `:has()` show both.
+- `tests/rendered-html.test.mjs` checks the group, options and initial state.
+  `docs/design-direction.md` and `docs/launch-checklist.md` record the
+  approved interactions and scope. No application JavaScript.
+- The earlier `.impeccable/config.json` exception retains the portfolio’s
+  existing Film direction label, scoped to the exported TAP page.
+
+`npm run quality` passed 24 tests with zero audit findings. Chromium checked
+all five routes and the 404 at 1440, 390 and 320px, 35 internal links and
+fragments, skip links, focus, images, touch targets, overflow, retired paths
+and both redirect destinations. Local preview does not emulate Netlify
+redirects or headers. Chromium and WebKit verified the opening crop, full
+panorama, direct and scroll reveals, reduced motion and film controls by
+keyboard and touch. Reduced motion skips the image moves and wipe. Browsers
+without scroll timelines keep the scroll reveals static.
+
+Neither reveal file loaded with reduced motion or on ordinary case scroll.
+Both engines passed a repeat with a 1.55-second AVIF delay. On slower
+connections the timed return to the still can shorten the camera move.
+
+Local scores out of five were authenticity 5, hierarchy 5, material character 5,
+evidence 4, restraint 4, usability 5, performance 4 and accessibility 4.
+The existing content and approval limits remain in force. No screen reader
+test. The local walkthrough is `outputs/motion-02/portfolio-preview.mp4`.
+
+Next, merge after checks, synchronize main, rebuild the preview and verify
+the matching production deploy. Record the final commit and deployment in
+the release PR. The separate Sites mirror remains outside this release.
+
 ## December 12, 2026 · Guitar print spread and portfolio refinements · Release branch
 
 Preston requested a Blender improvement for `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`

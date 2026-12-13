@@ -356,12 +356,47 @@ img {
   flex: 1;
   min-height: 480px;
   background: var(--paper-deep);
-  overflow: hidden;
+  overflow: clip;
   position: relative;
 }
 
 .hero-image img {
   object-position: 20% center;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-image {
+    animation: open-runway 1950ms cubic-bezier(0.62, 0, 0.18, 1) 140ms backwards;
+  }
+
+  .hero-image img {
+    transform-origin: 28% 65%;
+    animation: settle-runway 2500ms cubic-bezier(0.36, 0, 0.16, 1) backwards;
+  }
+
+  @keyframes open-runway {
+    from { clip-path: inset(49% 12% 30% 6%); }
+    to { clip-path: inset(0); }
+  }
+
+  @keyframes settle-runway {
+    from { transform: scale(var(--runway-scale, 1.38)); }
+  }
+
+  /* The stacked photograph can start below the phone viewport. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+    @media (max-width: 760px) {
+      .hero-image,
+      .hero-image img {
+        animation-duration: auto;
+        animation-delay: 0s;
+        animation-timing-function: ease-in-out;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+      }
+    }
+  }
 }
 
 .hero-visual figcaption {
@@ -458,6 +493,36 @@ img {
   position: relative;
 }
 
+/* Measure the full page inside the scrollbar, outside the work grid. */
+#main-content {
+  container-type: inline-size;
+}
+
+#wild-feathers .project-image {
+  width: 100cqw;
+  margin-inline: calc(50% - 50cqw);
+}
+
+#wild-feathers .project-image:focus-visible {
+  outline-color: var(--white);
+  outline-offset: -8px;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 40%) {
+    #wild-feathers .project-image:not(:focus-visible) {
+      transform-origin: center top;
+      animation: open-panorama cubic-bezier(0.42, 0, 0.32, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    @keyframes open-panorama {
+      from { transform: scale(0.44); }
+    }
+  }
+}
+
 .project-visual figcaption {
   border-top: 1px solid var(--line);
   color: var(--ink);
@@ -514,6 +579,27 @@ img {
 .project-heading h3 a {
   display: inline-block;
   min-height: 44px;
+}
+
+#wimberly-guitars:has(.project-image:focus-visible) .project-heading h3 a {
+  color: var(--signal);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #wimberly-guitars .project-image img {
+    transform-origin: 68% 52%;
+    transition: transform 850ms cubic-bezier(0.22, 0.68, 0.25, 1);
+  }
+
+  #wimberly-guitars .project-image:hover img {
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #wimberly-guitars .project-heading h3 a {
+    transition: none;
+  }
 }
 
 .project-meta {
@@ -818,6 +904,8 @@ img {
 
 @media (min-width: 761px) and (max-aspect-ratio: 6/5) {
   .hero-image img {
+    --runway-scale: 1.12;
+    transform-origin: 65% 63%;
     object-position: 12% center;
   }
 }
@@ -1093,6 +1181,10 @@ img {
 
   .text-link:hover,
   .project-heading h3 a:hover {
+    color: var(--signal);
+  }
+
+  #wimberly-guitars:has(.project-image:hover) .project-heading h3 a {
     color: var(--signal);
   }
 
