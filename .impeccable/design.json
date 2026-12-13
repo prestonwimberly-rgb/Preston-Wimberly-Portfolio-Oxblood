@@ -7,12 +7,12 @@
       "aviation-blue": {
         "role": "primary",
         "displayName": "Aviation Blue",
-        "canonical": "#39566a",
+        "canonical": "#203747",
         "tonalRamp": [
           "#152029",
           "#1f3140",
+          "#203747",
           "#2c4455",
-          "#39566a",
           "#56738a",
           "#7e98ab",
           "#adc0ce",
@@ -136,15 +136,15 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Opening and contact statements only; Archivo 900 with an italic Newsreader phrase."
+        "purpose": "Khand 560 for Preston and Newsreader 400 italic at 0.96em for Wimberly. Repeat the pairing in Writing and use Khand 610 with italics for Contact."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section, practice note, About, and case-study headings in Newsreader."
+        "purpose": "Newsreader for editorial headings, the Selected Work introduction and case briefs."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Homepage project titles, capped near 52px at Archivo 600."
+        "purpose": "Khand for project names, case titles and next-project links."
       },
       "body": {
         "displayName": "Body",
@@ -164,17 +164,21 @@
       {
         "name": "motion-standard",
         "value": "160ms cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "Fine-pointer editorial link and opening-index underline fades."
+        "purpose": "Fine-pointer feedback for editorial links."
       }
     ],
     "breakpoints": [
       {
-        "name": "narrow",
-        "value": "430px"
+        "name": "cover-phone",
+        "value": "650px"
       },
       {
         "name": "mobile",
         "value": "760px"
+      },
+      {
+        "name": "compact-navigation",
+        "value": "850px"
       },
       {
         "name": "tablet",
@@ -182,41 +186,34 @@
       },
       {
         "name": "max-content",
-        "value": "1368px"
+        "value": "1440px"
       }
     ]
   },
   "components": [
     {
-      "name": "Contact Button",
-      "kind": "button",
-      "refersTo": "button-contact",
-      "description": "The one filled header control; Aviation Blue to Instrument Black on hover.",
-      "html": "<a class=\"ds-btn-contact\" href=\"#contact\">Contact</a>",
-      "css": ".ds-btn-contact{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;background:#39566a;color:#fff;font:700 0.75rem/1 Archivo,Arial,sans-serif;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border-radius:0}.ds-btn-contact:focus-visible{outline:3px solid #252624;outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-btn-contact:hover{background:#252624}}"
-    },
-    {
       "name": "Text Link",
       "kind": "button",
       "refersTo": "text-link",
-      "description": "Uppercase label link with an underline in the current color; Wright Brick on hover.",
-      "html": "<a class=\"ds-text-link\" href=\"#\">Read the case study <span aria-hidden=\"true\">→</span></a>",
-      "css": ".ds-text-link{display:inline-flex;align-items:center;gap:24px;min-height:44px;color:#252624;border-bottom:1px solid currentColor;font:700 0.75rem/1 Archivo,Arial,sans-serif;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none}.ds-text-link:focus-visible{outline:3px solid currentColor;outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-text-link{transition:color 160ms cubic-bezier(0.23,1,0.32,1)}.ds-text-link:hover{color:#8b3f2f}}"
+      "description": "Underlined case link with Wright Brick text on hover.",
+      "html": "<a class=\"ds-text-link\" href=\"/work/texas-aviation-partners/\">Case study <span aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-text-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#252624;border-bottom:1px solid currentColor;font:700 0.75rem/1 Archivo,Arial,sans-serif;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none}.ds-text-link:focus-visible{outline:3px solid currentColor;outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-text-link{transition:color 160ms cubic-bezier(0.23,1,0.32,1)}.ds-text-link:hover{color:#8b3f2f}}"
     },
     {
-      "name": "Opening Index",
-      "kind": "nav",
-      "description": "Three ruled rows after the introduction. Each opens its case study.",
-      "html": "<ol class=\"ds-hero-index\"><li><a href=\"/work/texas-aviation-partners/\"><span class=\"n\">01</span><span class=\"t\">Texas Aviation Partners</span><span class=\"f\">Website redesign, service copy, and airport photography</span></a></li><li><a href=\"/work/wimberly-guitars/\"><span class=\"n\">02</span><span class=\"t\">Wimberly Guitars</span><span class=\"f\">Workshop with an open build waitlist</span></a></li></ol>",
-      "css": ".ds-hero-index{list-style:none;margin:0;padding:24px;background:#252624;color:#e8e1d4;max-width:680px}.ds-hero-index li{border-top:1px solid rgba(232,225,212,.3)}.ds-hero-index li:last-child{border-bottom:1px solid rgba(232,225,212,.3)}.ds-hero-index a{display:grid;grid-template-columns:32px 12rem minmax(0,1fr);gap:0 16px;align-items:baseline;min-height:44px;padding:12px 0;color:inherit;text-decoration:none;font-family:Archivo,Arial,sans-serif}.ds-hero-index .n{color:#a7a8a3;font:400 .75rem/1.5 'IBM Plex Mono',monospace}.ds-hero-index .t{font-size:.9375rem;font-weight:700;text-decoration:underline;text-decoration-color:rgba(232,225,212,.45);text-underline-offset:4px}.ds-hero-index .f{color:#a7a8a3;font-size:.875rem}.ds-hero-index a:focus-visible{outline:3px solid #e8e1d4;outline-offset:4px}@media (max-width:1050px){.ds-hero-index a{grid-template-columns:32px minmax(0,1fr)}.ds-hero-index .f{grid-column:2}}@media (hover:hover) and (pointer:fine){.ds-hero-index .t{transition:text-decoration-color 160ms cubic-bezier(0.23,1,0.32,1)}.ds-hero-index a:hover .t{text-decoration-color:currentColor}}@media (any-pointer:coarse){.ds-hero-index a[href]{-webkit-tap-highlight-color:color-mix(in srgb,#a7a8a3 45%,transparent)}}"
+      "name": "Homepage Cover",
+      "kind": "custom",
+      "description": "The runway image opens the TAP case. Keep the two parts of the name on one line above the tractor.",
+      "html": "<div class=\"ds-cover\"><a href=\"/work/texas-aviation-partners/\" aria-label=\"Texas Aviation Partners case study\"><span>Preston <i>Wimberly</i></span></a></div>",
+      "css": ".ds-cover{container-type:inline-size}.ds-cover a{display:block;isolation:isolate;position:relative;aspect-ratio:1.65;min-height:44px;padding-top:5cqw;color:#e8e1d4;text-align:center;text-decoration:none;}.ds-cover a:before,.ds-cover a:after{content:'';position:absolute;inset:0;z-index:-2}.ds-cover a:before{background:#252624 url(/images/tap-runway-cover.jpg) 12% 45%/cover;filter:contrast(1.16) saturate(1.21) brightness(1.07)}.ds-cover a:after{z-index:-1;background:linear-gradient(to bottom,#243746,#515d64 26%,#706e6a 34%,#ffebd6 56%,#ffe3c9 74%,#cd9976);mix-blend-mode:multiply}.ds-cover a:focus-visible{outline:3px solid currentColor;outline-offset:-6px}.ds-cover span{font:560 14.78cqw/1.01 Khand,'Khand Fallback','Arial Narrow',Arial,sans-serif;letter-spacing:-.033em}.ds-cover i{font:italic 400 .96em/1 Newsreader,Georgia,serif;letter-spacing:-.046em}@container (max-width:650px){.ds-cover a{aspect-ratio:1;padding-top:15cqw}.ds-cover span{font-size:14.5cqw}}",
+      "refersTo": "cover"
     },
     {
       "name": "Site Navigation",
       "kind": "nav",
       "refersTo": "site-header",
-      "description": "Sticky 72px Bone bar with wordmark, instant hover underlines, and the contact button.",
-      "html": "<header class=\"ds-header\"><a class=\"ds-wordmark\" href=\"#\"><span>Preston Wimberly</span><small>Creative Director</small></a><nav class=\"ds-nav\"><a href=\"#work\">Work</a><a href=\"#\">Résumé</a><a class=\"ds-nav-contact\" href=\"#contact\">Contact</a></nav></header>",
-      "css": ".ds-header{display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 32px;background:#e8e1d4;color:#252624;border-bottom:1px solid #a7a8a3}.ds-wordmark{display:inline-flex;flex-direction:column;color:inherit;text-decoration:none}.ds-wordmark span{font:900 1rem/1 Archivo,Arial,sans-serif;text-transform:uppercase;letter-spacing:-0.01em}.ds-wordmark small{margin-top:4px;color:#39566a;font:700 0.75rem/1 Archivo,Arial,sans-serif;letter-spacing:0.08em;text-transform:uppercase}.ds-nav{display:flex;align-items:center;gap:32px;font:700 0.75rem/1 Archivo,Arial,sans-serif;letter-spacing:0.1em;text-transform:uppercase}.ds-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.ds-nav-contact{padding:0 16px;background:#39566a;color:#fff!important}.ds-nav a:focus-visible{outline:3px solid #252624;outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-nav a:not(.ds-nav-contact):hover::after{content:\"\";position:absolute;inset-inline:0;bottom:8px;height:1px;background:#252624}.ds-nav-contact:hover{background:#252624}}@media (any-pointer:coarse){.ds-header a[href]{-webkit-tap-highlight-color:color-mix(in srgb,#a7a8a3 45%,transparent)}}"
+      "description": "Interior pages link home through the mixed-type name. Work, Résumé and Contact remain on phones.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-name\" href=\"/\">Preston <span>Wimberly</span></a><nav aria-label=\"Primary navigation\"><a href=\"/#work\">Work</a><a class=\"ds-wide\" href=\"/#writing\">Writing</a><a class=\"ds-wide\" href=\"/#about\">About</a><a href=\"/downloads/preston-wimberly-resume.pdf\">Résumé</a><a href=\"mailto:preston.wimberly@gmail.com\">Contact <span aria-hidden=\"true\">↗</span></a></nav></header>",
+      "css": ".ds-header,.ds-header nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}.ds-header{min-height:60px;padding-inline:16px;color:#252624;background:#e8e1d4;border-bottom:1px solid #a7a8a3}.ds-header nav{font:700 .75rem/1.25 Archivo,Arial,sans-serif;text-transform:uppercase;letter-spacing:.095em}.ds-header a{display:inline-flex;align-items:center;justify-content:center;gap:.2em;min-width:44px;min-height:44px;color:inherit;text-decoration:none}.ds-name{font:560 clamp(1.7rem,2.3vw,2.5rem)/1 Khand,'Khand Fallback','Arial Narrow',Arial,sans-serif;letter-spacing:-.033em}.ds-name span{font:italic 400 .96em/1 Newsreader,Georgia,serif;letter-spacing:-.046em}.ds-header a:focus-visible{outline:3px solid currentColor;outline-offset:4px}@media (max-width:850px){.ds-header .ds-wide{display:none}}@media (max-width:650px){.ds-name{font-size:clamp(1.125rem,5.6vw,1.7rem)}.ds-header nav{font-size:.8125rem;font-weight:600;letter-spacing:.025em;text-transform:none;gap:clamp(7px,3vw,18px)}.ds-header nav span{display:none}}@media (hover:hover) and (pointer:fine){.ds-header nav a:hover{text-decoration:underline;text-underline-offset:5px}}"
     },
     {
       "name": "Captioned Image",
@@ -228,34 +225,34 @@
     {
       "name": "Project Heading",
       "kind": "custom",
-      "description": "Signature project-row heading: Wright Brick Plex Mono index, Aviation Blue kicker, Archivo 600 title.",
-      "html": "<div class=\"ds-project\"><p class=\"ds-kicker\"><span class=\"ds-index\">01</span>The Airfield</p><h3><a href=\"#\">Texas Aviation Partners</a></h3><p class=\"ds-meta\">Creative Director / Brand Strategy <span>2026</span></p></div>",
-      "css": ".ds-project{max-width:520px;color:#252624}.ds-kicker{display:flex;gap:16px;align-items:baseline;margin:0;color:#39566a;font:700 0.75rem/1.5 Archivo,Arial,sans-serif;letter-spacing:0.14em;text-transform:uppercase}.ds-index{color:#8b3f2f;font:400 0.75rem/1.5 'IBM Plex Mono',monospace;letter-spacing:0}.ds-project h3{margin:20px 0 0;font:600 clamp(1.875rem,1.5rem + 1.5vw,3.25rem)/1.04 Archivo,Arial,sans-serif;letter-spacing:-0.025em}.ds-project h3 a{color:inherit;text-decoration:none}.ds-meta{display:flex;gap:8px 20px;margin:24px 0 0;color:#4b382c;font:500 0.8125rem/1.5 Archivo,Arial,sans-serif}.ds-meta span{font-family:'IBM Plex Mono',monospace}@media (hover:hover) and (pointer:fine){.ds-project h3 a{transition:color 160ms cubic-bezier(0.23,1,0.32,1)}.ds-project h3 a:hover{color:#8b3f2f}}"
+      "description": "Project heading with a Wright Brick Plex Mono index, Aviation Blue kicker and Khand 570 title.",
+      "html": "<div class=\"ds-project\"><p class=\"ds-kicker\"><span class=\"ds-index\">01</span>The Airfield</p><h3><a href=\"/work/texas-aviation-partners/\">Texas Aviation Partners</a></h3><p class=\"ds-meta\">Led the website redesign and launch <span>2026</span></p></div>",
+      "css": ".ds-project{max-width:520px;color:#252624}.ds-kicker{display:flex;gap:16px;align-items:baseline;margin:0;color:#203747;font:700 0.75rem/1.5 Archivo,Arial,sans-serif;letter-spacing:0.14em;text-transform:uppercase}.ds-index{color:#8b3f2f;font:400 0.75rem/1.5 'IBM Plex Mono',monospace;letter-spacing:0}.ds-project h3{margin:20px 0 0;font:570 clamp(2.125rem,3.95vw,4.25rem)/1.04 Khand,'Khand Fallback','Arial Narrow',Arial,sans-serif;letter-spacing:-0.014em}.ds-project h3 a{display:inline-block;min-height:44px;color:inherit;text-decoration:none}.ds-meta{display:flex;gap:8px 20px;margin:24px 0 0;color:#4b382c;font:500 0.8125rem/1.5 Archivo,Arial,sans-serif}.ds-meta span{font-family:'IBM Plex Mono',monospace}@media (hover:hover) and (pointer:fine){.ds-project h3 a{transition:color 160ms cubic-bezier(0.23,1,0.32,1)}.ds-project h3 a:hover{color:#8b3f2f}}"
     },
     {
       "name": "Writing Row",
       "kind": "card",
-      "description": "Ruled four-column list row; hover fills with Airframe Aluminum.",
-      "html": "<a class=\"ds-writing\" href=\"#\"><p>Field Notes</p><h3>Willie in Las Vegas</h3><span>An excerpt from the road.</span><b aria-hidden=\"true\">→</b></a>",
-      "css": ".ds-writing{display:grid;grid-template-columns:0.75fr 1.35fr 1fr 48px;gap:28px;align-items:start;min-height:152px;padding:28px 0;border-top:1px solid #a7a8a3;border-bottom:1px solid #a7a8a3;color:#252624;text-decoration:none}.ds-writing p{margin:4px 0 0;color:#8b3f2f;font:700 0.75rem/1.5 Archivo,Arial,sans-serif;letter-spacing:0.14em;text-transform:uppercase}.ds-writing h3{margin:0;font:400 clamp(1.75rem,2.6vw,3rem)/1.05 Newsreader,Georgia,serif;letter-spacing:-0.015em}.ds-writing span{color:#4b382c;font-family:Newsreader,Georgia,serif}.ds-writing b{font-size:1.5rem;font-weight:400;text-align:right}.ds-writing:focus-visible{outline:3px solid #252624;outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-writing:hover{background:#a7a8a3}.ds-writing:hover p,.ds-writing:hover span{color:#252624}}"
+      "description": "A ruled row links to the full piece. Hover fills the row with Airframe Aluminum.",
+      "html": "<a class=\"ds-writing\" href=\"https://thewildfeathersband.com/field-notes/willie-in-las-vegas/\"><p>First-person essay · Music</p><h3>Willie in Las Vegas</h3><span>My father’s Martin, Willie Nelson’s stage and a badly timed visit to a craps table. From the 2013 tour.</span><b aria-hidden=\"true\">↗</b></a>",
+      "css": ".ds-writing{display:grid;grid-template-columns:0.75fr 1.35fr 1fr 48px;gap:28px;align-items:start;min-height:120px;padding:28px 0;border-top:1px solid #a7a8a3;border-bottom:1px solid #a7a8a3;color:#252624;text-decoration:none}.ds-writing p{margin:4px 0 0;color:#8b3f2f;font:700 0.75rem/1.5 Archivo,Arial,sans-serif;letter-spacing:0.14em;text-transform:uppercase}.ds-writing h3{margin:0;font:400 clamp(1.75rem,2.6vw,3rem)/1.05 Newsreader,Georgia,serif;letter-spacing:-0.015em}.ds-writing span{color:#4b382c;font-family:Newsreader,Georgia,serif}.ds-writing b{font-size:1.5rem;font-weight:400;text-align:right}.ds-writing:focus-visible{outline:3px solid #252624;outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-writing:hover{background:#a7a8a3}.ds-writing:hover p,.ds-writing:hover span{color:#252624}}"
     },
     {
       "name": "Contact Block",
       "kind": "custom",
       "refersTo": "contact-section",
-      "description": "Full-width Aviation Blue close with the display statement and underlined email link.",
-      "html": "<section class=\"ds-contact\"><h2>Let’s talk about the work.</h2><a href=\"mailto:\">Start a conversation</a></section>",
-      "css": ".ds-contact{display:flex;flex-direction:column;align-items:flex-start;padding:64px 48px;background:#39566a;color:#fff}.ds-contact h2{margin:0 0 40px;font:900 clamp(2.5rem,6vw,5rem)/0.9 Archivo,Arial,sans-serif;letter-spacing:-0.01em}.ds-contact a{display:inline-flex;align-items:center;min-height:44px;padding-bottom:8px;border-bottom:2px solid currentColor;color:#fff;font:700 clamp(1.15rem,2vw,2rem)/1.2 Archivo,Arial,sans-serif;text-decoration:none}.ds-contact a:focus-visible{outline:3px solid #fff;outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-contact a{transition:color 160ms cubic-bezier(0.23,1,0.32,1)}.ds-contact a:hover{color:#e8e1d4}}"
+      "description": "Aviation Blue closing section with one visible email link under the paired heading.",
+      "html": "<section class=\"ds-contact\"><h2>Let’s <em>talk.</em></h2><a href=\"mailto:preston.wimberly@gmail.com\">preston.wimberly@gmail.com</a></section>",
+      "css": ".ds-contact{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:48px 16px;background:#203747;color:#fff}.ds-contact h2{margin:0;font:610 clamp(4rem,10.5vw,10rem)/1 Khand,'Khand Fallback','Arial Narrow',Arial,sans-serif;letter-spacing:-.025em}.ds-contact em{font:italic 400 .96em/1 Newsreader,Georgia,serif;letter-spacing:-.046em}.ds-contact a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;border-bottom:1px solid currentColor;color:#fff;font:400 clamp(1rem,1.65vw,1.75rem)/1.6 Archivo,Arial,sans-serif;overflow-wrap:anywhere;text-decoration:none}.ds-contact a:after{content:\"↗\";margin-left:.65em}.ds-contact a:focus-visible{outline:3px solid currentColor;outline-offset:4px}@media (hover:hover) and (pointer:fine){.ds-contact a:hover{color:#e8e1d4}}"
     }
   ],
   "narrative": {
     "northStar": "Warm Object, Cool Frame",
-    "overview": "The work is the warm object: documentary photographs of hay, guitars, and stages, with captions that name the place, date, and credit. The frame is cool and exact: Prairie Bone paper, Instrument Black ink, fine Aluminum rules, square edges, and an 8px rhythm. The governing tension is warmth without sentimentality, precision without sterility, history without nostalgia, and modernism without coldness.\n\nHierarchy comes from scale, whitespace, placement, and rules, not from surfaces or effects. Large Archivo display type acts as composition at the opening and the contact statement; Newsreader carries narrative and section headings; IBM Plex Mono appears only for true numbers, dates, and identifiers. Each page has one dominant visual idea, and photographs supply the broad areas of material warmth.\n\nConfirmed rejections: fake age, decorative aviation motifs, generic agency theatrics, stock atmosphere, bubbly UI, rounded cards, soft shadows, gradients, and global texture effects.",
+    "overview": "The runway photograph leads the homepage. Preston’s name sits across the sky. A small Creative Director label and the navigation sit above it. The image and its caption link to the Texas Aviation Partners case study.\n\nKhand and italic Newsreader share the name and contact heading. Newsreader carries the narrative. Archivo handles navigation and captions. IBM Plex Mono marks numbers, dates and identifiers.",
     "keyCharacteristics": [
       "Square construction; no radius and no shadow anywhere in the system.",
       "Fine 1px Aluminum rules separate sections, captions, and list rows.",
       "Asymmetric editorial grid that alternates image and text sides.",
-      "Captions sit directly under or on the image and carry credit lines.",
+      "Captions sit directly beneath the image and preserve available credits.",
       "Short, functional motion with full reduced-motion support."
     ],
     "rules": [
@@ -271,12 +268,12 @@
       },
       {
         "name": "The Tested Pairing Rule",
-        "body": "Use only the pairings asserted in `tests/design-system.test.mjs`. A new foreground and background combination needs a contrast test before it ships.",
+        "body": "Verify solid colors in `tests/design-system.test.mjs`. Check the name and navigation against the actual runway crop at desktop and phone widths, including during the reveal.",
         "section": "colors"
       },
       {
-        "name": "The Heaviest Weight Rule",
-        "body": "Archivo 900 is reserved for the opening and contact statements and the wordmark. Project titles stay at 600.",
+        "name": "The Name",
+        "body": "Keep the first name upright and the surname italic. Repeat the pairing in the smaller home link on interior pages.",
         "section": "typography"
       },
       {
@@ -298,16 +295,16 @@
     "dos": [
       "Do keep every corner square and every surface flat.",
       "Do separate content with 1px Airframe Aluminum rules and space on the 8px rhythm.",
-      "Do let photographs carry warmth, framed at 8:5, 4:3, or 16:9 with a caption and credit directly beneath.",
+      "Do check crops at each width and place the caption and credit directly beneath each photograph.",
       "Do keep Wright Brick to rules, numbers, labels, and hover states.",
       "Do keep interactive targets at 44px or larger with a visible 3px focus outline.",
       "Do use 160ms fades for fine-pointer editorial links. Keep navigation underlines and keyboard feedback immediate. Use a translucent Airframe Aluminum tap highlight on touch-capable devices."
     ],
     "donts": [
-      "Don't add rounded cards, soft shadows, gradients, or global texture.",
+      "Don't add rounded cards, soft shadows, decorative gradients or global texture.",
       "Don't add fake age, decorative aviation motifs, or stock atmosphere.",
       "Don't set Airframe Aluminum as text on Prairie Bone, or Wright Brick as small text on Instrument Black.",
-      "Don't use Archivo 900 for project titles or Plex Mono for anything that is not a number, date, or identifier.",
+      "Don't use Khand for small controls or Plex Mono for prose.",
       "Don't fill a section with Wright Brick.",
       "Don't add runtime JavaScript for visual effects; the export ships none."
     ]

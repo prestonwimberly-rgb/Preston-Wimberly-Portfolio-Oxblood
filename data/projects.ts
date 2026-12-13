@@ -24,7 +24,6 @@ export type Project = {
   detailArtifact?: ProjectArtifact;
   printAd?: { title: string; artifact: ProjectArtifact; transcript: string[]; programPhotos: ProjectArtifact[] };
   filmComparison?: { title: string; direction: string; frames: [ProjectArtifact, ProjectArtifact] };
-  comparisonNotes?: { title: string; detail: string }[];
   theme: "archive" | "field" | "workshop" | "studio";
   motionStudy?: { src: string; poster: string; description: string };
   verificationNotes?: string[];
@@ -38,27 +37,27 @@ const projectRecords: Project[] = [
     "title": "Texas Aviation Partners",
     "metaTitle": "Texas Aviation Partners Creative Direction",
     "kicker": "Creative direction · Brand strategy · Editorial",
-    "headline": "Making the real scale of an aviation company visible.",
-    "homepagePremise": "Make the company’s operating, development, and advisory work clear to prospective airport partners.",
+    "headline": "What does it take to run an airport?",
+    "homepagePremise": "I put three words above the headline. Operate. Develop. Advise.",
     "cardSummary": "Positioning, original photography, writing, and the live website for Texas Aviation Partners.",
-    "summary": "A multi-airport operating company needed its website to show the full scope of its work: operate, develop, and advise.",
+    "summary": "The old homepage mentioned airport management and development. I wanted cities to know they could also hire TAP for advice.",
     "image": "/images/tap-hay-windsock.jpg",
     "imageAlt": "A round hay bale in a grassy field with an orange windsock behind it.",
-    "imageCaption": "Hay bales and an airport windsock in the working landscape.",
+    "imageCaption": "A windsock above the hay bales.",
     "imageCredit": "Photograph by Preston Wimberly",
     "imageFit": "cover",
     "imagePosition": "center 46%",
     "homepageImage": "/images/tap-site-live-2026-09.jpg",
     "homepageImageAlt": "The live Texas Aviation Partners homepage with airport photography and the headline The runway is only the beginning",
-    "homepageImageCaption": "Texas Aviation Partners’ live homepage, organized around operate, develop, and advise.",
+    "homepageImageCaption": "“The runway is only the beginning.” The new TAP homepage.",
     "homepageImageCredit": "Live website capture · September 2026",
     "homepageImageFit": "cover",
     "homepageImageAspect": "8 / 5",
     "homepageImageCrop": { "width": 1410, "height": 880 },
-    "homepageProof": "The City of San Marcos highlighted the redesigned website in its City Manager’s Weekly Report on October 2, 2026.",
+    "homepageProof": "The City of San Marcos featured the redesign in its October 2, 2026 City Manager’s Weekly Report.",
     "role": "Creative Director / Brand Strategy",
     "caseRole": "Led the website redesign and launch",
-    "scope": "Positioning, message architecture, writing, photography direction",
+    "scope": "Brand strategy, writing and photography direction",
     "year": "2026",
     "place": "San Marcos, Texas",
     "engagementType": "Client engagement",
@@ -67,7 +66,7 @@ const projectRecords: Project[] = [
     "collaboration": "I developed the website independently. Leadership’s feedback shaped the profile below.",
     "collaborationExample": {
       "request": "Leadership wanted more of Jim Wimberly’s Southwest Airlines experience in the 1980s and 1990s, and his understanding of what makes an aviation culture work.",
-      "response": "I wrote a dedicated profile connecting his airport and airline experience to TAP’s approach to people and operations. The published piece gives that leadership request a specific place in the site.",
+      "response": "I wrote about what Jim learned at Southwest and how it shapes the work at TAP’s airports.",
       "href": "https://texasaviationpartners.com/about/jim-wimberly/",
       "label": "Read Jim’s profile"
     },
@@ -75,8 +74,8 @@ const projectRecords: Project[] = [
     "liveLabel": "Visit the live TAP website",
     "decisionTitle": "Operate. Develop. Advise.",
     "decision": [
-      "The page is organized around a prospective airport partner’s decision: which part of TAP’s work fits the need, and what experience supports it? Operate, develop, and advise provide three clear starting points.",
-      "The live site connects each service with the company’s operating record. Original field photography shows maintenance, land, and infrastructure rather than a generic aviation image."
+      "I kept the airplane and the bluebonnets. I gave each service a verb and put a link to TAP’s operating record below the headline.",
+      "For the rest of the site, I photographed what happens between flights."
     ],
     "artifactTitle": "Before / After",
     "artifactIntro": "The earlier homepage, captured in August 2026, appears beside the live September 2026 site.",
@@ -87,26 +86,20 @@ const projectRecords: Project[] = [
     "detailArtifact": {
       "src": "/images/tap-site-live-2026-09.jpg",
       "alt": "Detail of TAP’s opening message, showing operate, develop, advise and the path to its operating record",
-      "caption": "Opening-message detail. The service line, headline, and operating-record link connect the company’s scope to the next step.",
+      "caption": "Detail from the redesigned homepage.",
       "credit": "Live website capture · September 2026 · Select to view the complete capture",
       "format": "landscape",
       "crop": { "left": 70, "top": 250, "width": 800, "height": 475 }
     },
-    "comparisonNotes": [
-      { "title": "Make the scope explicit", "detail": "Operate, develop, and advise give prospective partners three clear ways into the company’s work." },
-      { "title": "Connect the promise to a place", "detail": "Airport experience supports the service descriptions, so readers can follow a capability into the operating record." },
-      { "title": "Show the work on the ground", "detail": "Original photographs of maintenance, land, and infrastructure establish the company’s field of work." }
-    ],
-    "outcomeTitle": "Airport partners can find the right service, check the record, and contact TAP.",
+    "outcomeTitle": "Airport owners can now go from a service to TAP’s operating record.",
     "outcome": [
-      "The launched site gives municipalities and airport owners a path from three defined services to airport-specific experience and a project conversation. The capabilities page sets out all three services, the operating record provides context for the work, and contact is available from the main navigation.",
-      "Leadership profiles and Field Notes give TAP a place to explain its approach and publish ongoing airport work. Original field photography makes the operations behind the service descriptions visible."
+      "I also created Field Notes, where TAP publishes updates from its airports."
     ],
     "leadArtifacts": [
       {
         "src": "/images/tap-site-before.jpg",
         "alt": "The earlier Texas Aviation Partners homepage",
-        "caption": "Earlier homepage, captured in August 2026: a conventional corporate aviation frame led by services and broad positioning.",
+        "caption": "Before. “Better-Managed Airports. Stronger Communities.”",
         "credit": "Public website capture · August 2026",
         "format": "landscape",
         "aspect": "1363 / 852"
@@ -114,7 +107,7 @@ const projectRecords: Project[] = [
       {
         "src": "/images/tap-site-live-2026-09.jpg",
         "alt": "The live Texas Aviation Partners homepage with airport photography and the headline The runway is only the beginning",
-        "caption": "Live homepage: airport photography and the company’s operating, development, and advisory work.",
+        "caption": "After. “The runway is only the beginning.”",
         "credit": "Live website capture · September 2026",
         "format": "landscape",
         "aspect": "8 / 5",
@@ -125,7 +118,7 @@ const projectRecords: Project[] = [
       {
         "src": "/images/tap-surveyor.jpg",
         "alt": "A surveyor in a high-visibility vest holds a survey pole on a runway beneath large clouds.",
-        "caption": "A surveyor records runway conditions in the operating landscape.",
+        "caption": "A surveyor checks the runway.",
         "credit": "Photograph by Preston Wimberly",
         "format": "landscape",
         "aspect": "4 / 3"
@@ -133,7 +126,7 @@ const projectRecords: Project[] = [
       {
         "src": "/images/tap-tractor.jpg",
         "alt": "A green tractor tows runway-maintenance equipment across a runway beneath large clouds.",
-        "caption": "Runway maintenance makes the operating work visible without resorting to corporate aviation imagery.",
+        "caption": "Runway maintenance.",
         "credit": "Photograph by Preston Wimberly",
         "format": "landscape",
         "aspect": "3 / 2"
@@ -211,42 +204,41 @@ const projectRecords: Project[] = [
     "metaTitle": "The Wild Feathers Archive Creative Direction",
     "kicker": "Creative direction · Archive strategy · Editorial",
     "headline": "A band’s history, told from inside.",
-    "homepagePremise": "First-person writing, photographs, and a public archive of the years on the road.",
-    "cardSummary": "First-person writing and an independent music archive connecting 410 performance records, 209 archive records, and 125 source records.",
-    "summary": "As a founding guitarist, I brought scattered photographs, tour dates, and firsthand stories into a public archive, keeping sources and uncertainty visible.",
+    "homepagePremise": "I was a founding guitarist in The Wild Feathers. Years later, I went back through the photographs and tour dates.",
+    "cardSummary": "Founding guitarist Preston Wimberly built an independent archive of The Wild Feathers, pairing his stories with tour dates and credited photographs.",
+    "summary": "As a founding guitarist in The Wild Feathers, I could write about what happened backstage. Reconstructing the tour took some digging.",
     "image": "/images/wild-feathers-laugh.jpg",
     "imageAlt": "Black-and-white portrait of the five members of The Wild Feathers seated together by a stone wall.",
     "imageCaption": "The Wild Feathers, archival band photograph.",
     "imageFit": "cover",
     "imagePosition": "center 45%",
     "imageAspect": "33 / 14",
-    "homepageProof": "410 performance records, 209 archive records, and 125 source records in one public archive. Counts verified October 5, 2026.",
+    "homepageProof": "I built a searchable public archive and wrote down what I remember from the road.",
     "role": "Creative Director / Writer",
     "scope": "Archive strategy, research, editorial direction, writing",
     "year": "2025–2026",
     "place": "Nashville, Tennessee",
     "engagementType": "Independent editorial archive",
     "status": "Live · Independent archive",
-    "ownership": "I researched the chronology, wrote the narrative, established source and rights notes, and designed and built the archive.",
-    "collaboration": "Independent work using credited photographs, published sources, and attributed memories. My firsthand account is identified as such.",
+    "ownership": "I designed and built the archive, researched the dates, wrote the stories and kept notes on rights.",
+    "collaboration": "I credited the photographs and published accounts, and labeled my own recollections.",
     "liveUrl": "https://thewildfeathersband.com/",
     "liveLabel": "Explore the live archive",
-    "decisionTitle": "Give readers a story and a way to check it.",
+    "decisionTitle": "I was there. I still checked the dates.",
     "decision": [
-      "Seven flagship stories and one supporting road record provide an edited introduction; six chronological chapters carry the longer history. A reader can begin with a scene, then follow it into the tour dates, photographs, and sources.",
-      "The archive contains 410 performance records, 209 archive records, and 125 source records, verified October 5, 2026. Each source note distinguishes documented fact from memory, inference, or an open question."
+      "I can tell you what it felt like to stand on Willie Nelson’s stage. For a date or a venue, I wanted a source someone else could check. When I couldn’t settle a question, I left it open."
     ],
-    "artifactTitle": "Stories with their sources close by.",
-    "artifactIntro": "Readers can follow the story, then check a date or credit against the source ledger.",
-    "outcomeTitle": "A scattered band history is now a readable, searchable public archive.",
+    "artifactTitle": "The stories and the source ledger.",
+    "artifactIntro": "Seven stories and one supporting road record lead into six chronological chapters.",
+    "outcomeTitle": "You can search the band’s early years in one place.",
     "outcome": [
-      "The finished archive connects the stories to their chronology, surviving objects, sources, and rights information."
+      "The archive held 410 performance records, 209 archive records and 125 source records as of October 5, 2026."
     ],
     "artifacts": [
       {
         "src": "/images/wild-feathers-story-live.png",
         "alt": "The Wild Feathers story index introducing seven flagship stories and six chronological chapters",
-        "caption": "The edited reading path and the complete chronology are presented as related, not interchangeable, records.",
+        "caption": "The story index and the full chronology.",
         "credit": "Live archive capture · August 2026",
         "format": "landscape",
         "aspect": "36 / 25"
@@ -254,7 +246,7 @@ const projectRecords: Project[] = [
       {
         "src": "/images/wild-feathers-sources-live.png",
         "alt": "Detail of the archive’s source ledger distinguishing documented fact from firsthand memory",
-        "caption": "Source-ledger detail: documented fact and firsthand memory have different labels. The full ledger also identifies inference and unknowns.",
+        "caption": "The ledger separates documented facts, memories, inferences and open questions.",
         "credit": "Live archive capture · August 2026 · Select to view the complete ledger capture",
         "format": "landscape",
         "aspect": "36 / 25",
@@ -274,9 +266,9 @@ const projectRecords: Project[] = [
     "metaTitle": "Wimberly Custom Guitars Creative Direction",
     "kicker": "Creative direction · Product storytelling · Brand",
     "headline": "Building a guitar brand from the materials up.",
-    "homepagePremise": "A small guitar workshop with a point of view: materials that grow more personal with use.",
+    "homepagePremise": "I named the models, photographed the Jack and designed the website for our guitar workshop in Texas.",
     "cardSummary": "Brand strategy, model naming, product writing, and art direction for a small-run guitar workshop.",
-    "summary": "A small-run guitar workshop needed a brand as considered as its instruments: walnut, leather, steel, brass, oil, and wire.",
+    "summary": "I photographed the Jack and wrote the product pages for players who might never get to visit our workshop.",
     "image": "/images/wimberly-jack-antique-bronze-knobs.jpeg",
     "imageAlt": "The Jack’s walnut body, leather pickguard with a tooled floral pattern, and two antique bronze knobs.",
     "imageCaption": "Walnut, hand-tooled leather, and antique bronze hardware.",
@@ -290,13 +282,12 @@ const projectRecords: Project[] = [
     "engagementType": "Founder-led workshop brand",
     "status": "Live · Waitlist",
     "ownership": "I founded the company and led its positioning, model naming, writing, art direction, and website.",
-    "collaboration": "Product and workshop decisions were developed with Jim Wimberly; I led the brand and public expression.",
+    "collaboration": "Jim Wimberly and I made the product and workshop decisions together. I led the brand and how we presented it.",
     "liveUrl": "https://wimberlycustomguitars.com/",
     "liveLabel": "Visit Wimberly Custom Guitars",
-    "decisionTitle": "Let the instrument set the rules.",
+    "decisionTitle": "Get close enough to see the tooling.",
     "decision": [
-      "For players considering a small workshop, the materials and the maker need to justify the choice. I built the brand around walnut, hand-tooled leather, and metal that changes with use.",
-      "The buying question behind the presentation is why a player would consider this workshop. Detailed photography and plain descriptions let players examine the materials before they inquire."
+      "On the Jack, the pickguard is hand-tooled leather. I wanted a player looking at the photograph to see the depth of each cut and the grain of the walnut underneath."
     ],
     "artifactTitle": "Earlier website captures",
     "mobileLeadArtifact": "/images/wimberly-mobile.jpg",
@@ -307,7 +298,7 @@ const projectRecords: Project[] = [
       {
         "src": "/images/wimberly-site.jpg",
         "alt": "Earlier desktop view of the Wimberly Guitars homepage",
-        "caption": "An earlier homepage capture. The opening centers the workshop, an unfinished instrument, and the material language.",
+        "caption": "An unfinished guitar on the bench opens the workshop site.",
         "credit": "Creative direction and screenshot by Preston Wimberly",
         "format": "landscape",
         "aspect": "1417 / 892"
@@ -315,7 +306,7 @@ const projectRecords: Project[] = [
       {
         "src": "/images/wimberly-mobile.jpg",
         "alt": "Earlier mobile view of the Wimberly Guitars homepage",
-        "caption": "An earlier mobile capture showing the model and material hierarchy at a narrow reading width.",
+        "caption": "On a phone, the waitlist link sits above the model lineup.",
         "credit": "Creative direction and screenshot by Preston Wimberly",
         "format": "portrait"
       }
@@ -336,36 +327,35 @@ const projectRecords: Project[] = [
     "metaTitle": "prestonwimberly.com Creative Direction",
     "kicker": "Creative direction · Positioning · Music",
     "headline": "The right part, played like it matters.",
-    "cardSummary": "A focused session-musician site where producers can hear the work, understand the process, and start a project.",
-    "summary": "Producers need to hear the work, understand the offer, and know how to book the session. I reduced two decades of touring, studio recording, and television work on guitar, pedal steel, and bass to those three decisions.",
+    "cardSummary": "Recordings and session information for artists and producers hiring Preston Wimberly on guitar, pedal steel and bass.",
+    "summary": "I’ve spent two decades touring, recording in studios and playing on television. A producer with a song in front of them wants to hear what I’d play on it.",
     "image": "/images/preston-session-site.jpg",
     "imageAlt": "prestonwimberly.com homepage with a musician playing guitar",
     "imageCaption": "Earlier desktop capture",
     "role": "Creative Director / Writer",
-    "scope": "Positioning, offer design, writing, visual direction",
+    "scope": "Positioning, writing and visual direction",
     "year": "2026",
     "place": "San Marcos, Texas · Salt Lake City, Utah",
     "engagementType": "Self-directed practice",
     "status": "Live",
-    "ownership": "I wrote the offer, selected the work samples, and designed and built the site for my session practice.",
-    "collaboration": "Independent work for my own session practice.",
+    "ownership": "I designed and built the site, chose the recordings and wrote the copy.",
+    "collaboration": "I play guitar, pedal steel and bass for artists and producers.",
     "liveUrl": "https://prestonwimberly.com/",
     "liveLabel": "Listen at prestonwimberly.com",
-    "decisionTitle": "Let producers listen before they read the résumé.",
+    "decisionTitle": "Put the recordings before the résumé.",
     "decision": [
-      "I organized the page around work samples, instruments, process, availability, and inquiry. Guitar, pedal steel, and bass support one clear offer to artists and producers.",
-      "The listening examples and service copy give a prospective collaborator enough context to start a conversation. The career history supports that decision farther down the page."
+      "If you’re looking for a steel player, the part I played on Jamestown Revival’s “Golden Age” will tell you more than a list of bands I’ve been in."
     ],
     "artifactTitle": "One page, from listening to inquiry.",
     "mobileLeadArtifact": "/images/preston-session-mobile.jpg",
-    "artifactIntro": "The core offer leads on desktop and mobile. Audio, services, process, and direct contact follow in that order.",
-    "outcomeTitle": "Producers can hear the work and start a project on one page.",
+    "artifactIntro": "On either screen, you can go straight to a recording or tell me about your song.",
+    "outcomeTitle": "Producers can listen and ask about a session on the same page.",
     "outcome": [],
     "artifacts": [
       {
         "src": "/images/preston-session-site.jpg",
         "alt": "Desktop view of prestonwimberly.com",
-        "caption": "The opening puts the core offer before the résumé.",
+        "caption": "“Start a project” and “Hear the work” on the desktop homepage.",
         "credit": "Creative direction and screenshot by Preston Wimberly",
         "format": "landscape",
         "aspect": "1417 / 900"
@@ -373,7 +363,7 @@ const projectRecords: Project[] = [
       {
         "src": "/images/preston-session-mobile.jpg",
         "alt": "Mobile view of prestonwimberly.com",
-        "caption": "Earlier mobile capture. The listening and inquiry path stays intact at a narrow reading width.",
+        "caption": "The mobile version keeps both links under the headline.",
         "credit": "Creative direction and screenshot by Preston Wimberly",
         "format": "portrait"
       }

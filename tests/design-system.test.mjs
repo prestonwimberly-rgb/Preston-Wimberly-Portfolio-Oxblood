@@ -40,6 +40,7 @@ test("core portfolio color pairings meet WCAG AA", () => {
   const saddle = colorVariable("saddle");
   const white = colorVariable("white");
 
+  assert.ok(contrast(paper, night) >= 7, "The homepage excerpt should meet AAA");
   assert.ok(contrast(ink, paper) >= 7, "Ink on paper should meet AAA");
   assert.ok(contrast(ink, paperDeep) >= 4.5, "Ink on aluminum should meet AA");
   assert.ok(
@@ -59,15 +60,17 @@ test("core portfolio color pairings meet WCAG AA", () => {
 test("the Prairie Airframe system keeps its named design tokens", () => {
   assert.equal(colorVariable("ink"), "#252624");
   assert.equal(colorVariable("paper"), "#e8e1d4");
-  assert.equal(colorVariable("authority"), "#39566a");
+  assert.equal(colorVariable("authority"), "#203747");
   assert.equal(colorVariable("signal"), "#8b3f2f");
-  assert.match(css, /--font-display:\s*"Archivo"/);
+  assert.match(css, /--font-display:\s*"Khand"/);
+  assert.match(css, /--font-wordmark:\s*var\(--font-display\)/);
   assert.match(css, /--font-body:\s*"Newsreader"/);
   assert.match(css, /--font-interface:\s*"Archivo"/);
   assert.match(css, /--font-metadata:\s*"IBM Plex Mono"/);
   assert.match(css, /--space-base:\s*8px/);
   assert.match(css, /--motion-standard:\s*160ms cubic-bezier\(0.23, 1, 0.32, 1\)/);
-  assert.match(css, /\.practice-note\s*\{[^}]*background:\s*var\(--paper\)/s);
+  assert.match(css, /\.project-excerpt\s*\{[^}]*background:\s*var\(--night\)[^}]*color:\s*var\(--paper\)/s);
+  assert.match(css, /\.project-excerpt \.text-link:hover\s*\{\s*color:\s*var\(--white\)/);
   assert.match(css, /\.project-visual figcaption\s*\{[^}]*border-top:\s*1px solid var\(--line\)/s);
   assert.match(css, /\.contact-section\s*\{[^}]*background:\s*var\(--authority\)/s);
   assert.match(css, /\.next-project\s*\{[^}]*background:\s*var\(--ink\)/s);
@@ -76,7 +79,9 @@ test("the Prairie Airframe system keeps its named design tokens", () => {
   assert.doesNotMatch(css, /border-radius:\s*(?!0)/);
   assert.doesNotMatch(css, /box-shadow:/);
   assert.doesNotMatch(css, /backdrop-filter:/);
-  assert.doesNotMatch(css, /linear-gradient/);
+  // Keep the color treatment confined to the homepage photograph.
+  assert.match(css, /\.hero-image::after\s*\{[^}]*background:\s*linear-gradient/);
+  assert.equal(css.match(/linear-gradient/g)?.length, 1);
 });
 
 test("mobile navigation and contact targets preserve the 44-pixel minimum", () => {

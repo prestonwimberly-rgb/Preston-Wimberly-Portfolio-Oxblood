@@ -1,5 +1,284 @@
 # Shared Codex and Claude handoff
 
+## December 13, 2026 · Portfolio release authorized
+
+Preston asked to push and merge all reviewed portfolio changes to main.
+Repository `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`, branch
+`codex/fontshare-typography`, starting commit `5fe80d530467dde296b5010c4096e787d13e1924`.
+The dated local reviews below cover this release, including the cover,
+type, color, copy, case studies, one-page résumé and Afterlight. The
+separate musician and archive sites remain unchanged.
+
+The production-context `npm run quality` passed 25 tests with zero audit
+findings. `git diff --check` passed. The main checkout’s résumé files match
+this branch, including the approved PDF. The release excludes unrelated
+local skills. No missing environment settings were found. The live site
+and origin/main both matched the starting commit before release.
+
+This entry records approval and preflight. Record the merge, local sync,
+preview and verified Netlify deployment in the release pull request.
+
+## December 13, 2026 · Afterlight · Local preview
+
+Preston asked to include [Afterlight](http://127.0.0.1:4274/#afterlight).
+Repository `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`, branch
+`codex/fontshare-typography`, starting commit `5fe80d530467dde296b5010c4096e787d13e1924`.
+Earlier local changes are intact. No commit, push, PR, merge or deployment.
+
+- `app/page.tsx` and `app/globals.css` open Writing & independent work with
+  one feature linking to the [film and playable E9](https://prestonwimberly.com/afterlight).
+  Keep the three selected projects and five writing links in order.
+- `public/images/afterlight.webp` matches the published 2240 × 1120
+  `cover-v1.webp` from the musician site. That site's recording credit and
+  the project notes confirm Preston played both parts. `config/images.json`
+  registers the still. No player, audio, film or separate route added.
+- Updated `tests/rendered-html.test.mjs`, `docs/design-direction.md` and
+  `.codex/SYNC-STATUS.md`.
+
+`CONTEXT=deploy-preview npm run quality` passed all 25 tests with zero
+audit findings. Existing Vite source map warnings remain. Checked all five
+routes and the 404 in Chromium, Firefox and WebKit at 1440, 390 and 320px.
+Checked the feature at 832, 833 and 1024px too, keyboard focus, doubled phone
+text, image selection, internal links, reduced motion, static output and both
+résumé hashes. Keyboard and emulated touch opened the published page in
+Chromium with both controls present. No changes to the musician site.
+
+Local scores out of five are authenticity 5, hierarchy 5, material character 5,
+evidence 5, restraint 5, usability 5, performance 4 and accessibility 4.
+No screen reader, physical phone or field performance test. Netlify redirects
+and headers are configuration checks only. Next, review the local placement.
+Portfolio publication requires separate approval.
+
+## December 13, 2026 · Portfolio color and copy · Local preview
+
+Preston requested the color and writing changes for
+[the portfolio](http://127.0.0.1:4274/). Repository
+`prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`, branch
+`codex/fontshare-typography`, starting commit
+`5fe80d530467dde296b5010c4096e787d13e1924`. The existing Khand and
+Newsreader cover, Lightroom photograph and approved résumé remain intact.
+No commit, push, PR, merge or deployment.
+
+### Files changed in this pass
+
+- `app/globals.css` and `app/page.tsx` deepen Aviation Blue to `#203747`,
+  place the Willie excerpt on charcoal, move the Southwest Airlines request
+  into Jim’s profile and open About with Preston’s career in his own voice.
+- `data/projects.ts` and `components/project-case.tsx` cut about one third
+  of the visible TAP case text, retain the 170-acre comparison and credits,
+  put archive totals in one dated paragraph and use the “Golden Age” steel
+  part to explain the session site. The approved résumé supports the
+  recording credit, the Texas Monthly details and the workshop roles.
+- `components/guitar-campaign.tsx` and `app/case-studies.css` bring the
+  speculative label and “The mark you’d never fix.” into the print link
+  target. Keep the workshop result separate from the unrun campaign.
+- `config/site.json` and `config/social-cards.json` update the homepage
+  description and TAP share title. The canonical origin is unchanged.
+- Updated `tests/design-system.test.mjs`, `tests/netlify-export.test.mjs`,
+  `tests/rendered-html.test.mjs`, `DESIGN.md`, `.impeccable/design.json`,
+  `docs/design-direction.md` and `.codex/SYNC-STATUS.md`.
+
+### Checks and follow-up
+
+`CONTEXT=deploy-preview npm run quality` passed all 24 tests with zero audit
+findings. Existing Vite source map warnings remain. Checked all five pages
+and the branded 404 at 1440, 390 and 320px in Chromium, WebKit and Firefox.
+No broken images, overflow or undersized controls surfaced. Checked internal
+links, keyboard navigation, film controls, disclosures, reduced motion,
+metadata, share cards, retired URLs, crawl controls and script-free static
+output. Both résumé links served the approved PDF by SHA-256. Confirmed
+the full guitar spread and title fit together at 1366 × 768 and 1440 × 900
+in all three engines. DrawBot placed browser captures side by side for
+review outside the repository. The quote measures 11.69:1 and white on
+Aviation Blue measures 12.36:1.
+
+Local scores out of five are authenticity 5, editorial hierarchy 5, material
+character 5, evidence 5, restraint 5, usability 5, performance 4 and
+accessibility 4. No screen reader or field performance test. Checked both
+redirect rules and targets. The local server does not run Netlify redirects
+or response headers. Next, Preston can review this build. Publishing requires
+separate approval.
+
+## December 13, 2026 · Homepage photograph · Local preview
+
+Preston selected the frame open in Lightroom, `IMG_6319.DNG`, for the
+[portfolio homepage](http://127.0.0.1:4274/). Repository
+`prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`, branch
+`codex/fontshare-typography`, starting commit
+`5fe80d530467dde296b5010c4096e787d13e1924`. Existing full-width design,
+Fontshare and résumé work preserved. No commit, push, PR, merge or deployment.
+
+- `public/images/tap-runway-cover.jpg` is a 2880 × 1920 web copy from
+  Preston’s 6235 × 4157 Lightroom export. Camera and GPS metadata were
+  stripped. The RAW and Lightroom edits are unchanged. The generated
+  color study changed equipment details and was excluded from the site.
+- `app/page.tsx`, `app/globals.css` and `config/images.json` use this frame
+  with a deep blue sky and warm pavement in CSS. The TAP case and existing
+  social card retain their own edit. `lib/image-widths.mjs` adds 2000px
+  between 1600 and 2880. At 390px and 3× density Chromium fetched 198,846
+  bytes of AVIF instead of 368,925. `tests/rendered-html.test.mjs` checks
+  the image and source sets. Updated the comment in `tests/design-system.test.mjs`.
+- Updated `DESIGN.md`, `.impeccable/design.json`, `docs/design-direction.md`
+  and this handoff. The approved one-page résumé is intact. The header and
+  About links both returned the approved PDF by SHA-256.
+
+`CONTEXT=deploy-preview npm run quality` passed 24 tests with zero audit
+findings. Existing Vite source map warnings remain. Checked all five routes
+and branded 404 at 1440, 390 and 320px in Chromium, WebKit and Firefox.
+Checked focus and skip links on fresh loads, the hero link, image crops,
+the 2.5-second reveal, reduced motion, contrast, link targets, retired paths,
+metadata, crawl files and static output. The preview does not simulate
+Netlify headers or redirects. No screen reader test or live performance data.
+
+Local scores out of five are authenticity 5, hierarchy 5, material character 5,
+evidence 5, restraint 5, usability 5, performance 4 and accessibility 4.
+Next, Preston can review the local cover. Publication needs separate approval.
+
+## December 13, 2026 · Portfolio résumé · Local only
+
+Preston requested a stronger one-page résumé featuring The Wild Feathers and
+Jamestown Revival for `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`
+(`work.prestonwimberly.com`). Both `codex/portfolio-music-resume` and the
+existing `codex/fontshare-typography` preview started at
+`5fe80d530467dde296b5010c4096e787d13e1924` (PR #66). The full-width design
+and earlier comparison exports remain separate from the résumé changes.
+
+- `scripts/prepare-portfolio-pdfs.py` and
+  `public/downloads/preston-wimberly-resume.pdf` give both bands dated roles,
+  touring and recording credits, and listening links. The later independent
+  archive has a separate entry. The builder checks page count before saving.
+- `README.md` documents fontTools and the existing Fontsource packages.
+  This entry updates `.codex/SYNC-STATUS.md`. No HTML or CSS changes in this task.
+- `npm run quality` passed in the canonical checkout and with
+  `CONTEXT=deploy-preview` for the full-width preview. Each passed 24 tests
+  with zero audit findings. Existing Vite source map warnings remain.
+  The full-width HTML, 404 and robots file matched the prior export.
+- Chromium checked five routes and the branded 404 at 1440, 390 and 320px
+  in both previews, including links, focus, images, overflow, touch targets
+  and reduced motion. The header and About links served the same PDF on
+  [4172](http://127.0.0.1:4172/#about) and [4274](http://127.0.0.1:4274/#about).
+  Inspected the rendered page and extracted text, all 12 round bullets,
+  11 web destinations and the email address. No screen reader test.
+  Local previews do not reproduce Netlify redirects or headers.
+- Scores out of five for the résumé are authenticity 5, hierarchy 5, material
+  character 5, evidence 5, restraint 5, usability 4, performance 5 and
+  accessibility 4. The single-column text is selectable. The PDF is untagged
+  and phone readers may need to zoom.
+
+Next, Preston can review the [local résumé](http://127.0.0.1:4274/downloads/preston-wimberly-resume.pdf).
+No commit, push, PR, merge, deployment or Sites update. Publication requires
+separate approval.
+
+## December 13, 2026 · Full-width portfolio · Local preview
+
+Preston preferred the [full-width cover study](http://127.0.0.1:4273/) and
+requested a review and refinements across the portfolio. The [complete
+preview](http://127.0.0.1:4274/) is on `codex/fontshare-typography` in the
+separate worktree for `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`
+(`work.prestonwimberly.com`). Starting commit
+`5fe80d530467dde296b5010c4096e787d13e1924`. No overrides. The [earlier
+typography preview](http://127.0.0.1:4272/) serves a saved export. Local
+only. Nothing committed, pushed, put in a PR, merged or deployed.
+
+### Files and decisions
+
+- `app/page.tsx`, `components/site-header.tsx` and `app/globals.css` place the
+  name over the linked runway photograph. The first-person introduction moves
+  to Selected Work. Each project has direct links and the archive quotation
+  follows the panorama. Writing, About and contact have fewer repeated headings
+  and actions. The existing photo is 1280px wide. Prefer a larger original if
+  available before publication.
+- `components/project-case.tsx`, `app/work/[slug]/page.tsx` and
+  `app/case-studies.css` bring the project, role, live link and first visual
+  ahead of the brief. TAP pairs the ad with its program and the editorial
+  request with its response. The workshop and session cases show both captures
+  on desktop and prioritize the phone example on small screens. Each case
+  links to the next with a photograph. Project records and clearance notes
+  remain intact.
+- `app/not-found.tsx` uses the shared navigation and links to Selected Work.
+  `config/social-cards.json` replaces the previous homepage slogan.
+- `tests/design-system.test.mjs`, `tests/rendered-html.test.mjs` and
+  `tests/netlify-export.test.mjs` cover the new title, contrast treatment,
+  order of evidence, navigation and paired captures.
+- `DESIGN.md`, `.impeccable/design.json`, `docs/design-direction.md` and
+  `.codex/SYNC-STATUS.md` record the revised local design. Prior font changes
+  in `app/layout.tsx`, `app/fonts/Khand-Variable.woff2` and
+  `app/fonts/Khand-OFL.txt` remain in this worktree.
+
+### Verification
+
+`CONTEXT=deploy-preview npm run quality` passed lint, build, 148 responsive
+assets, five social cards, 24 tests and audit with zero vulnerabilities.
+The default export also passed all 24 tests. Restoring the preview reproduced
+the verified hashes for all five pages, 404 and robots file. TypeScript
+and whitespace checks passed. Vite's native config and source map warnings
+remain. Logs and screenshots are under `outputs/portfolio/`.
+
+Chromium, WebKit and Firefox checked all five routes and the 404 at 1440,
+390 and 320px with reduced motion. No broken images, page overflow, duplicate
+IDs, active scripts or visible targets under 44px. At 390px the first case
+images begin 287–368px from the top, previously 607–829px. Chromium checked
+35 local destinations, skip links, keyboard focus, film controls, the print
+disclosure, both redirect targets, retired paths, sky contrast and reflow
+up to 200% text. Chromium and WebKit followed the cover and next-project
+links and returned to the header. Local servers do not emulate Netlify
+redirects or headers. No screen reader or live email test.
+
+Local scores out of five are authenticity 5, hierarchy 5, material character
+5, evidence 4, restraint 5, usability 5, performance 4 and accessibility 4.
+Phone capture widths and enlarged-text issues were corrected in review.
+Evidence remains subject to the launch checklist. No production performance
+measurements. Next, Preston can review the complete local site. Publishing
+requires separate approval.
+
+## December 13, 2026 · Fontshare typography · Local preview
+
+Preston requested a more distinctive type treatment for
+`prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`
+(`work.prestonwimberly.com`). The first inspection found `50ae69b` on
+`codex/jack-photo-feedback`. PR #66 merged during the comparison. Its tree
+matched the inspected commit. The separate `codex/fontshare-typography`
+worktree starts at `5fe80d530467dde296b5010c4096e787d13e1924`.
+No override applied. The canonical checkout and its preview stay separate.
+
+After comparing 36 Fontshare families, the [local preview](http://127.0.0.1:4272/)
+pairs Khand with the existing Newsreader italic. Both opening lines end
+within one pixel of each other in Chromium and WebKit at 19 widths from
+320px to 2560px. The name and title in the header also align. Archivo stays
+on small controls. Copy, photography, motion and social cards are unchanged.
+
+- `app/fonts/Khand-Variable.woff2` is the original 23,068-byte Fontshare file.
+  `app/fonts/Khand-OFL.txt` includes the copyright notices and SIL OFL 1.1.
+- `app/globals.css`, `app/case-studies.css` and `app/layout.tsx` set the display
+  weights, size the fallback and drop the unused Archivo 900 import.
+- `tests/design-system.test.mjs`, `DESIGN.md`, `.impeccable/design.json`,
+  `docs/design-direction.md` and this handoff record the branch treatment.
+
+Locked install, TypeScript, whitespace and local documentation links passed.
+After moving temporary comparison scripts out of the lint scan, `npm run quality`
+passed lint, build, export, 24 tests and audit with zero vulnerabilities.
+Vite reported native config and plugin source map warnings. The bundled
+font matches the download byte for byte. No application JavaScript added.
+
+Checked five routes and the branded 404 in Chromium, WebKit and Firefox at
+1440, 390 and 320px. No page overflow, broken images or undersized visible
+link targets. Existing image crops matched the baseline. Chromium checked
+35 internal destinations, keyboard skip and focus, film controls, disclosure,
+retired paths and both redirect targets. Delaying Khand at four widths kept
+both lines intact in Chromium and WebKit. Reduced motion suppressed image
+moves. WebKit briefly transitions link colors on the guitar case in both
+versions. No screen reader test. Local preview does not emulate Netlify
+redirects or headers.
+
+Local scores out of five are authenticity 5, hierarchy 5, material character 5,
+evidence 4, restraint 5, usability 5, performance 4 and accessibility 4.
+Project roles, links and contact remain visible. Evidence and approvals
+for the underlying projects are unchanged. Review images and logs are under
+`outputs/fonts/`, including `desktop-comparison.png` and `mobile-comparison.png`.
+
+Next, Preston can review the pairing. The font change is uncommitted and
+unpublished. No release or Sites update is authorized for this preview.
+
 ## December 13, 2026 · Portfolio interactions · Release branch
 
 Preston requested four interactions for `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`

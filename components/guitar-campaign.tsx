@@ -2,19 +2,16 @@ import { ResponsiveImage } from "@/components/responsive-image";
 import type { Project } from "@/data/projects";
 
 const printSpread = "/images/wimberly-jack-print-spread.webp";
-const printSizes = "(max-width: 760px) calc(100vw - 32px), min(90vw, 960px)";
+const printSizes = "(max-width: 760px) calc(100vw - 32px), min(90vw, clamp(640px, 96svh, 960px))";
 
 export function GuitarCampaign({ motionStudy }: { motionStudy?: Project["motionStudy"] }) {
   return (
     <section className="campaign" aria-labelledby="campaign-title">
-      <header className="case-section-heading">
-        <p className="section-number">Campaign extension<br />Speculative · Not launched</p>
-        <div><h2 id="campaign-title">The mark you’d never fix.</h2>
-          <p>A campaign concept for players considering a small-workshop guitar. The audience hypothesis: some players value an instrument more as use leaves a record on it. That idea needs to earn interest in Wimberly’s walnut, hand-tooled leather, and metal as well as invite a story.</p>
-          <p>Player stories would introduce the subject; close views of the Jack would show how the workshop’s material choices give it a specific expression. Each execution would lead to the model and materials, then the waitlist. Concept and copy developed for this portfolio; interviews and filming remain to be produced.</p>
-        </div>
-      </header>
       <div className="campaign-print" id="print-concept">
+        <header className="campaign-intro">
+          <p className="section-number">Speculative · Not launched</p>
+          <h2 id="campaign-title">The mark <em>you’d never fix.</em></h2>
+        </header>
         <figure>
           <a className="campaign-spread" href={printSpread}>
             <span className="campaign-spread-label">
@@ -32,6 +29,10 @@ export function GuitarCampaign({ motionStudy }: { motionStudy?: Project["motionS
           </a>
           <figcaption>Print advertisement concept · Unpublished Blender mockup. No wear added to the original photograph.</figcaption>
         </figure>
+        <p className="campaign-idea">
+          I’d start with a player’s oldest guitar. Which dent would they
+          leave alone, and why? Then I’d cut to the Jack, fresh off the bench.
+        </p>
         <details>
           <summary>Read the ad and see the full photograph</summary>
           <div className="campaign-poster">
@@ -65,28 +66,32 @@ export function GuitarCampaign({ motionStudy }: { motionStudy?: Project["motionS
         </section>
       ) : null}
       <details className="campaign-treatments">
-        <summary>Proposed rollout, film, social &amp; email treatments</summary>
+        <summary>Proposed test, short film, social posts and email</summary>
       <section className="campaign-film" aria-labelledby="campaign-rollout-title">
-        <header><p className="section-number">Proposed rollout · Not run</p><h3 id="campaign-rollout-title">From a player’s story to the Jack.</h3><p>Start with one recorded player story and a companion material study of the Jack. Use a short social edit to introduce the story, the workshop website to connect it to the instrument, and email to continue the conversation with people who have opted in.</p></header>
+        <header>
+          <p className="section-number">Audience hypothesis · Untested</p>
+          <h3 id="campaign-rollout-title">Would a player who loves a worn guitar want a new one?</h3>
+          <p>My hunch is that a player who remembers every dent in an old guitar might like the idea of putting the first one in a new Jack.</p>
+        </header>
         <ol className="campaign-film-beats">
-          <li><span>01</span><div><h4>Reach the player</h4><p>Publish the short edit on the workshop’s social channels. Invite the featured musician to share it, with permission. Keep print as a supporting concept until a placement and budget are defined.</p></div></li>
-          <li><span>02</span><div><h4>Make the product worth examining</h4><p>Pair the story with close views of the Jack’s walnut, leather, and hardware. Link to the model and materials, with the waitlist as the next step for interested players.</p></div></li>
-          <li><span>03</span><div><h4>Learn before expanding</h4><p>Track visits from each campaign link and completed waitlist signups. Read replies for questions about the instrument. If stories attract attention without model visits, test a more direct product opening; if visits produce few signups, investigate the unanswered questions before increasing distribution.</p></div></li>
+          <li><span>01</span><div><h4>Start with one player</h4><p>With the musician’s permission, share a short cut of their story on the workshop’s social channels. Hold the print ad until there’s a placement and a budget.</p></div></li>
+          <li><span>02</span><div><h4>Show the Jack</h4><p>Cut to the walnut, tooled leather and bronze hardware. Link to the model page and its waitlist. Send the story to readers who’ve signed up for workshop emails.</p></div></li>
+          <li><span>03</span><div><h4>Follow the response</h4><p>Track visits to the Jack’s page and completed waitlist signups by link. If people watch but don’t visit, try opening on the guitar. If they visit but don’t sign up, look for unanswered questions in their replies.</p></div></li>
         </ol>
-        <p className="campaign-production-note">This is a proposed test plan. Distribution, tracking, participant permissions, and production would need to be arranged before launch. No audience research, campaign response, or sales result is claimed.</p>
+        <p className="campaign-production-note">Proposed test · Not run. I developed the concept and copy for this portfolio. Interviews, filming, permissions, tracking and distribution are still pending.</p>
       </section>
       <section className="campaign-film" aria-labelledby="campaign-film-title">
         <header><p className="section-number">02 / Short film treatment · 30 seconds</p><h3 id="campaign-film-title">Show me the one you’d keep.</h3><p>A player, their own guitar, and one mark with a story. Record the answer in their words, then let them play.</p></header>
         <ol className="campaign-film-beats">
-          <li><span>00–05</span><div><h4>The mark</h4><p>Open close on the player’s finger finding a worn spot. Hear the room. Ask: “What happened here?”</p></div></li>
+          <li><span>00–05</span><div><h4>The mark</h4><p>Open close on the player’s finger finding a worn spot. Hear the room. Ask “What happened here?”</p></div></li>
           <li><span>05–17</span><div><h4>The person</h4><p>Reveal the player and the instrument. Keep one specific, recorded answer about how the mark got there and why it stays.</p></div></li>
-          <li><span>17–26</span><div><h4>The sound</h4><p>Let the player perform a phrase on that guitar. Hold on the hands; keep the sound from the room.</p></div></li>
-          <li><span>26–30</span><div><h4>The invitation</h4><p>Cut to the Jack’s walnut, tooled leather, and bronze hardware. Identify it as a new Wimberly instrument. End line: “The first mark is yours.” Explore the Jack. Join the waitlist.</p></div></li>
+          <li><span>17–26</span><div><h4>The sound</h4><p>Let the player perform a phrase on that guitar. Hold on the hands and keep the sound from the room.</p></div></li>
+          <li><span>26–30</span><div><h4>The invitation</h4><p>Cut to the Jack’s walnut, tooled leather, and bronze hardware. Identify it as a new Wimberly instrument. Close with “The first mark is yours.” Explore the Jack. Join the waitlist.</p></div></li>
         </ol>
-        <p className="campaign-production-note">Proposed production: cast and credit the player, identify their existing instrument, and clear their story and music before use. No participant, testimonial, or recorded performance is presented here.</p>
+        <p className="campaign-production-note">Before filming, cast and credit the player, identify their guitar and clear their story and music. No interviews or performances have been recorded for this concept.</p>
       </section>
       <div className="campaign-social" role="group" aria-label="Three-frame social sequence concept">
-        <article><span>03 / Player story · Frame 1</span><h3>Which mark<br />would you keep?</h3><p>Open on a detail from the player’s guitar. Let the question make someone stop.</p></article>
+        <article><span>03 / Player story · Frame 1</span><h3>Which mark<br />would you keep?</h3><p>Open on a detail from the player’s guitar.</p></article>
         <article><span>Frame 2</span><h3>How did<br />it get there?</h3><p>Pair the player’s portrait with a short excerpt from their recorded answer, credited by name.</p></article>
         <article><span>Frame 3</span><h3>The first mark<br />is yours.</h3><p>Show the Jack’s walnut, leather, and hardware, clearly identified as a new Wimberly guitar. Link to its model and materials, then the waitlist.</p></article>
       </div>
