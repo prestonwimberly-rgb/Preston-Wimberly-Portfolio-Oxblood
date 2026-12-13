@@ -21,8 +21,8 @@ Custom-domain release sequence:
 
 1. Add `work.prestonwimberly.com` to the existing Netlify site and configure the
    DNS record without changing the apex musician site.
-2. Wait for DNS and TLS to resolve, then verify the homepage and four case-study
-   routes on the custom hostname.
+2. Wait for DNS and TLS to resolve, then verify the homepage, four case studies
+   and essay on the custom hostname.
 3. Set the Netlify production environment variable `SITE_URL` to
    `https://work.prestonwimberly.com` and rebuild production.
 4. Confirm canonical tags, Open Graph URLs, sitemap entries, and `robots.txt`
@@ -121,12 +121,14 @@ steps remain separate approvals.
 - Confirm preview and branch deploys return `Disallow: /` in `robots.txt` and
   emit `noindex, nofollow` metadata.
 - Test `/`, every `/work/.../` route, both legacy redirects, and an unknown URL.
+- Open `/#writing`, read `/writing/becoming-sir/`, then use All writing to return.
+  Check the byline and all 25 paragraphs against Preston’s September 2026 PDF.
 - Check 1440px desktop, 390px mobile, and the 320px narrow-phone edge case.
 - Confirm keyboard focus order, visible focus styles, skip links, image alt text,
   and reduced-motion behavior.
 - Confirm no horizontal overflow, missing images, browser console errors, or
   unexpected runtime scripts.
-- Check the homepage and all four case-study social cards at 1200×630.
+- Check all six social cards at 1200×630, including the essay.
 - Confirm email, internal, and approved external links.
 - Inspect response headers for CSP, frame protection, content-type protection,
   permissions policy, referrer policy, and cache rules.

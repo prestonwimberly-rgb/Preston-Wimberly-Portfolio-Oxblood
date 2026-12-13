@@ -83,7 +83,7 @@
 .case-detail figcaption span { display: block; color: var(--ink-soft); margin-top: 8px; }
 .case-theme-archive .artifact-grid { align-items: end; }
 .case-reading { border-top: 1px solid var(--line); padding: 40px var(--case-gutter) var(--case-space); }
-.case-reading blockquote { font: italic 400 clamp(2.1rem, 4.5vw, 5rem)/1.12 var(--font-body); letter-spacing: -0.02em; max-width: 1160px; text-wrap: balance; margin: 24px 0; }
+.case-reading blockquote { font: 400 clamp(2.1rem, 4.5vw, 5rem)/1.12 var(--font-body); letter-spacing: -0.02em; max-width: 1160px; text-wrap: balance; margin: 24px 0; }
 .case-reading > p:not(.section-number) { color: var(--ink-soft); max-width: 740px; }
 .case-theme-archive .case-reading { background: var(--ink); color: var(--paper); }
 .case-theme-archive .case-reading .section-number, .case-theme-archive .case-reading > p:not(.section-number) { color: var(--paper); }

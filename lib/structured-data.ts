@@ -120,3 +120,31 @@ export function projectStructuredData(project: Project) {
     "@graph": [personNode(), websiteNode(), webPageNode(project), creativeWorkNode(project)],
   };
 }
+
+export function essayStructuredData(essay: {
+  title: string;
+  description: string;
+  path: string;
+  image: string;
+}) {
+  const url = absoluteUrl(essay.path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      personNode(),
+      websiteNode(),
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        url,
+        headline: essay.title,
+        description: essay.description,
+        image: absoluteUrl(essay.image),
+        author: { "@id": personId },
+        isPartOf: { "@id": websiteId },
+        genre: "Personal essay",
+        inLanguage: "en-US",
+      },
+    ],
+  };
+}

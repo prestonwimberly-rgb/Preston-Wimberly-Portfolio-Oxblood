@@ -52,6 +52,7 @@ test("generates correctly sized editorial social cards", async () => {
     "wild-feathers",
     "wimberly-guitars",
     "preston-session-site",
+    "becoming-sir",
   ];
 
   for (const slug of slugs) {

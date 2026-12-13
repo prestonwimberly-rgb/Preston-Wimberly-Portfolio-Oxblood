@@ -1,5 +1,47 @@
 # Shared Codex and Claude handoff
 
+## December 13, 2026 · Writing and Becoming Sir · Release authorized
+
+Creative Portfolio at work.prestonwimberly.com, repository
+`prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`. Local branch
+`codex/becoming-sir-writing` starts at `6b0f2edb2ca96e8d14ed1d82192c92ce466bd57b`
+(Workprint, PR #68). Local main, origin/main and Netlify production
+matched that commit at the start of the release.
+The pre-existing Impeccable configuration and local skills remain untouched.
+
+Preston requested a dedicated [Writing section](http://127.0.0.1:4172/#writing)
+led by [Becoming Sir](http://127.0.0.1:4172/writing/becoming-sir/) and flagged
+excessive italics. The local design reserves italics for the surname in the
+wordmark. Artwork is unchanged. Afterlight and the musician case follow
+Writing under Independent work. The TAP project links to its service pages.
+The homepage identifies the piece as a personal essay. The reading page opens
+with the title, byline and month, matching the original title-first layout.
+
+Changed files
+
+- `app/page.tsx`, `app/globals.css`, `app/case-studies.css`,
+  `components/site-header.tsx`, `components/guitar-campaign.tsx`
+- `app/writing/becoming-sir/page.tsx`, `app/writing/becoming-sir/essay.css`,
+  `lib/structured-data.ts`, `config/social-cards.json`, `scripts/export-netlify.mjs`
+- `tests/assets.test.mjs`, `tests/netlify-export.test.mjs`,
+  `tests/rendered-html.test.mjs`
+- `README.md`, `DESIGN.md`, `.impeccable/design.json`, `docs/design-direction.md`,
+  `docs/launch-checklist.md`, `.codex/SYNC-STATUS.md`
+
+The final preview build passed `npm run quality` (27 tests, zero audit findings)
+and `git diff --check`. Chromium and WebKit checked all six routes and the
+404 at 1440, 390 and 320px. All 25 essay paragraphs matched the September
+PDF after whitespace normalization. The Writing link, reading page, return
+link, images and layout passed. Local preview serves the matching static
+export with indexing disabled. Physical phones and screen readers untested.
+An extra TypeScript check passed for active sources. The unrestricted check
+includes an older ignored prototype at `outputs/motion-02/project-case.tsx`
+with three errors related to `comparisonNotes`. Leave that copy intact.
+
+Preston authorized pushing and merging the reviewed changes to main on
+December 13. Record the merge, refreshed preview and public checks in the
+release pull request. The separate musician and archive sites are unchanged.
+
 ## December 13, 2026 · Workprint · Release authorized
 
 Preston chose the creative portfolio at work.prestonwimberly.com for a new

@@ -48,13 +48,18 @@ turning the portfolio into an aviation theme.
   desktop and below it on phones. The TAP case retains its separate edit.
 - Introduce the three chapters once, under Selected Work. Follow The
   Airfield, The Object and The Road in order. Place the first-person excerpt
-  below the band panorama. Keep the musician case available through Writing
+  below the band panorama. Keep the musician case available through Independent work
   and the case-study sequence.
-- Open Writing & independent work with [Afterlight](https://prestonwimberly.com/afterlight).
+- Lead Writing with the full text of [Becoming Sir](../app/writing/becoming-sir/page.tsx)
+  on its own page. Follow its homepage excerpt with the guitar bench essay,
+  the Willie Nelson story and Jim Wimberly’s profile. Link the service pages
+  from the TAP project.
+- Keep italics for the surname in the homepage title and interior wordmark.
+  Use upright type for the essay, film titles, quotations and section headings.
+- Open Independent work with [Afterlight](https://prestonwimberly.com/afterlight).
   Pair the uncropped 2:1 cover with Preston’s account of playing both steel
   parts. The entire feature opens the film and playable E9 on the musician
-  site. Load only the still on the portfolio. Keep the TAP service pages
-  first among the writing samples.
+  site. Load only the still on the portfolio.
 - Give each case the project name as its main heading. Identify Preston’s
   role and link to the live work. Show the first artifact before the longer
   brief. Keep captions with the evidence and distinguish the campaign
@@ -67,7 +72,7 @@ turning the portfolio into an aviation theme.
 - The guitar campaign, “The mark you’d never fix,” uses a new-instrument print
   concept and proposed player stories, film, and email. Label production treatments
   clearly; never invent participants, instrument wear, recorded answers, or results.
-- At phone widths, retain Work, Résumé and Contact in the header. Keep the
+- At phone widths, retain Work, Writing, Résumé and Contact in the header. Keep the
   tractor, its wheels and the runway markings visible.
 - Lead with the matching phone captures in the guitar and session case studies
   at widths up to 760px. Put a full-size desktop capture link in each caption.
@@ -320,8 +325,8 @@ separate approval.
 The homepage sets Preston in Khand and Wimberly in Newsreader italic. On
 interior pages the same pairing links home. The header scrolls with the page.
 The introduction now belongs to Selected Work. The “Willie in Las Vegas”
-excerpt sits on Instrument Black below the band photograph. Writing and
-About follow on Prairie Bone. Aviation Blue (`#203747`) picks up the sky
+excerpt sits on Instrument Black below the band photograph. Writing,
+Independent work and About follow on Prairie Bone. Aviation Blue (`#203747`) picks up the sky
 in the project labels and contact section. Keep one visible email link.
 
 Preston requested the palette and writing changes on December 13. Keep the

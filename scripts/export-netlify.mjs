@@ -28,7 +28,11 @@ workerUrl.searchParams.set("netlify-export", `${Date.now()}`);
 const { default: worker } = await import(workerUrl.href);
 
 // The case-study routes follow the same slug list as data/projects.ts.
-const routes = ["/", ...projectSlugs.map((slug) => `/work/${slug}`)];
+const routes = [
+  "/",
+  ...projectSlugs.map((slug) => `/work/${slug}`),
+  "/writing/becoming-sir",
+];
 
 function makeEnvironment() {
   return {
