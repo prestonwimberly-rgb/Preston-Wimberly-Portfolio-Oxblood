@@ -112,6 +112,13 @@ test("project status distinguishes launched work from review and speculative wor
   assert.match(tap, /Public website capture · August 2026/);
   assert.match(tap, /Live website capture · September 2026/);
   const film = tap.match(/<section\b[^>]*id="film-direction"[^>]*>[\s\S]*?<\/section>/)[0];
+  assert.match(film, /<fieldset\b[^>]*aria-label="Compare the film titles"/);
+  const views = [...film.matchAll(/<input\b[^>]*>/g)].map(([input]) => {
+    assert.match(input, /type="radio"/);
+    assert.match(input, /name="film-view"/);
+    return [input.match(/value="([^"]+)"/)[1], /\bchecked\b/.test(input)];
+  });
+  assert.deepEqual(views, [["original", false], ["revised", true], ["both", false]]);
   const frames = [...film.matchAll(/<figure\b[^>]*>\s*<a\b[^>]*href="([^"]+)"[\s\S]*?<figcaption>([^<]+)<\/figcaption>/g)];
   assert.deepEqual(frames.map(([, src, caption]) => [src, caption]), [
     ["/images/tap-land-acquisition-original.jpg", "Original cut · November 2, 2026 · 0:12"],

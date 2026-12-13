@@ -66,6 +66,15 @@
         ],
         "createdAt": "2026-11-24T06:14:00.883Z",
         "reason": "Agent: no rendered paragraph, caption or heading matches the reported 1.22 ratio at 320, 390 or 1440px. The compact print headline belongs to a displayed artifact."
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "netlify-dist/work/texas-aviation-partners/index.html"
+        ],
+        "createdAt": "2026-12-13T06:04:23.050Z",
+        "reason": "Portfolio design review: DESIGN.md lines 195-196 and 218 specify uppercase section labels. Film direction already identifies Preston’s contribution alongside The 170-acre title card in components/project-case.tsx at 34928bd."
       }
     ]
   }

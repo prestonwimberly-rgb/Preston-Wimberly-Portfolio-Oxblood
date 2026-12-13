@@ -174,22 +174,27 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
       ) : null}
 
       {project.filmComparison ? (
-        <section className="case-artifacts" id="film-direction" aria-labelledby="film-direction-title">
+        <section className="case-artifacts film-comparison" id="film-direction" aria-labelledby="film-direction-title">
           <header className="case-section-heading">
             <p className="section-number">Film direction</p>
-            <div>
-              <h2 id="film-direction-title">{project.filmComparison.title}</h2>
-              <p>{project.filmComparison.direction}</p>
-            </div>
+            <h2 id="film-direction-title">{project.filmComparison.title}</h2>
           </header>
-          <div className="artifact-grid">
-            {project.filmComparison.frames.map(frame => (
-              <figure className="artifact artifact-landscape" key={frame.src}>
-                <ArtifactImage artifact={frame} sizes="(max-width: 760px) calc(100vw - 32px), 45vw" />
-                <CaptureCaption artifact={frame} />
-              </figure>
-            ))}
+          <div className="film-viewer">
+            <fieldset className="film-switch" aria-label="Compare the film titles">
+              <label><input type="radio" name="film-view" value="original" /><span>Original</span></label>
+              <label><input type="radio" name="film-view" value="revised" defaultChecked /><span>Revised</span></label>
+              <label><input type="radio" name="film-view" value="both" /><span>Both cuts</span></label>
+            </fieldset>
+            <div className="artifact-grid">
+              {project.filmComparison.frames.map(frame => (
+                <figure className="artifact artifact-landscape" key={frame.src}>
+                  <ArtifactImage artifact={frame} sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 999px) 90vw, 60vw" />
+                  <CaptureCaption artifact={frame} />
+                </figure>
+              ))}
+            </div>
           </div>
+          <p className="film-direction-copy">{project.filmComparison.direction}</p>
         </section>
       ) : null}
 

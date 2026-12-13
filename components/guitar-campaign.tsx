@@ -25,7 +25,7 @@ export function GuitarCampaign({ motionStudy }: { motionStudy?: Project["motionS
               <ResponsiveImage
                 src={printSpread}
                 alt="An open spread pairs “The first mark is yours.” with a close view of the Jack’s tooled leather and bronze knobs."
-                sizes={printSizes}
+                sizes={`(prefers-reduced-motion: no-preference) min(270vw, 2240px), ${printSizes}`}
                 objectFit="contain"
               />
             </span>
