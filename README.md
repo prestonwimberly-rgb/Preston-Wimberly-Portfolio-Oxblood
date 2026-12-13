@@ -162,7 +162,7 @@ and terminal sessions can use the commands in this README; the Codex action
 buttons are optional conveniences:
 
 - **Preview** builds the static Netlify export and serves `netlify-dist/` at
-  `http://127.0.0.1:4172/`.
+  `http://127.0.0.1:4172/`. The preview handles MP4 byte ranges for seeking.
 - **Build** runs `npm run build:netlify`.
 - **Check** runs `npm run quality` and checks the Git diff for whitespace errors.
 - **Status** (`node .codex/workflow.mjs status`) reports the checkout path, Git
@@ -175,6 +175,17 @@ Preview rebuilds on launch; for live development, use the existing `npm run dev`
 workflow. Set `PORT` in the preview launch environment to override its port. Stop a
 preview with Ctrl+C before starting it again. Local preview does not reproduce Netlify
 headers, redirects, or form delivery.
+
+### Workprint · December 13, 2026
+
+[Open Selected work in the preview](http://127.0.0.1:4172/#workprint)
+to play the 32-second film or start at a chapter. The MP4 lives at
+`public/video/workprint.mp4`. The soundtrack is an edit of Preston’s
+[studio demo](https://prestonwimberly.com/#audio-sample) with Collings D2H
+acoustic, Telecaster and pedal steel. The four stills use the responsive image pipeline.
+The preview build passed 26 tests. Chrome and WebKit opened all three cues
+on desktop and mobile layouts. Keep the MP4 off the initial page load.
+[Local production notes and editable sources](/Users/prestonsmacbookair/Documents/Codex/2026-12-13/workprint/README.md).
 
 ## Windows and shared handoff
 

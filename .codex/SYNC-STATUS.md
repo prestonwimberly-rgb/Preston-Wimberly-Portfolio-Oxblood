@@ -1,5 +1,34 @@
 # Shared Codex and Claude handoff
 
+## December 13, 2026 · Workprint · Release authorized
+
+Preston chose the creative portfolio at work.prestonwimberly.com for a new
+film. Repository `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`,
+branch `codex/workprint`, starting at `f6d6fbd3026c3b8cc5e027a0bd885d8a2ccf6d0d`.
+The existing Impeccable configuration change and unrelated skills remain
+outside this work. Preston authorized pushing and merging the studio demo cut
+to main. The prior release, PR #67, matched local main, origin/main and the
+published Netlify deployment at the start of this release.
+
+[Workprint](http://127.0.0.1:4172/#workprint) opens Selected work. It pairs
+a Blender light table with three animated scenes. On December 13 Preston
+chose his [studio demo](https://prestonwimberly.com/#audio-sample) for the
+soundtrack. The revised MP4 and ProRes master use the same 32 seconds of
+picture with an edit of his acoustic, Telecaster and pedal steel recording.
+The source matches the public full mix. Updated `public/video/workprint.mp4`,
+the credit in `app/page.tsx` and its test in `tests/motion-study.test.mjs`.
+The musician site is unchanged. The band portrait retains its archival credit.
+The poster and chapter previews load as responsive stills. Native playback
+begins on request. The local preview now serves MP4 byte ranges for seeking.
+The existing cover, case studies, résumé and Afterlight remain in place.
+
+Both preview and production builds passed all 26 tests in `npm run quality` with zero
+audit findings. Chrome and WebKit checked the five routes and branded 404
+at 1440, 390 and 320 px. Film and chapter starts passed at 1440 and 390 px.
+Physical devices and screen readers remain untested. Record the merged commit,
+preview refresh and public deployment checks in the release pull request.
+[December 13 production record and exact files](/Users/prestonsmacbookair/Documents/Codex/2026-12-13/workprint/README.md).
+
 ## December 13, 2026 · Portfolio release authorized
 
 Preston asked to push and merge all reviewed portfolio changes to main.

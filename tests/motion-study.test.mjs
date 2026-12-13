@@ -28,3 +28,20 @@ test("guitar motion sits with the campaign, is disclosed, and waits for playback
   const home = await readFile(new URL("../netlify-dist/index.html", import.meta.url), "utf8");
   assert.doesNotMatch(home, /<video\b/);
 });
+
+test("Workprint keeps the film on demand and links each chapter to its cue", async () => {
+  const home = await readFile(new URL("../netlify-dist/index.html", import.meta.url), "utf8");
+  const reel = home.match(/<figure class="workprint"[\s\S]*?<\/figure>/)?.[0];
+  assert.ok(reel);
+  assert.match(reel, /id="reel-title">Workprint</);
+  assert.match(reel, /id="reel-time">00:32</);
+  assert.match(reel, /Collings D2H acoustic, Telecaster and pedal steel/);
+  assert.deepEqual([...reel.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [
+    "/video/workprint.mp4", "/video/workprint.mp4#t=4",
+    "/video/workprint.mp4#t=12", "/video/workprint.mp4#t=20",
+  ]);
+  assert.equal((reel.match(/loading="lazy"/g) ?? []).length, 4);
+  assert.doesNotMatch(home, /<(?:video|audio|iframe|link)\b[^>]*workprint\.mp4/);
+  const movie = await stat(new URL("../netlify-dist/video/workprint.mp4", import.meta.url));
+  assert.ok(movie.size > 0 && movie.size < 12_000_000);
+});
