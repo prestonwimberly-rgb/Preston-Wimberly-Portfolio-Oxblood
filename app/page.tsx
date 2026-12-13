@@ -13,6 +13,12 @@ const projectLinks: Record<string, { anchor: string; label: string } | undefined
 };
 
 const inquiryHref = mailtoHref("Creative direction conversation");
+const reel = "/video/workprint.mp4";
+const chapters = [
+  { title: "The Airfield", at: 4, frame: "/images/workprint-1.webp" },
+  { title: "The Object", at: 12, frame: "/images/workprint-2.webp" },
+  { title: "The Road", at: 20, frame: "/images/workprint-3.webp" },
+];
 
 const writing = [
   {
@@ -85,6 +91,39 @@ export default function Home() {
               I photographed the airfield, named the guitars and played on the records.
             </p>
           </div>
+
+          <figure className="workprint" id="workprint" aria-labelledby="reel-title">
+            <a className="reel-cover" href={reel} aria-labelledby="reel-action reel-title reel-time">
+              <ResponsiveImage
+                src="/images/workprint.webp"
+                alt="A loupe rests above a strip of film on a light table. The frames show a tractor on the runway, the Jack and The Wild Feathers."
+                sizes="(max-width: 760px) calc(100vw - 32px), min(90vw, 1500px)"
+              />
+              <span className="reel-title" id="reel-title">Workprint</span>
+              <span className="reel-action">
+                <svg width="15" height="18" viewBox="0 0 15 18" fill="currentColor" aria-hidden="true">
+                  <path d="M0 0L15 9L0 18Z" />
+                </svg>
+                <span id="reel-action">Play film</span>
+                <span id="reel-time">00:32</span>
+              </span>
+            </a>
+            <div className="reel-cues" role="group" aria-label="Play from a chapter">
+              {chapters.map(({ title, at, frame }) => (
+                <a key={title} href={`${reel}#t=${at}`} aria-label={`Play ${title} from ${at} seconds`}>
+                  <span className="reel-frame">
+                    <ResponsiveImage src={frame} alt="" sizes="(max-width: 760px) 30vw, min(90vw, 1500px)" />
+                  </span>
+                  <span className="reel-offset">00:{String(at).padStart(2, "0")}</span>
+                  <span>{title}</span>
+                </a>
+              ))}
+            </div>
+            <figcaption>
+              <span>Airfield and guitar photographs by Preston Wimberly. Archival portrait of The Wild Feathers.</span>
+              <span>On my studio demo, I play a Collings D2H acoustic, Telecaster and pedal steel.</span>
+            </figcaption>
+          </figure>
 
           <div className="project-list">
             {featuredProjects.map((project, index) => {
