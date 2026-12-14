@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
@@ -53,13 +54,14 @@ test("Passing follows Afterlight with a responsive still and an on-demand film",
   assert.deepEqual([...independent.matchAll(/class="film-feature" id="([^"]+)"/g)].map(m => m[1]), ["afterlight", "passing"]);
   const film = independent.match(/<a\b[^>]*id="passing"[\s\S]*?<\/a>/)?.[0];
   assert.ok(film);
-  assert.match(film, /href="\/video\/passing\.mp4"/);
   assert.match(film, /passing-768\.avif 768w/);
   assert.match(film, /<img\b[^>]*src="\/images\/passing\.jpg"[^>]*loading="lazy"/);
   assert.match(film, /01:00/);
   assert.match(film, /I wrote the score and played every part/);
   assert.match(film, /Watch with sound/);
   assert.doesNotMatch(home, /<(?:video|audio|iframe|link)\b[^>]*passing\.mp4/);
-  const movie = await stat(new URL("../netlify-dist/video/passing.mp4", import.meta.url));
-  assert.ok(movie.size > 0 && movie.size < 25_000_000);
+  const movie = await readFile(new URL("../netlify-dist/video/passing.mp4", import.meta.url));
+  assert.ok(movie.length > 0 && movie.length < 25_000_000);
+  const version = createHash("sha256").update(movie).digest("hex").slice(0, 8);
+  assert.ok(film.includes(`href="/video/passing.mp4?v=${version}"`));
 });
