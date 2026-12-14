@@ -1,5 +1,24 @@
 # Shared Codex and Claude handoff
 
+## December 13, 2026 · Passing revision 2 · Release authorized
+
+Creative Portfolio at work.prestonwimberly.com, repository
+`prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`. Branch
+`codex/passing-hand-revision` started from `e573edda35072e492b9b295a43e931f6028f28e9`
+(PR #70). Preston approved replacing the film and merging to main.
+
+The revised `public/video/passing.mp4` corrects the hand close-ups, including
+the cut at 20 seconds. The audio packets and timestamps match the first release.
+`app/page.tsx` versions the film URL with the first eight characters of its
+SHA-256 digest. `tests/motion-study.test.mjs` checks that against the export.
+The cover and credits are unchanged. Other local edits remain separate.
+
+The preview passed all 28 tests, lint, audit and whitespace checks. Chrome
+and WebKit opened the film and sought to 20 seconds at desktop and mobile
+widths. The six pages and 404 passed layout and image checks. No physical
+phone or screen reader test. Record the merge, refreshed preview and live
+file verification in the pull request.
+
 ## December 13, 2026 · Passing · Release authorized
 
 Creative Portfolio at work.prestonwimberly.com, repository
