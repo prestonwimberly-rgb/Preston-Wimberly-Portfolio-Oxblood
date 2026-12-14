@@ -10,13 +10,13 @@ export type Project = {
   homepageImage?: string; homepageImageAlt?: string; homepageImageCaption?: string;
   homepageImageCredit?: string; homepageImageFit?: "cover" | "contain";
   homepageImageAspect?: string;
-  homepageImageCrop?: { width: number; height: number };
   homepageProof?: string;
   role: string; caseRole?: string; scope: string; year: string; place: string; engagementType: string;
   status: string; ownership: string; collaboration: string;
   collaborationExample?: { request: string; response: string; href: string; label: string };
   liveUrl?: string; liveLabel?: string;
   decisionTitle: string; decision: string[]; artifactTitle: string; artifactIntro: string;
+  recording?: { href: string; label: string };
   outcomeTitle: string; outcome: string[]; artifacts: ProjectArtifact[];
   leadArtifacts?: ProjectArtifact[];
   mobileLeadArtifact?: string;
@@ -38,22 +38,21 @@ const projectRecords: Project[] = [
     "metaTitle": "Texas Aviation Partners Creative Direction",
     "kicker": "Creative direction · Brand strategy · Editorial",
     "headline": "What does it take to run an airport?",
-    "homepagePremise": "I put three words above the headline. Operate. Develop. Advise.",
+    "homepagePremise": "TAP’s old homepage talked about managing and developing airports. I wanted cities to know they could call us for advice, too.",
     "cardSummary": "Positioning, original photography, writing, and the live website for Texas Aviation Partners.",
-    "summary": "The old homepage mentioned airport management and development. I wanted cities to know they could also hire TAP for advice.",
+    "summary": "A city could already have an airport manager and still need advice on a project. That service was easy to miss on TAP’s old homepage.",
     "image": "/images/tap-hay-windsock.jpg",
     "imageAlt": "A round hay bale in a grassy field with an orange windsock behind it.",
     "imageCaption": "A windsock above the hay bales.",
     "imageCredit": "Photograph by Preston Wimberly",
     "imageFit": "cover",
     "imagePosition": "center 46%",
-    "homepageImage": "/images/tap-site-live-2026-09.jpg",
-    "homepageImageAlt": "The live Texas Aviation Partners homepage with airport photography and the headline The runway is only the beginning",
-    "homepageImageCaption": "“The runway is only the beginning.” The new TAP homepage.",
-    "homepageImageCredit": "Live website capture · September 2026",
+    "homepageImage": "/images/tap-site-2026-12.jpg",
+    "homepageImageAlt": "The San Marcos control tower beside the TAP headline “Airport management, development, and advice.”",
+    "homepageImageCaption": "All three services now appear in the headline.",
+    "homepageImageCredit": "Live website capture · December 2026",
     "homepageImageFit": "cover",
     "homepageImageAspect": "8 / 5",
-    "homepageImageCrop": { "width": 1410, "height": 880 },
     "homepageProof": "The City of San Marcos featured the redesign in its October 2, 2026 City Manager’s Weekly Report.",
     "role": "Creative Director / Brand Strategy",
     "caseRole": "Led the website redesign and launch",
@@ -74,8 +73,7 @@ const projectRecords: Project[] = [
     "liveLabel": "Visit the live TAP website",
     "decisionTitle": "Operate. Develop. Advise.",
     "decision": [
-      "I kept the airplane and the bluebonnets. I gave each service a verb and put a link to TAP’s operating record below the headline.",
-      "For the rest of the site, I photographed what happens between flights."
+      "I gave each service a verb and put a link to TAP’s operating record below the headline. By December, all three services were in the headline itself."
     ],
     "artifactTitle": "Before / After",
     "artifactIntro": "The earlier homepage, captured in August 2026, appears beside the live September 2026 site.",
@@ -84,12 +82,11 @@ const projectRecords: Project[] = [
       "label": "City of San Marcos feature · October 2, 2026"
     },
     "detailArtifact": {
-      "src": "/images/tap-site-live-2026-09.jpg",
-      "alt": "Detail of TAP’s opening message, showing operate, develop, advise and the path to its operating record",
-      "caption": "Detail from the redesigned homepage.",
-      "credit": "Live website capture · September 2026 · Select to view the complete capture",
-      "format": "landscape",
-      "crop": { "left": 70, "top": 250, "width": 800, "height": 475 }
+      "src": "/images/tap-site-2026-12.jpg",
+      "alt": "TAP’s three services and a link to the operating record beside the control tower at San Marcos Regional Airport.",
+      "caption": "“Airport management, development, and advice.”",
+      "credit": "Live website capture · December 2026",
+      "format": "landscape"
     },
     "outcomeTitle": "Airport owners can now go from a service to TAP’s operating record.",
     "outcome": [
@@ -106,7 +103,7 @@ const projectRecords: Project[] = [
       },
       {
         "src": "/images/tap-site-live-2026-09.jpg",
-        "alt": "The live Texas Aviation Partners homepage with airport photography and the headline The runway is only the beginning",
+        "alt": "TAP’s September homepage with an airplane above bluebonnets and the headline “The runway is only the beginning.”",
         "caption": "After. “The runway is only the beginning.”",
         "credit": "Live website capture · September 2026",
         "format": "landscape",
@@ -287,27 +284,28 @@ const projectRecords: Project[] = [
     "liveLabel": "Visit Wimberly Custom Guitars",
     "decisionTitle": "Get close enough to see the tooling.",
     "decision": [
-      "On the Jack, the pickguard is hand-tooled leather. I wanted a player looking at the photograph to see the depth of each cut and the grain of the walnut underneath."
+      "On the Jack, the pickguard is hand-tooled leather. I wanted a player looking at the photograph to see the depth of each cut and the grain of the walnut underneath.",
+      "A photograph can’t tell you how a guitar sounds. I recorded “Blue Hour” on the Jack so players could hear it right there on the homepage."
     ],
-    "artifactTitle": "Earlier website captures",
-    "mobileLeadArtifact": "/images/wimberly-mobile.jpg",
+    "recording": { "href": "https://wimberlycustomguitars.com/#blue-hour", "label": "Hear the Jack on “Blue Hour”" },
+    "artifactTitle": "The workshop homepage",
+    "mobileLeadArtifact": "/images/wimberly-mobile-2026-12.jpg",
     "artifactIntro": "The website brings the models, materials, build journal, and waitlist into one place.",
     "outcomeTitle": "Players can join The Jack’s build waitlist or register interest in The Heirloom.",
     "outcome": [],
     "artifacts": [
       {
-        "src": "/images/wimberly-site.jpg",
-        "alt": "Earlier desktop view of the Wimberly Guitars homepage",
-        "caption": "An unfinished guitar on the bench opens the workshop site.",
-        "credit": "Creative direction and screenshot by Preston Wimberly",
-        "format": "landscape",
-        "aspect": "1417 / 892"
+        "src": "/images/wimberly-site-2026-12.jpg",
+        "alt": "The Jack on the workshop bench with links to the guitars and build waitlist and a player for Blue Hour.",
+        "caption": "The Jack on the bench, with a recording just below it.",
+        "credit": "Live website capture · December 2026",
+        "format": "landscape"
       },
       {
-        "src": "/images/wimberly-mobile.jpg",
-        "alt": "Earlier mobile view of the Wimberly Guitars homepage",
-        "caption": "On a phone, the waitlist link sits above the model lineup.",
-        "credit": "Creative direction and screenshot by Preston Wimberly",
+        "src": "/images/wimberly-mobile-2026-12.jpg",
+        "alt": "The workshop homepage on a phone with the build waitlist and Blue Hour player.",
+        "caption": "Players can hear the Jack before they join the waitlist.",
+        "credit": "Live website capture · December 2026",
         "format": "portrait"
       }
     ],
@@ -329,9 +327,9 @@ const projectRecords: Project[] = [
     "headline": "The right part, played like it matters.",
     "cardSummary": "Recordings and session information for artists and producers hiring Preston Wimberly on guitar, pedal steel and bass.",
     "summary": "I’ve spent two decades touring, recording in studios and playing on television. A producer with a song in front of them wants to hear what I’d play on it.",
-    "image": "/images/preston-session-site.jpg",
+    "image": "/images/preston-session-site-2026-12.jpg",
     "imageAlt": "prestonwimberly.com homepage with a musician playing guitar",
-    "imageCaption": "Earlier desktop capture",
+    "imageCaption": "Session homepage · December 2026",
     "role": "Creative Director / Writer",
     "scope": "Positioning, writing and visual direction",
     "year": "2026",
@@ -346,25 +344,25 @@ const projectRecords: Project[] = [
     "decision": [
       "If you’re looking for a steel player, the part I played on Jamestown Revival’s “Golden Age” will tell you more than a list of bands I’ve been in."
     ],
-    "artifactTitle": "One page, from listening to inquiry.",
-    "mobileLeadArtifact": "/images/preston-session-mobile.jpg",
+    "recording": { "href": "https://prestonwimberly.com/#golden-age", "label": "Listen to “Golden Age”" },
+    "artifactTitle": "Listen first",
+    "mobileLeadArtifact": "/images/preston-session-mobile-2026-12.jpg",
     "artifactIntro": "On either screen, you can go straight to a recording or tell me about your song.",
     "outcomeTitle": "Producers can listen and ask about a session on the same page.",
     "outcome": [],
     "artifacts": [
       {
-        "src": "/images/preston-session-site.jpg",
-        "alt": "Desktop view of prestonwimberly.com",
-        "caption": "“Start a project” and “Hear the work” on the desktop homepage.",
-        "credit": "Creative direction and screenshot by Preston Wimberly",
-        "format": "landscape",
-        "aspect": "1417 / 900"
+        "src": "/images/preston-session-site-2026-12.jpg",
+        "alt": "Preston onstage beside the controls to play Golden Age and ask about a session.",
+        "caption": "“Play ‘Golden Age’” sits beside “Ask about a session.”",
+        "credit": "Live website capture · December 2026",
+        "format": "landscape"
       },
       {
-        "src": "/images/preston-session-mobile.jpg",
-        "alt": "Mobile view of prestonwimberly.com",
-        "caption": "The mobile version keeps both links under the headline.",
-        "credit": "Creative direction and screenshot by Preston Wimberly",
+        "src": "/images/preston-session-mobile-2026-12.jpg",
+        "alt": "The mobile homepage offers Golden Age and a session inquiry above the recording credits.",
+        "caption": "On a phone, the song comes before the credits.",
+        "credit": "Live website capture · December 2026",
         "format": "portrait"
       }
     ],

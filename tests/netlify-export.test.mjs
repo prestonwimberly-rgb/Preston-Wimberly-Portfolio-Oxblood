@@ -10,7 +10,7 @@ const deployment = JSON.parse(
 const isIndexable = isIndexableContext(process.env.CONTEXT, deployment.nonIndexableContexts);
 
 const pages = [
-  ["../netlify-dist/index.html", /<h1 id="hero-title">Preston <span>Wimberly<\/span><\/h1>/, "https://work.prestonwimberly.com/", "home", "Preston Wimberly | Creative Director"],
+  ["../netlify-dist/index.html", /<h1 id="hero-title">Preston <span>Wimberly<\/span><\/h1>/, "https://work.prestonwimberly.com/", "home", "Preston Wimberly | Creative Director and Producer"],
   ["../netlify-dist/work/texas-aviation-partners/index.html", /What does it take to run an airport\?/, "https://work.prestonwimberly.com/work/texas-aviation-partners/", "texas-aviation-partners", "Texas Aviation Partners Creative Direction | Preston Wimberly"],
   ["../netlify-dist/work/wild-feathers/index.html", /A band’s history, told from inside/, "https://work.prestonwimberly.com/work/wild-feathers/", "wild-feathers", "The Wild Feathers Archive Creative Direction | Preston Wimberly"],
   ["../netlify-dist/work/wimberly-guitars/index.html", /Building a guitar brand/, "https://work.prestonwimberly.com/work/wimberly-guitars/", "wimberly-guitars", "Wimberly Custom Guitars Creative Direction | Preston Wimberly"],

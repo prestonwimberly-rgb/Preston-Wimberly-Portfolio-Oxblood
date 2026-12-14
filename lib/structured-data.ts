@@ -12,10 +12,11 @@ function personNode() {
     name: siteConfig.name,
     url: absoluteUrl("/"),
     email: siteConfig.email,
-    jobTitle: "Creative Director",
+    jobTitle: "Creative Director and Producer",
     description: siteConfig.description,
     knowsAbout: [
       "Creative direction",
+      "Creative production",
       "Brand strategy",
       "Communications",
       "Editorial direction",

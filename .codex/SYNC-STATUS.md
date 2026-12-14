@@ -1,5 +1,58 @@
 # Shared Codex and Claude handoff
 
+## December 14, 2026 · Creative director and producer · Release authorized
+
+Creative Portfolio at work.prestonwimberly.com, repository
+`prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`. Branch
+`codex/portfolio-producer-review` started at
+`2eef3b2407eabbc8d62099de5aaa27516e4b0271` (PR #72). Preston authorized
+the release after local review. The About photograph and résumé are unchanged.
+
+- [Homepage](http://127.0.0.1:4172/). Added producer to the role, updated
+  About and Contact, kept Films and About in mobile navigation and paired
+  each Workprint cue with a case study. The band photograph and pull quote
+  retain the only homepage link to “Willie in Las Vegas.”
+- [TAP](http://127.0.0.1:4172/work/texas-aviation-partners/). The August
+  and September comparison leads into the problem, decision, December site,
+  review with leadership, film titles, photography, print and result.
+  December guitar and session captures link to “Blue Hour” and “Golden Age”
+  through the accompanying case text. Retained older image sources.
+- [Films](http://127.0.0.1:4172/#independent). Added the documented music
+  credits and production methods, including the AI stills in Passing.
+  Direction and editing credits remain unassigned pending confirmation.
+- Changed `app/page.tsx`, `app/layout.tsx`, `app/globals.css`,
+  `app/case-studies.css`, `components/site-header.tsx`,
+  `components/project-case.tsx`, `data/projects.ts`, `config/site.json`,
+  `config/images.json`, `lib/structured-data.ts`, `scripts/export-netlify.mjs`,
+  `tests/motion-study.test.mjs`, `tests/netlify-export.test.mjs`,
+  `tests/rendered-html.test.mjs`, `README.md`, `DESIGN.md`,
+  `.impeccable/design.json`, `docs/design-direction.md`,
+  `docs/launch-checklist.md` and `.codex/SYNC-STATUS.md`.
+- Added `public/images/tap-site-2026-12.jpg`,
+  `public/images/wimberly-site-2026-12.jpg`,
+  `public/images/wimberly-mobile-2026-12.jpg`,
+  `public/images/preston-session-site-2026-12.jpg` and
+  `public/images/preston-session-mobile-2026-12.jpg`. The pre-existing
+  `.impeccable/config.json` and untracked skill directories remain separate.
+- Lint, build, 28 tests, audit, whitespace and active-site type checks
+  passed. Standalone TypeScript also includes an older local study with
+  three errors in `outputs/motion-02/project-case.tsx`. Left it intact.
+  Verified both configured redirect destinations, the retired paths and
+  branded 404. The static server does not run Netlify redirect rules.
+- Chrome and WebKit covered the six pages and 404 at 1440, 390 and 320px,
+  including focus, image loading, tap targets and overflow. Checked the
+  header at 25 widths per browser. Chrome played all three Workprint
+  timestamps and Passing, opened the cases and essay, and switched between
+  the original and revised film frames. No physical device or screen reader.
+- Local assessment out of five after improving attribution, keyboard labels
+  and narrow navigation. Authenticity 5, editorial hierarchy 4, material
+  character 5, evidence 4, restraint 5, usability 5, performance 4 and
+  accessibility 4.
+- Automated accessibility checks passed on desktop and mobile in Chrome.
+  The [musician biography](http://127.0.0.1:4171/#about) has a separate PR.
+  After merge, sync main, restart the preview, verify the public domain
+  against Netlify and record the deployed revision in the release PR.
+
 ## December 14, 2026 · Salt Lake City · Release authorized
 
 Creative Portfolio at work.prestonwimberly.com, repository

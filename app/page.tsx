@@ -2,22 +2,21 @@ import Link from "next/link";
 import { ResponsiveImage } from "@/components/responsive-image";
 import { SiteHeader } from "@/components/site-header";
 import { StructuredData } from "@/components/structured-data";
-import imageManifest from "@/config/images.json";
 import { featuredProjects } from "@/data/projects";
 import { mailtoHref, siteConfig } from "@/lib/site";
 import { homeStructuredData } from "@/lib/structured-data";
 
 const projectLinks: Record<string, { anchor: string; label: string } | undefined> = {
-  "texas-aviation-partners": { anchor: "film-direction", label: "Film comparison" },
+  "texas-aviation-partners": { anchor: "film-direction", label: "Film direction" },
   "wimberly-guitars": { anchor: "print-concept", label: "Print concept" },
 };
 
 const inquiryHref = mailtoHref("Creative direction conversation");
 const reel = "/video/workprint.mp4";
 const chapters = [
-  { title: "The Airfield", at: 4, frame: "/images/workprint-1.webp" },
-  { title: "The Object", at: 12, frame: "/images/workprint-2.webp" },
-  { title: "The Road", at: 20, frame: "/images/workprint-3.webp" },
+  { slug: "texas-aviation-partners", at: 4, frame: "/images/workprint-1.webp" },
+  { slug: "wimberly-guitars", at: 12, frame: "/images/workprint-2.webp" },
+  { slug: "wild-feathers", at: 20, frame: "/images/workprint-3.webp" },
 ];
 
 const writing = [
@@ -27,13 +26,6 @@ const writing = [
     description:
       "A letter from the guitar bench about oil, patience and inheritance.",
     href: "https://wimberlycustomguitars.com/build-journal",
-  },
-  {
-    type: "First-person essay · Music",
-    title: "Willie in Las Vegas",
-    description:
-      "My father’s Martin, Willie Nelson’s stage and a badly timed visit to a craps table. From the 2013 tour.",
-    href: "https://thewildfeathersband.com/field-notes/willie-in-las-vegas/",
   },
   {
     type: "Profile · Aviation leadership",
@@ -79,31 +71,41 @@ export default function Home() {
           </div>
 
           <figure className="workprint" id="workprint" aria-labelledby="reel-title">
-            <a className="reel-cover" href={reel} aria-labelledby="reel-action reel-title reel-time">
+            <a className="reel-cover" href={reel} aria-labelledby="reel-title reel-action reel-time">
               <ResponsiveImage
                 src="/images/workprint.webp"
                 alt="A loupe rests above a strip of film on a light table. The frames show a tractor on the runway, the Jack and The Wild Feathers."
                 sizes="(max-width: 760px) calc(100vw - 32px), min(90vw, 1500px)"
               />
-              <span className="reel-title" id="reel-title">Workprint</span>
+              <span className="reel-title" id="reel-title">Workprint</span>{" "}
               <span className="reel-action">
                 <svg width="15" height="18" viewBox="0 0 15 18" fill="currentColor" aria-hidden="true">
                   <path d="M0 0L15 9L0 18Z" />
                 </svg>
-                <span id="reel-action">Play film</span>
+                <span id="reel-action">Play film</span>{" "}
                 <span id="reel-time">00:32</span>
               </span>
             </a>
-            <div className="reel-cues" role="group" aria-label="Play from a chapter">
-              {chapters.map(({ title, at, frame }) => (
-                <a key={title} href={`${reel}#t=${at}`} aria-label={`Play ${title} from ${at} seconds`}>
-                  <span className="reel-frame">
-                    <ResponsiveImage src={frame} alt="" sizes="(max-width: 760px) 30vw, min(90vw, 1500px)" />
-                  </span>
-                  <span className="reel-offset">00:{String(at).padStart(2, "0")}</span>
-                  <span>{title}</span>
-                </a>
-              ))}
+            <div className="reel-cues" role="group" aria-label="Film chapters and case studies">
+              {chapters.map(({ slug, at, frame }) => {
+                const project = featuredProjects.find(item => item.slug === slug);
+                if (!project) throw new Error(`Missing Workprint project: ${slug}`);
+                const offset = `00:${String(at).padStart(2, "0")}`;
+                return (
+                  <div className="reel-chapter" key={slug}>
+                    <a className="reel-play" href={`${reel}#t=${at}`} aria-label={`Play ${offset} ${project.chapter}`}>
+                      <span className="reel-frame">
+                        <ResponsiveImage src={frame} alt="" sizes="(max-width: 760px) 30vw, min(90vw, 1500px)" />
+                      </span>
+                      <span className="reel-offset">{offset}</span>{" "}
+                      <span>{project.chapter}</span>
+                    </a>
+                    <Link className="reel-case" href={`/work/${slug}/`} aria-label={`Case study for ${project.title}`}>
+                      Case study <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                );
+              })}
             </div>
             <figcaption>
               <span>Airfield and guitar photographs by Preston Wimberly. Archival portrait of The Wild Feathers.</span>
@@ -124,16 +126,6 @@ export default function Home() {
               const imagePosition = project.imagePosition;
               const imageAspect =
                 project.homepageImageAspect ?? project.imageAspect;
-              // Scale past the frame so the capture's browser edge falls outside it.
-              const imageStyle = project.homepageImageCrop
-                ? {
-                    width: `${(imageManifest[image as keyof typeof imageManifest].width / project.homepageImageCrop.width) * 100}%`,
-                    height: `${(imageManifest[image as keyof typeof imageManifest].height / project.homepageImageCrop.height) * 100}%`,
-                    maxWidth: "none",
-                    objectPosition: "left top",
-                  }
-                : { objectPosition: imagePosition ?? "center" };
-
               return (
               <article
                 className={`project-row project-row-${index + 1} project-image-${imageFit ?? "contain"}`}
@@ -154,7 +146,7 @@ export default function Home() {
                       src={image}
                       alt={imageAlt}
                       sizes={project.slug === "wild-feathers" ? "100vw" : "(max-width: 760px) 100vw, 54vw"}
-                      style={imageStyle}
+                      style={{ objectPosition: imagePosition ?? "center" }}
                       objectFit={imageFit ?? "cover"}
                     />
                   </Link>
@@ -212,7 +204,7 @@ export default function Home() {
 
         <section className="section writing-section" id="writing" aria-labelledby="writing-title">
           <h2 id="writing-title"><span className="section-number">02 / </span>Writing</h2>
-          <Link className="essay-feature" href="/writing/becoming-sir/" aria-labelledby="essay-title essay-action">
+          <article className="essay-feature">
             <div>
               <p className="project-kicker">Personal essay</p>
               <h3 id="essay-title">Becoming Sir</h3>
@@ -221,11 +213,11 @@ export default function Home() {
               <blockquote>
                 “We meet our fathers somewhere in the middle of their lives and assume they have always been that age.”
               </blockquote>
-              <span className="text-link" id="essay-action">
+              <Link className="text-link" id="essay-action" href="/writing/becoming-sir/" aria-labelledby="essay-title essay-action">
                 Read the essay <span aria-hidden="true">→</span>
-              </span>
+              </Link>
             </div>
-          </Link>
+          </article>
           <div className="writing-list">
             {writing.map((item) => (
               <a className="writing-card" href={item.href} key={item.title} target="_blank" rel="noreferrer">
@@ -240,14 +232,7 @@ export default function Home() {
 
         <section className="section independent-section" id="independent" aria-labelledby="independent-title">
           <h2 id="independent-title"><span className="section-number">03 / </span>Independent work</h2>
-          <a
-            className="film-feature"
-            id="afterlight"
-            href="https://prestonwimberly.com/afterlight"
-            target="_blank"
-            rel="noreferrer"
-            aria-labelledby="afterlight-title afterlight-action"
-          >
+          <article className="film-feature" id="afterlight">
             <div className="film-art">
               <ResponsiveImage
                 src="/images/afterlight.webp"
@@ -256,25 +241,30 @@ export default function Home() {
               />
             </div>
             <div className="film-copy">
-              <p className="project-kicker">Film &amp; playable steel <span className="project-year">00:48</span></p>
+              <p className="project-kicker">Film &amp; playable steel <span id="afterlight-time" className="project-year">00:48</span></p>
               <h3 id="afterlight-title">Afterlight</h3>
-              <p>
-                I played both pedal steel parts. You can follow the low one in
-                copper and the high one in blue. A single G from the last chord
-                gave the ten-string E9 its voice.
+              <p id="afterlight-story">
+                The low part moves the copper strands. The high part moves the
+                blue ones. A single G from the last chord gave the playable
+                ten-string E9 its voice.
               </p>
-              <span id="afterlight-action" className="text-link">
+              <p className="film-credit" id="afterlight-credit">
+                Both pedal steel parts by Preston Wimberly. The two recordings drive the 3D animation.
+              </p>
+              <a
+                id="afterlight-action"
+                className="text-link"
+                href="https://prestonwimberly.com/afterlight"
+                target="_blank"
+                rel="noreferrer"
+                aria-labelledby="afterlight-title afterlight-action afterlight-time"
+                aria-describedby="afterlight-story afterlight-credit"
+              >
                 Watch the film &amp; play along <span aria-hidden="true">↗</span>
-              </span>
+              </a>
             </div>
-          </a>
-          <a
-            className="film-feature"
-            id="passing"
-            href="/video/passing.mp4?v=9321ebeb"
-            aria-labelledby="passing-title passing-action passing-time"
-            aria-describedby="passing-credit"
-          >
+          </article>
+          <article className="film-feature" id="passing">
             <div className="film-art" style={{ aspectRatio: "20 / 9" }}>
               <ResponsiveImage
                 src="/images/passing.jpg"
@@ -285,15 +275,22 @@ export default function Home() {
             <div className="film-copy">
               <p className="project-kicker">Short film · Original score <span id="passing-time" className="project-year">01:00</span></p>
               <h3 id="passing-title">Passing</h3>
-              <p id="passing-credit">
-                A woman waits in a Terlingua motel room with her bag packed.
-                I wrote the score and played every part on electric guitar and pedal steel.
+              <p id="passing-story">A woman waits in a Terlingua motel room with her bag packed.</p>
+              <p className="film-credit" id="passing-credit">
+                Score, electric guitar and pedal steel by Preston Wimberly.
+                The film combines AI-generated stills, animated lighting and synthesized sound effects.
               </p>
-              <span id="passing-action" className="text-link">
+              <a
+                id="passing-action"
+                className="text-link"
+                href="/video/passing.mp4?v=9321ebeb"
+                aria-labelledby="passing-title passing-action passing-time"
+                aria-describedby="passing-story passing-credit"
+              >
                 Watch with sound <span aria-hidden="true">↗</span>
-              </span>
+              </a>
             </div>
-          </a>
+          </article>
           <Link className="writing-card" href="/work/preston-session-site/">
             <p>Website · Session musician</p>
             <h3>The right part, played like it matters.</h3>
@@ -317,9 +314,12 @@ export default function Home() {
           <div className="about-copy">
             <h2 id="about-title" className="section-number">04 / About</h2>
             <p className="about-lead">
-              I’ve sold advertising at Texas Monthly, toured the country in a band,
-              founded a guitar company and led creative work for airports.
+              I’m a creative director and producer based in Salt Lake City, Utah.
               I write, photograph, design and direct.
+            </p>
+            <p>
+              I’ve sold advertising at Texas Monthly, made records for Warner Bros.,
+              founded a guitar company and led creative work for airports.
             </p>
             <p>
               Texas Monthly was my first job out of college. From 2008 to 2011,
@@ -328,11 +328,9 @@ export default function Home() {
             </p>
             <p>
               In The Wild Feathers, I played lead guitar and pedal steel, wrote
-              songs and worked on the photography and album art. I played on our
-              first two records for Warner Bros. and later toured and recorded
-              with Jamestown Revival.
+              songs and worked on the photography and album art. I later toured
+              and recorded with Jamestown Revival.
             </p>
-            <p>I’m a creative director living in Salt Lake City, Utah.</p>
             <a className="text-link resume-link" href="/downloads/preston-wimberly-resume.pdf">
               Résumé <span>PDF · 1 page</span> <span aria-hidden="true">↓</span>
             </a>
@@ -342,8 +340,9 @@ export default function Home() {
         <section className="contact-section" id="contact" aria-labelledby="contact-title">
           <h2 id="contact-title">Let’s talk.</h2>
           <p className="contact-fit">
-            I’m open to agency and in-house roles in creative direction, brand
-            and editorial work. I also take on independent projects in branding,
+            I’m open to agency and in-house roles in creative direction,
+            creative production, brand strategy and editorial work.
+            I also take on independent projects in branding,
             web design and photography.
           </p>
           <a href={inquiryHref}>{siteConfig.email}</a>

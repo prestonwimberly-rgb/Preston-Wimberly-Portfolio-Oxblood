@@ -39,7 +39,7 @@ tension connects aviation, music, craft, writing, photography, and web work with
 turning the portfolio into an aviation theme.
 
 - Lead with the full-width runway photograph. Place Preston’s name across
-  the sky with Creative Director and the navigation above it. Keep the name
+  the sky with Creative Director & Producer and the navigation above it. Keep the name
   still during the reveal. The photograph opens Texas Aviation Partners.
 - Use the 3:2 Lightroom crop of `IMG_6319.DNG` for the cover. The 2880px
   source keeps the tractor, driver and machinery in frame on phones. Apply
@@ -51,9 +51,9 @@ turning the portfolio into an aviation theme.
   below the band panorama. Keep the musician case available through Independent work
   and the case-study sequence.
 - Lead Writing with the full text of [Becoming Sir](../app/writing/becoming-sir/page.tsx)
-  on its own page. Follow its homepage excerpt with the guitar bench essay,
-  the Willie Nelson story and Jim Wimberly’s profile. Link the service pages
-  from the TAP project.
+  on its own page. Follow its homepage excerpt with the guitar bench essay
+  and Jim Wimberly’s profile. Keep the homepage link to “Willie in Las Vegas”
+  with the quotation under the band photograph.
 - Keep italics for the surname in the homepage title and interior wordmark.
   Use upright type for the essay, film titles, quotations and section headings.
 - Open Independent work with [Afterlight](https://prestonwimberly.com/afterlight).
@@ -70,16 +70,25 @@ turning the portfolio into an aviation theme.
   concept from launched work.
 - Put TAP’s request about Jim Wimberly’s Southwest Airlines years in the
   profile entry under Writing. Keep the full exchange in the TAP case.
-- Follow TAP’s website comparison with the leadership request, the published
-  profile, and the airshow advertisement with its printed program. Keep the
-  website decision and its annotated detail together later in the case.
+- Follow TAP’s August and September comparison with the brief, the three
+  service verbs and the December homepage. Show ownership, leadership feedback,
+  film direction, photographs, print and the outcome in that order.
 - The guitar campaign, “The mark you’d never fix,” uses a new-instrument print
   concept and proposed player stories, film, and email. Label production treatments
   clearly; never invent participants, instrument wear, recorded answers, or results.
-- At phone widths, retain Work, Writing, Résumé and Contact in the header. Keep the
-  tractor, its wheels and the runway markings visible.
+- Keep Work, Writing, Films, About, Résumé and Contact visible on phones.
+  Keep the tractor, its wheels and the runway markings visible.
 - Lead with the matching phone captures in the guitar and session case studies
   at widths up to 760px. Put a full-size desktop capture link in each caption.
+  Link the decisions to “Blue Hour” and “Golden Age” on their respective sites.
+
+### December 14, 2026 · Local review
+
+Preston requested the producer edit with the existing About photograph.
+Keep each Workprint cue separate from the case link. Films opens Independent
+work. Credit the recorded performances and score, describe the animation
+and disclose the AI-generated stills in Passing. Individual visual direction
+and editing credits remain unconfirmed. Release awaits Preston’s review.
 
 ## Portfolio scope · November 29, 2026
 
