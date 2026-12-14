@@ -42,7 +42,7 @@
   letter-spacing: 0.09em;
   margin: 0 0 16px;
 }
-.case-ownership .case-brief h2 {
+.case-brief h2 {
   font: 400 clamp(2rem, 3.25vw, 4rem)/1.06 var(--font-body);
   margin: 0 0 20px;
   letter-spacing: -0.025em;
@@ -52,7 +52,7 @@
 .case-ownership .collaboration-label { font: 700 0.8125rem/1.5 var(--font-interface); margin: 0 0 8px; color: var(--authority); }
 .case-example { border-top: 1px solid var(--line); padding-top: 24px; }
 @media (width > 1024px) {
-  .case-ownership:has(.case-example) .case-brief { grid-row: span 2; }
+  .case-theme-field .case-ownership { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-ownership { row-gap: 32px; }
 }
 .case-ownership p { max-width: 54ch; margin: 8px 0; }
@@ -78,9 +78,19 @@
 }
 .text-link.case-full-capture-link { display: none; }
 .artifact-image { display: block; position: relative; overflow: hidden; background: var(--paper-deep); margin-bottom: 16px; }
-.case-detail { grid-column: 2; margin: 8px 0 0; max-width: 800px; }
-.case-detail figcaption { font: 0.8125rem/1.55 var(--font-interface); }
-.case-detail figcaption span { display: block; color: var(--ink-soft); margin-top: 8px; }
+.case-strategy {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 4.5vw;
+  margin: var(--case-space) var(--case-gutter) 0;
+  padding-bottom: var(--case-space);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-body);
+}
+.case-strategy .case-decision { display: block; padding: 32px 0 0; margin-top: 32px; }
+.case-strategy .case-decision h2 { font-size: clamp(2rem, 3.25vw, 4rem); margin: 16px 0; }
+.case-strategy .case-decision > div > p { margin-bottom: 0; }
+.case-decision .text-link { gap: 12px; }
 .case-theme-archive .artifact-grid { align-items: end; }
 .case-reading { border-top: 1px solid var(--line); padding: 40px var(--case-gutter) var(--case-space); }
 .case-reading blockquote { font: 400 clamp(2.1rem, 4.5vw, 5rem)/1.12 var(--font-body); letter-spacing: -0.02em; max-width: 1160px; text-wrap: balance; margin: 24px 0; }
@@ -238,7 +248,9 @@ html:has(.campaign-print:target) { scroll-padding-top: 96px; }
 @media (max-width: 1024px) {
   .case-ownership { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-brief { grid-column: 1 / -1; }
-  .case-ownership .case-brief h2 { max-width: 24ch; }
+  .case-brief h2 { max-width: 24ch; }
+  .case-strategy { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .case-strategy > div { max-width: var(--measure-reading); }
   .case-theme-studio .case-hero h1 { font-size: 5.5vw; }
 }
 
@@ -251,7 +263,6 @@ html:has(.campaign-print:target) { scroll-padding-top: 96px; }
   .case-print-ad { grid-area: auto; }
   .case-program { margin-top: 16px; }
   .case-section-heading, .case-decision, .case-outcome, .case-print { grid-template-columns: 1fr; gap: 20px; }
-  .case-detail { grid-column: 1; }
   .case-section-heading h2, .case-decision h2, .case-outcome h2, .case-print h2 { font-size: clamp(1.9rem, 7.5vw, 3rem); }
   .artifact-grid { grid-template-columns: 1fr; gap: 36px; }
   .artifact-landscape, .artifact-portrait { grid-column: 1; }

@@ -30,7 +30,7 @@ test("guitar motion sits with the campaign, is disclosed, and waits for playback
   assert.doesNotMatch(home, /<video\b/);
 });
 
-test("Workprint keeps the film on demand and links each chapter to its cue", async () => {
+test("Workprint pairs each film cue with its case study and stays on demand", async () => {
   const home = await readFile(new URL("../netlify-dist/index.html", import.meta.url), "utf8");
   const reel = home.match(/<figure class="workprint"[\s\S]*?<\/figure>/)?.[0];
   assert.ok(reel);
@@ -38,8 +38,10 @@ test("Workprint keeps the film on demand and links each chapter to its cue", asy
   assert.match(reel, /id="reel-time">00:32</);
   assert.match(reel, /Collings D2H acoustic, Telecaster and pedal steel/);
   assert.deepEqual([...reel.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [
-    "/video/workprint.mp4", "/video/workprint.mp4#t=4",
-    "/video/workprint.mp4#t=12", "/video/workprint.mp4#t=20",
+    "/video/workprint.mp4",
+    "/video/workprint.mp4#t=4", "/work/texas-aviation-partners/",
+    "/video/workprint.mp4#t=12", "/work/wimberly-guitars/",
+    "/video/workprint.mp4#t=20", "/work/wild-feathers/",
   ]);
   assert.equal((reel.match(/loading="lazy"/g) ?? []).length, 4);
   assert.doesNotMatch(home, /<(?:video|audio|iframe|link)\b[^>]*workprint\.mp4/);
@@ -52,12 +54,15 @@ test("Passing follows Afterlight with a responsive still and an on-demand film",
   const independent = home.match(/<section\b[^>]*id="independent"[\s\S]*?<\/section>/)?.[0];
   assert.ok(independent);
   assert.deepEqual([...independent.matchAll(/class="film-feature" id="([^"]+)"/g)].map(m => m[1]), ["afterlight", "passing"]);
-  const film = independent.match(/<a\b[^>]*id="passing"[\s\S]*?<\/a>/)?.[0];
+  const film = independent.match(/<article\b[^>]*id="passing"[\s\S]*?<\/article>/)?.[0];
   assert.ok(film);
+  assert.match(film, /aria-labelledby="passing-title passing-action passing-time"/);
+  assert.match(film, /aria-describedby="passing-story passing-credit"/);
   assert.match(film, /passing-768\.avif 768w/);
   assert.match(film, /<img\b[^>]*src="\/images\/passing\.jpg"[^>]*loading="lazy"/);
   assert.match(film, /01:00/);
-  assert.match(film, /I wrote the score and played every part/);
+  assert.match(film, /Score, electric guitar and pedal steel by Preston Wimberly/);
+  assert.match(film, /AI-generated stills/);
   assert.match(film, /Watch with sound/);
   assert.doesNotMatch(home, /<(?:video|audio|iframe|link)\b[^>]*passing\.mp4/);
   const movie = await readFile(new URL("../netlify-dist/video/passing.mp4", import.meta.url));

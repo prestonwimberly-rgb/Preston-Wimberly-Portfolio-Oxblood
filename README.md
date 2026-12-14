@@ -1,9 +1,7 @@
 # Preston Wimberly portfolio
 
-The working portfolio for Preston Wimberly, Creative Director. The site uses
-evidence-led work across aviation, product, music history, and independent
-practice to show one consistent method: find what is already true, decide what
-matters, and give the whole thing a clear form.
+Preston Wimberly’s portfolio as a creative director and producer. The site
+includes four case studies, films, writing, photography and a one-page résumé.
 
 The configured canonical production origin is
 [`work.prestonwimberly.com`](https://work.prestonwimberly.com/).
@@ -183,7 +181,8 @@ headers, redirects, or form delivery.
 ### Workprint · December 13, 2026
 
 [Open Selected work in the preview](http://127.0.0.1:4172/#workprint)
-to play the 32-second film or start at a chapter. The MP4 lives at
+to play the 32-second film. Each chapter pairs a playback cue with a separate
+case study link. The MP4 lives at
 `public/video/workprint.mp4`. The soundtrack is an edit of Preston’s
 [studio demo](https://prestonwimberly.com/#audio-sample) with Collings D2H
 acoustic, Telecaster and pedal steel. The four stills use the responsive image pipeline.

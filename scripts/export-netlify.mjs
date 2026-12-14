@@ -100,13 +100,17 @@ async function render(route, expectedStatus = 200) {
 // Keep the historical originals in public/ without publishing them. Other
 // files can be direct downloads even when no portfolio page links to them.
 const archivedMedia = new Set([
+  "images/preston-session-mobile.jpg",
+  "images/preston-session-site.jpg",
   "images/tap-projects-live.png",
   "images/tap-san-marcos-live.png",
   "images/tap-site-after.jpg",
   "images/wild-feathers-mobile.jpg",
   "images/wild-feathers-site.jpg",
   "images/wild-feathers-timeline-live.png",
+  "images/wimberly-mobile.jpg",
   "images/wimberly-reference.avif",
+  "images/wimberly-site.jpg",
   "images/wimberly-workshop-hero.avif",
   "video/wimberly-material-study.mp4",
 ].map((file) => path.join(clientDirectory, file)));

@@ -46,7 +46,7 @@ function CaseArtifacts({ project, leading = false }: { project: Project; leading
       aria-label={showHeading ? undefined : "Supporting photographs"}>
       {leading ? (
         <header className="case-artifact-label">
-          <h2 id="case-artifacts-title">{isSession ? "Screenshots from an earlier version" : project.artifactTitle}</h2>
+          <h2 id="case-artifacts-title">{project.artifactTitle}</h2>
         </header>
       ) : showHeading ? (
         <header className="case-section-heading">
@@ -80,11 +80,15 @@ function CaseDecision({ project }: { project: Project }) {
   return (
     <section className="case-decision" aria-labelledby="case-decision-title">
       <p className="section-number">The decision</p>
-      <div><h2 id="case-decision-title">{project.decisionTitle}</h2>{project.decision.map(p => <p key={p}>{p}</p>)}</div>
-      {project.detailArtifact ? <figure className="case-detail">
-        <ArtifactImage artifact={project.detailArtifact} />
-        <figcaption>{project.detailArtifact.caption}<span>{project.detailArtifact.credit}</span></figcaption>
-      </figure> : null}
+      <div>
+        <h2 id="case-decision-title">{project.decisionTitle}</h2>
+        {project.decision.map(p => <p key={p}>{p}</p>)}
+        {project.recording ? (
+          <a className="text-link" href={project.recording.href} target="_blank" rel="noreferrer">
+            {project.recording.label} <span aria-hidden="true">↗</span>
+          </a>
+        ) : null}
+      </div>
     </section>
   );
 }
@@ -93,6 +97,16 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
   const hasLeadArtifacts = Boolean(project.leadArtifacts?.length);
   const isWorkshop = project.theme === "workshop";
   const pairedCaptures = Boolean(project.mobileLeadArtifact);
+  const brief = (
+    <div className="case-brief">
+      <h2>{project.headline}</h2>
+      <p>{project.summary}</p>
+      <div className="case-status">
+        {project.theme !== "archive" ? <span>{project.engagementType}</span> : null}
+        <strong>{project.status}</strong>
+      </div>
+    </div>
+  );
   const image = (
     <figure className="case-image">
       <div className="case-image-frame" style={{ aspectRatio: project.imageAspect ?? "16 / 9" }}>
@@ -125,15 +139,23 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
 
       {hasLeadArtifacts || pairedCaptures ? <CaseArtifacts project={project} leading /> : image}
 
-      <section className="case-ownership" aria-label="Project overview">
-        <div className="case-brief">
-          <h2>{project.headline}</h2>
-          <p>{project.summary}</p>
-          <div className="case-status">
-            {project.theme !== "archive" ? <span>{project.engagementType}</span> : null}
-            <strong>{project.status}</strong>
+      {hasLeadArtifacts ? (
+        <div className="case-strategy">
+          <div>
+            {brief}
+            <CaseDecision project={project} />
           </div>
+          {project.detailArtifact ? (
+            <figure className="artifact">
+              <ArtifactImage artifact={project.detailArtifact} />
+              <CaptureCaption artifact={project.detailArtifact} />
+            </figure>
+          ) : null}
         </div>
+      ) : null}
+
+      <section className="case-ownership" aria-label="Project overview">
+        {!hasLeadArtifacts ? brief : null}
         <div>
           <h2>My role</h2>
           {project.caseRole ? <p className="case-role">{project.scope}</p> : null}
@@ -160,6 +182,46 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
           </>
         ) : null}
       </section>
+
+      {project.filmComparison ? (
+        <section className="case-artifacts film-comparison" id="film-direction" aria-labelledby="film-direction-title">
+          <header className="case-section-heading">
+            <p className="section-number">Film direction</p>
+            <h2 id="film-direction-title">{project.filmComparison.title}</h2>
+          </header>
+          <div className="film-viewer">
+            <fieldset className="film-switch" aria-label="Compare the film titles">
+              <label><input type="radio" name="film-view" value="original" /><span>Original</span></label>
+              <label><input type="radio" name="film-view" value="revised" defaultChecked /><span>Revised</span></label>
+              <label><input type="radio" name="film-view" value="both" /><span>Both cuts</span></label>
+            </fieldset>
+            <div className="artifact-grid">
+              {project.filmComparison.frames.map(frame => (
+                <figure className="artifact artifact-landscape" key={frame.src}>
+                  <ArtifactImage artifact={frame} sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 999px) 90vw, 60vw" />
+                  <CaptureCaption artifact={frame} />
+                </figure>
+              ))}
+            </div>
+          </div>
+          <p className="film-direction-copy">{project.filmComparison.direction}</p>
+        </section>
+      ) : null}
+
+      {hasLeadArtifacts ? image : null}
+
+      {project.slug === "wild-feathers" ? (
+        <aside className="case-reading" aria-label="Read the writing">
+          <p className="section-number">From “Willie in Las Vegas”</p>
+          <blockquote>“We left the most spiritual moment of my professional life and walked straight to a craps table.”</blockquote>
+          <p>From memory, on tour in 2013.</p>
+          <a className="text-link" href="https://thewildfeathersband.com/field-notes/willie-in-las-vegas/" target="_blank" rel="noreferrer">Read the essay <span aria-hidden="true">↗</span></a>
+        </aside>
+      ) : null}
+
+      {!pairedCaptures ? <CaseArtifacts project={project} /> : null}
+
+      {!hasLeadArtifacts ? <CaseDecision project={project} /> : null}
 
       {project.printAd ? (
         <section className="case-print" aria-labelledby="case-print-title">
@@ -190,51 +252,6 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
           </div>
         </section>
       ) : null}
-
-      {project.filmComparison ? (
-        <section className="case-artifacts film-comparison" id="film-direction" aria-labelledby="film-direction-title">
-          <header className="case-section-heading">
-            <p className="section-number">Film direction</p>
-            <h2 id="film-direction-title">{project.filmComparison.title}</h2>
-          </header>
-          <div className="film-viewer">
-            <fieldset className="film-switch" aria-label="Compare the film titles">
-              <label><input type="radio" name="film-view" value="original" /><span>Original</span></label>
-              <label><input type="radio" name="film-view" value="revised" defaultChecked /><span>Revised</span></label>
-              <label><input type="radio" name="film-view" value="both" /><span>Both cuts</span></label>
-            </fieldset>
-            <div className="artifact-grid">
-              {project.filmComparison.frames.map(frame => (
-                <figure className="artifact artifact-landscape" key={frame.src}>
-                  <ArtifactImage artifact={frame} sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 999px) 90vw, 60vw" />
-                  <CaptureCaption artifact={frame} />
-                </figure>
-              ))}
-            </div>
-          </div>
-          <p className="film-direction-copy">{project.filmComparison.direction}</p>
-        </section>
-      ) : null}
-
-      {hasLeadArtifacts ? (
-        <>
-          <CaseDecision project={project} />
-          {image}
-        </>
-      ) : null}
-
-      {project.slug === "wild-feathers" ? (
-        <aside className="case-reading" aria-label="Read the writing">
-          <p className="section-number">From “Willie in Las Vegas”</p>
-          <blockquote>“We left the most spiritual moment of my professional life and walked straight to a craps table.”</blockquote>
-          <p>From memory, on tour in 2013.</p>
-          <a className="text-link" href="https://thewildfeathersband.com/field-notes/willie-in-las-vegas/" target="_blank" rel="noreferrer">Read the essay <span aria-hidden="true">↗</span></a>
-        </aside>
-      ) : null}
-
-      {!pairedCaptures ? <CaseArtifacts project={project} /> : null}
-
-      {!hasLeadArtifacts ? <CaseDecision project={project} /> : null}
 
       <section className="case-outcome" aria-labelledby="case-outcome-title">
         <p className="section-number">What changed</p>

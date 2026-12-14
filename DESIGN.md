@@ -99,7 +99,7 @@ disagree, check the CSS and update whichever file is stale.
 **Creative North Star: "Warm Object, Cool Frame"**
 
 The runway photograph leads the homepage. Preston’s name sits across the
-sky. A small Creative Director label and the navigation sit above it. The
+sky. The Creative Director & Producer label and navigation sit above it. The
 image and its caption link to the Texas Aviation Partners case study.
 
 Khand and italic Newsreader share the name. Upright Newsreader
@@ -240,8 +240,10 @@ and all five members of The Wild Feathers in the panorama.
 - The header scrolls with the page. Use Prairie Bone text over the runway.
   On interior pages, show Preston’s name as a home link in Instrument Black
   on Prairie Bone.
-- Offer Work, Writing, About, Résumé and Contact on desktop. Keep Work,
-  Writing, Résumé and Contact on phones. Use a plain text link for Contact.
+- Offer Work, Writing, Films, About, Résumé and Contact at every width.
+  On phones, center the role or wordmark above the navigation.
+- Each Workprint chapter has a play link and a separate case study link.
+  Stack the two controls on narrow screens.
 - Show the hover underline immediately and retain the translucent Aluminum
   tap highlight on touch devices.
 

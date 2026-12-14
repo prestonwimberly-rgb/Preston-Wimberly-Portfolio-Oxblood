@@ -57,8 +57,9 @@ steps remain separate approvals.
   and advise, an airport operating record, leadership profiles, Field Notes,
   and contact. The portfolio and downloadable résumé describe delivered
   capabilities; no measured redesign result is established by these pages.
-- The current homepage capture was taken from the live domain on September 11,
-  2026. The August 2026 capture remains labeled as the earlier homepage.
+- Keep the August and September 11, 2026 captures together as the original
+  comparison. The December 14 capture shows the control tower and the revised
+  headline on the [live site](https://texasaviationpartners.com/).
 - The retired airport-expansion article URL now redirects to Field Notes.
   The portfolio writing sample instead links directly to the live Jim Wimberly
   profile at `https://texasaviationpartners.com/about/jim-wimberly/`.
@@ -96,6 +97,10 @@ steps remain separate approvals.
 
 ### Wimberly Guitars
 
+- December 14, 2026 local review includes the live desktop and phone views
+  with the [Blue Hour recording](https://wimberlycustomguitars.com/#blue-hour).
+  The print concept remains separate from the workshop release.
+
 - On December 12, 2026, Preston approved the Blender print spread for the
   portfolio. It uses the existing Jack photograph and ad copy. The campaign
   remains speculative. No print placement or launch is claimed.
@@ -111,6 +116,10 @@ steps remain separate approvals.
   the case-study evidence sequence.
 
 ### Session-musician website
+
+- December 14, 2026 desktop and phone captures show the live session site
+  and [Golden Age](https://prestonwimberly.com/#golden-age). The session
+  biography correction has its own local review and release scope.
 
 - Two decades across guitar, pedal steel, bass, studio recording, television,
   and touring are confirmed.
