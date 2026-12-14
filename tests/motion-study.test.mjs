@@ -45,3 +45,21 @@ test("Workprint keeps the film on demand and links each chapter to its cue", asy
   const movie = await stat(new URL("../netlify-dist/video/workprint.mp4", import.meta.url));
   assert.ok(movie.size > 0 && movie.size < 12_000_000);
 });
+
+test("Passing follows Afterlight with a responsive still and an on-demand film", async () => {
+  const home = await readFile(new URL("../netlify-dist/index.html", import.meta.url), "utf8");
+  const independent = home.match(/<section\b[^>]*id="independent"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(independent);
+  assert.deepEqual([...independent.matchAll(/class="film-feature" id="([^"]+)"/g)].map(m => m[1]), ["afterlight", "passing"]);
+  const film = independent.match(/<a\b[^>]*id="passing"[\s\S]*?<\/a>/)?.[0];
+  assert.ok(film);
+  assert.match(film, /href="\/video\/passing\.mp4"/);
+  assert.match(film, /passing-768\.avif 768w/);
+  assert.match(film, /<img\b[^>]*src="\/images\/passing\.jpg"[^>]*loading="lazy"/);
+  assert.match(film, /01:00/);
+  assert.match(film, /I wrote the score and played every part/);
+  assert.match(film, /Watch with sound/);
+  assert.doesNotMatch(home, /<(?:video|audio|iframe|link)\b[^>]*passing\.mp4/);
+  const movie = await stat(new URL("../netlify-dist/video/passing.mp4", import.meta.url));
+  assert.ok(movie.size > 0 && movie.size < 25_000_000);
+});

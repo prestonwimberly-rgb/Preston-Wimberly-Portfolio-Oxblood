@@ -268,6 +268,32 @@ export default function Home() {
               </span>
             </div>
           </a>
+          <a
+            className="film-feature"
+            id="passing"
+            href="/video/passing.mp4"
+            aria-labelledby="passing-title passing-action passing-time"
+            aria-describedby="passing-credit"
+          >
+            <div className="film-art" style={{ aspectRatio: "20 / 9" }}>
+              <ResponsiveImage
+                src="/images/passing.jpg"
+                alt="A woman leans toward a motel window as headlights approach across the gravel at dusk."
+                sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 832px) 90vw, min(53.33vw, 768px)"
+              />
+            </div>
+            <div className="film-copy">
+              <p className="project-kicker">Short film · Original score <span id="passing-time" className="project-year">01:00</span></p>
+              <h3 id="passing-title">Passing</h3>
+              <p id="passing-credit">
+                A woman waits in a Terlingua motel room with her bag packed.
+                I wrote the score and played every part on electric guitar and pedal steel.
+              </p>
+              <span id="passing-action" className="text-link">
+                Watch with sound <span aria-hidden="true">↗</span>
+              </span>
+            </div>
+          </a>
           <Link className="writing-card" href="/work/preston-session-site/">
             <p>Website · Session musician</p>
             <h3>The right part, played like it matters.</h3>

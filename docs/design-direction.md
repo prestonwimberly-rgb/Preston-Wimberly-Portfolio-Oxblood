@@ -60,6 +60,10 @@ turning the portfolio into an aviation theme.
   Pair the uncropped 2:1 cover with Preston’s account of playing both steel
   parts. The entire feature opens the film and playable E9 on the musician
   site. Load only the still on the portfolio.
+- Follow Afterlight with [Passing](../public/video/passing.mp4). Keep the
+  headlights frame at its full 20:9 ratio. Credit Preston for writing and
+  playing the score. The whole feature opens the one-minute film with sound
+  in the browser’s player. Only the still loads before a visitor chooses it.
 - Give each case the project name as its main heading. Identify Preston’s
   role and link to the live work. Show the first artifact before the longer
   brief. Keep captions with the evidence and distinguish the campaign
