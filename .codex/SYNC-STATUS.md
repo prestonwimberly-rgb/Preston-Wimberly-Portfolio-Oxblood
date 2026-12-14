@@ -1,5 +1,28 @@
 # Shared Codex and Claude handoff
 
+## December 13, 2026 · Passing · Release authorized
+
+Creative Portfolio at work.prestonwimberly.com, repository
+`prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`. Started on
+`main` at `6dad8d7d0adecabb656a0131b3d292518e062e6c` (PR #69).
+Preston asked to add [Passing](http://127.0.0.1:4172/#passing) under
+Independent work and confirmed the music is entirely his. The film
+follows Afterlight. The headlights still links to the 60-second cut with
+sound effects. The musical credit covers composition and performance.
+
+Changed `app/page.tsx`, `config/images.json`, `tests/motion-study.test.mjs`,
+`docs/design-direction.md` and this handoff. Added `public/images/passing.jpg`
+and `public/video/passing.mp4`. The Impeccable configuration, local skills
+and older typography worktree are untouched.
+
+The preview export passed all 28 tests, lint, dependency audit and
+`git diff --check`. Chrome and WebKit checked the feature at 1440, 900,
+390 and 320px. The keyboard and touch playback checks at 1440 and 390px
+confirmed sound enabled, seeking to 52 seconds and no early MP4 requests.
+Physical phones and screen readers remain untested. Preston authorized
+pushing and merging `codex/passing-short-film` to main on December 13.
+Record the merge, refreshed local preview and live checks in the pull request.
+
 ## December 13, 2026 · Writing and Becoming Sir · Release authorized
 
 Creative Portfolio at work.prestonwimberly.com, repository
