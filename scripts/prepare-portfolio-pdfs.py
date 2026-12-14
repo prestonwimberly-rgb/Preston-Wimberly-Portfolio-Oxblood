@@ -99,7 +99,7 @@ def resume():
          Paragraph(link("work.prestonwimberly.com", portfolio), contact)],
         164,
     )
-    story.append(Paragraph("San Marcos, Texas · Planning to relocate to Salt Lake City, Utah", body))
+    story.append(Paragraph("Salt Lake City, Utah", body))
 
     heading("Brand and communications")
     position("Texas Aviation Partners", "Marketing and Operations Coordinator", "2022–present")

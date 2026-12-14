@@ -71,7 +71,8 @@ test("homepage leads with selected work and gives hiring readers direct paths", 
   const about = html.match(/<section class="about-section"[\s\S]*?<\/section>/)[0];
   assert.match(about, /I’ve sold advertising at Texas Monthly/);
   assert.match(about, /From 2008 to 2011/);
-  assert.match(about, /I’m planning a move to Salt Lake City/);
+  assert.match(about, /I’m a creative director living in Salt Lake City, Utah\./);
+  assert.doesNotMatch(about, /planning a move|planning to relocate/i);
   assert.match(about, /href="\/downloads\/preston-wimberly-resume\.pdf"/);
   assert.match(html, /Warner Bros\./);
   assert.match(html, /Jamestown Revival/);
