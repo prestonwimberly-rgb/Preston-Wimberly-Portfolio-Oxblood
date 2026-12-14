@@ -34,7 +34,7 @@ export function GuitarCampaign({ motionStudy }: { motionStudy?: Project["motionS
           leave alone, and why? Then I’d cut to the Jack, fresh off the bench.
         </p>
         <details>
-          <summary>Read the ad and see the full photograph</summary>
+          <summary>{motionStudy ? "Read the ad, see the full photograph and watch the five-second study" : "Read the ad and see the full photograph"}</summary>
           <div className="campaign-poster">
             <header className="campaign-print-heading">
               <p className="campaign-brand">Wimberly Custom Guitars</p>
@@ -51,20 +51,20 @@ export function GuitarCampaign({ motionStudy }: { motionStudy?: Project["motionS
               </div>
             </div>
           </div>
+          {motionStudy ? (
+            <section className="campaign-motion" aria-labelledby="campaign-motion-title">
+              <header><p className="section-number">Material study · Higgsfield</p><h3 id="campaign-motion-title">The Jack, in motion.</h3></header>
+              <figure>
+                <video controls muted playsInline preload="none" poster={motionStudy.poster} aria-describedby="motion-study-caption">
+                  <source src={motionStudy.src} type="video/mp4" />
+                  <a href={motionStudy.src}>Download the motion study</a>
+                </video>
+                <figcaption id="motion-study-caption">{motionStudy.description}</figcaption>
+              </figure>
+            </section>
+          ) : null}
         </details>
       </div>
-      {motionStudy ? (
-        <section className="campaign-motion" aria-labelledby="campaign-motion-title">
-          <header><p className="section-number">Material study · Higgsfield</p><h3 id="campaign-motion-title">The Jack, in motion.</h3></header>
-          <figure>
-            <video controls muted playsInline preload="none" poster={motionStudy.poster} aria-describedby="motion-study-caption">
-              <source src={motionStudy.src} type="video/mp4" />
-              <a href={motionStudy.src}>Download the motion study</a>
-            </video>
-            <figcaption id="motion-study-caption">{motionStudy.description}</figcaption>
-          </figure>
-        </section>
-      ) : null}
       <details className="campaign-treatments">
         <summary>Proposed test, short film, social posts and email</summary>
       <section className="campaign-film" aria-labelledby="campaign-rollout-title">

@@ -208,7 +208,8 @@ Use 16px gutters through 760px. The introduction spans up to 1500px,
 project rows up to 1296px and the remaining homepage sections up to 1440px
 before the full-width close. Use an 8px rhythm for spacing, with 4px steps
 for smaller adjustments and fluid gaps for wider layouts. About frames
-the stage photograph in a square on desktop and at 4:3 on phones.
+Preston’s portrait in a square at every width, with room above his hair
+and the jacket collar in view.
 
 ## Elevation & Depth
 
@@ -242,6 +243,7 @@ and all five members of The Wild Feathers in the panorama.
   on Prairie Bone.
 - Offer Work, Writing, Films, About, Résumé and Contact at every width.
   On phones, center the role or wordmark above the navigation.
+- Contact lands on the homepage invitation with the visible email address.
 - Each Workprint chapter has a play link and a separate case study link.
   Stack the two controls on narrow screens.
 - Show the hover underline immediately and retain the translucent Aluminum
@@ -253,7 +255,8 @@ Stack them on phones. Use Archivo for captions and credits throughout the
 site. Keep the source, date and project status visible where available.
 
 ### Project Rows
-Pair a Wright Brick chapter number with an Aviation Blue label. Use Khand
+Reserve homepage numbers for section headings. Use Aviation Blue for the
+chapter names and keep chapter numbers on the case pages. Use Khand
 570 for the project title. Keep the premise, role, date and result together.
 Pair the case link with a direct link to the film comparison, print concept
 or public archive. Rows alternate sides on desktop and stack on phones.
@@ -261,7 +264,14 @@ or public archive. Rows alternate sides on desktop and stack on phones.
 ### Guitar campaign
 Keep the speculative label and “The mark you’d never fix.” inside the
 print link target, above the open spread. Set the headline in upright
-Newsreader. Leave the proposed test in the disclosure.
+Newsreader. Keep the five-second study with the full photograph in the
+ad disclosure. Leave the proposed test in the second disclosure.
+
+### Film Pages
+Use the shared header, an upright Khand title, the running time and a native
+player at the film’s aspect ratio. Pair a Newsreader introduction with Archivo
+credits. Give each Workprint chapter its own time link and case link. Keep
+captions optional and playback under the visitor’s control.
 
 ### Writing Rows
 Lead with the essay title beside an excerpt. Stack them on phones.

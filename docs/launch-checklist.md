@@ -132,12 +132,17 @@ steps remain separate approvals.
 - Test `/`, every `/work/.../` route, both legacy redirects, and an unknown URL.
 - Open `/#writing`, read `/writing/becoming-sir/`, then use All writing to return.
   Check the byline and all 25 paragraphs against Preston’s September 2026 PDF.
+- Play `/films/passing/` and `/films/workprint/` with captions. Check the
+  three Workprint starts at 00:04, 00:12 and 00:20, their case links and
+  the return links. Confirm the sitemap contains only the eight canonical URLs.
+- Follow Contact to the homepage email address. Check the About studio
+  paragraph, film link and one-page résumé.
 - Check 1440px desktop, 390px mobile, and the 320px narrow-phone edge case.
 - Confirm keyboard focus order, visible focus styles, skip links, image alt text,
   and reduced-motion behavior.
 - Confirm no horizontal overflow, missing images, browser console errors, or
   unexpected runtime scripts.
-- Check all six social cards at 1200×630, including the essay.
+- Check all eight social cards at 1200×630, including the essay and both films.
 - Confirm email, internal, and approved external links.
 - Inspect response headers for CSP, frame protection, content-type protection,
   permissions policy, referrer policy, and cache rules.

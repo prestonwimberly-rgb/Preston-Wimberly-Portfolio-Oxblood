@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { StructuredData } from "@/components/structured-data";
 import { getProject, projects } from "@/data/projects";
 import { getNextProjectLink } from "@/data/project-order.mjs";
-import { mailtoHref, siteConfig } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 import { projectStructuredData } from "@/lib/structured-data";
 
 type WorkPageProps = { params: Promise<{ slug: string }> };
@@ -58,11 +58,10 @@ export default async function WorkPage({ params }: WorkPageProps) {
   const nextProjectLink = getNextProjectLink(project.slug);
   const nextProject = getProject(nextProjectLink.slug);
   if (!nextProject) throw new Error(`Missing portfolio project: ${nextProjectLink.slug}`);
-  const inquiryHref = mailtoHref("Creative direction conversation");
   return <>
     <StructuredData data={projectStructuredData(project)} />
-    <SiteHeader skipHref="#case-content" contactHref={inquiryHref} />
+    <SiteHeader skipHref="#case-content" />
     <ProjectCase project={project} nextProject={nextProject} />
-    <footer className="site-footer"><p>© 2026 Preston Wimberly</p><Link href="/#work">All selected work</Link><a href={inquiryHref}>Contact ↗</a></footer>
+    <footer className="site-footer"><p>© 2026 Preston Wimberly</p><Link href="/#work">All selected work</Link><Link href="/#contact">Contact</Link></footer>
   </>;
 }

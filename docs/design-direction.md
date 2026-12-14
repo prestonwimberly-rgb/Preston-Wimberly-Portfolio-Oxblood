@@ -46,7 +46,7 @@ turning the portfolio into an aviation theme.
   contrast and a single gradient in CSS for a deeper blue sky behind the
   lettering and warm pavement. Keep the credit beside the case link on
   desktop and below it on phones. The TAP case retains its separate edit.
-- Introduce the three chapters once, under Selected Work. Follow The
+- Number the homepage sections and use plain chapter names under Selected Work. Follow The
   Airfield, The Object and The Road in order. Place the first-person excerpt
   below the band panorama. Keep the musician case available through Independent work
   and the case-study sequence.
@@ -62,33 +62,55 @@ turning the portfolio into an aviation theme.
   site. Load only the still on the portfolio.
 - Follow Afterlight with [Passing](../public/video/passing.mp4). Keep the
   headlights frame at its full 20:9 ratio. Credit Preston for writing and
-  playing the score. The whole feature opens the one-minute film with sound
-  in the browser’s player. Only the still loads before a visitor chooses it.
+  playing the score. The whole feature opens the one-minute film on its own
+  page. Only the still loads before a visitor chooses it.
 - Give each case the project name as its main heading. Identify Preston’s
   role and link to the live work. Show the first artifact before the longer
   brief. Keep captions with the evidence and distinguish the campaign
   concept from launched work.
 - Put TAP’s request about Jim Wimberly’s Southwest Airlines years in the
   profile entry under Writing. Keep the full exchange in the TAP case.
-- Follow TAP’s August and September comparison with the brief, the three
-  service verbs and the December homepage. Show ownership, leadership feedback,
-  film direction, photographs, print and the outcome in that order.
+- Compare TAP’s August and December homepages. Keep the September launch
+  and City report beside the three service verbs. Show the 170-acre film
+  decision before ownership, leadership feedback, photographs and print.
+- Open The Wild Feathers with the Las Vegas show date and the photograph
+  dated only to the tour. Show all four categories together in the ledger.
 - The guitar campaign, “The mark you’d never fix,” uses a new-instrument print
   concept and proposed player stories, film, and email. Label production treatments
   clearly; never invent participants, instrument wear, recorded answers, or results.
 - Keep Work, Writing, Films, About, Résumé and Contact visible on phones.
   Keep the tractor, its wheels and the runway markings visible.
 - Lead with the matching phone captures in the guitar and session case studies
-  at widths up to 760px. Put a full-size desktop capture link in each caption.
-  Link the decisions to “Blue Hour” and “Golden Age” on their respective sites.
+  at widths up to 760px. Link both captures to “Blue Hour” or “Golden Age”
+  on the respective site. Offer separate links to enlarge each capture.
 
-### December 14, 2026 · Local review
+### December 14, 2026 · Portfolio and original music
+
+Preston requested the site review changes and a mention of his home
+studio. Lead About with aviation and workshop responsibilities, then
+connect original music to the Passing score. Use Creative Director &
+Producer on the résumé and homepage social card. Send Contact to the
+homepage invitation, where original music appears alongside branding,
+web design and photography. Keep the speculative print concept accessible from
+the guitar case heading. Its motion study opens with the ad and photograph.
+
+Workprint and Passing each have a static viewing page, optional English
+captions, credits and a return link. Keep the existing edits and the three
+Workprint cues. The separate recut and additional writing sample remain open.
+
+### December 14, 2026 · About portrait for local review
+
+Preston selected the lighter retouch of the outdoor portrait in a black
+jacket. Use a square crop on desktop and mobile. Keep the performance
+photograph for the link to the session case and its social card.
+
+### December 14, 2026 · Producer edit
 
 Preston requested the producer edit with the existing About photograph.
 Keep each Workprint cue separate from the case link. Films opens Independent
 work. Credit the recorded performances and score, describe the animation
 and disclose the AI-generated stills in Passing. Individual visual direction
-and editing credits remain unconfirmed. Release awaits Preston’s review.
+and editing credits remain unconfirmed. The producer edit shipped in PR #73.
 
 ## Portfolio scope · November 29, 2026
 

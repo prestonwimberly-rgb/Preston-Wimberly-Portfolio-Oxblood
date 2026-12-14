@@ -1,6 +1,7 @@
 """Prepare the public portfolio résumé with ReportLab, outside the Netlify build."""
 
 import argparse
+from html import escape
 from io import BytesIO
 from pathlib import Path
 
@@ -93,8 +94,9 @@ def resume():
 
     portfolio = "https://work.prestonwimberly.com/"
     email = "preston.wimberly@gmail.com"
+    headline = "Creative Director & Producer"
     pair(
-        [Paragraph("Preston Wimberly", name), Paragraph("Creative Director", title)],
+        [Paragraph("Preston Wimberly", name), Paragraph(escape(headline), title)],
         [Paragraph(link(email, f"mailto:{email}"), contact),
          Paragraph(link("work.prestonwimberly.com", portfolio), contact)],
         164,
@@ -155,7 +157,7 @@ def resume():
     pdf = BytesIO()
     document = SimpleDocTemplate(
         pdf, pagesize=letter, rightMargin=40, leftMargin=40,
-        topMargin=29, bottomMargin=29, title="Preston Wimberly | Creative Director",
+        topMargin=29, bottomMargin=29, title=f"Preston Wimberly | {headline}",
         author="Preston Wimberly", lang="en-US",
         subject="Brand and communications, touring and recording",
     )

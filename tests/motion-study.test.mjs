@@ -11,7 +11,11 @@ test("guitar motion sits with the campaign, is disclosed, and waits for playback
   const motionPosition = html.indexOf('class="campaign-motion"');
   const treatmentPosition = html.indexOf('<details class="campaign-treatments"');
   assert.ok(printPosition >= 0 && motionPosition > printPosition && treatmentPosition > motionPosition);
-  const study = html.slice(motionPosition, treatmentPosition);
+  const disclosure = html.indexOf("<details>", printPosition);
+  const end = html.indexOf("</details>", disclosure);
+  assert.ok(disclosure > printPosition && disclosure < motionPosition && end > motionPosition && end < treatmentPosition);
+  assert.match(html.slice(disclosure, motionPosition), /<summary>[^<]*full photograph[^<]*five-second study<\/summary>/);
+  const study = html.slice(motionPosition, end);
   assert.match(study, /<video\b/);
   assert.match(study, /id="campaign-motion-title"/);
   assert.doesNotMatch(study, /<details\b/);
@@ -38,15 +42,44 @@ test("Workprint pairs each film cue with its case study and stays on demand", as
   assert.match(reel, /id="reel-time">00:32</);
   assert.match(reel, /Collings D2H acoustic, Telecaster and pedal steel/);
   assert.deepEqual([...reel.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [
-    "/video/workprint.mp4",
-    "/video/workprint.mp4#t=4", "/work/texas-aviation-partners/",
-    "/video/workprint.mp4#t=12", "/work/wimberly-guitars/",
-    "/video/workprint.mp4#t=20", "/work/wild-feathers/",
+    "/films/workprint/",
+    "/films/workprint/airfield/", "/work/texas-aviation-partners/",
+    "/films/workprint/object/", "/work/wimberly-guitars/",
+    "/films/workprint/road/", "/work/wild-feathers/",
   ]);
   assert.equal((reel.match(/loading="lazy"/g) ?? []).length, 4);
   assert.doesNotMatch(home, /<(?:video|audio|iframe|link)\b[^>]*workprint\.mp4/);
   const movie = await stat(new URL("../netlify-dist/video/workprint.mp4", import.meta.url));
   assert.ok(movie.size > 0 && movie.size < 12_000_000);
+  for (const [chapter, time] of [["airfield", 4], ["object", 12], ["road", 20]]) {
+    const file = new URL("../netlify-dist/films/workprint/" + chapter + "/index.html", import.meta.url);
+    const html = await readFile(file, "utf8");
+    assert.ok(html.includes('src="/video/workprint.mp4#t=' + time + '"'));
+    assert.match(html, /<video\b[^>]*controls[^>]*preload="metadata"/);
+    assert.match(html, /rel="canonical" href="https:\/\/work.prestonwimberly.com\/films\/workprint\/"/);
+    assert.match(html, /href="\/films\/workprint\/"[^>]*>Watch from the beginning/);
+    assert.doesNotMatch(html, /<script\b(?![^>]*type="application\/ld\+json")|autoplay|modulepreload/i);
+  }
+});
+
+test("both full films have native players, captions, credits and return links", async () => {
+  for (const slug of ["workprint", "passing"]) {
+    const html = await readFile(new URL("../netlify-dist/films/" + slug + "/index.html", import.meta.url), "utf8");
+    const players = [...html.matchAll(/<video\b[^>]*>/gi)];
+    assert.equal(players.length, 1);
+    const tag = players[0][0];
+    assert.match(tag, /controls/);
+    assert.match(tag, /preload="none"/);
+    assert.match(tag, /playsinline/i);
+    assert.doesNotMatch(tag, /autoplay|loop|muted/i);
+    assert.ok(tag.includes('src="/video/' + slug + '.mp4'));
+    assert.match(html, /<track kind="captions"/);
+    assert.ok(html.includes('src="/video/' + slug + '.vtt"'));
+    const captions = await readFile(new URL("../netlify-dist/video/" + slug + ".vtt", import.meta.url), "utf8");
+    assert.match(captions, /^WEBVTT[\s\S]*?-->/);
+    assert.ok(html.includes('href="/#' + slug + '"'));
+    assert.match(html, slug === "workprint" ? /Collings D2H acoustic/ : /Score, electric guitar and pedal steel by Preston Wimberly/);
+  }
 });
 
 test("Passing follows Afterlight with a responsive still and an on-demand film", async () => {
@@ -68,5 +101,7 @@ test("Passing follows Afterlight with a responsive still and an on-demand film",
   const movie = await readFile(new URL("../netlify-dist/video/passing.mp4", import.meta.url));
   assert.ok(movie.length > 0 && movie.length < 25_000_000);
   const version = createHash("sha256").update(movie).digest("hex").slice(0, 8);
-  assert.ok(film.includes(`href="/video/passing.mp4?v=${version}"`));
+  assert.match(film, /href="\/films\/passing\/"/);
+  const player = await readFile(new URL("../netlify-dist/films/passing/index.html", import.meta.url), "utf8");
+  assert.ok(player.includes('src="/video/passing.mp4?v=' + version + '"'));
 });

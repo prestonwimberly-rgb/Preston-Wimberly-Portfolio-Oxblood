@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { StructuredData } from "@/components/structured-data";
-import { mailtoHref, siteConfig } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 import { essayStructuredData } from "@/lib/structured-data";
 import "./essay.css";
 
@@ -35,11 +35,10 @@ export const metadata: Metadata = {
 };
 
 export default function BecomingSir() {
-  const inquiryHref = mailtoHref("Creative direction conversation");
   return (
     <>
       <StructuredData data={essayStructuredData(essay)} />
-      <SiteHeader skipHref="#essay-content" contactHref={inquiryHref} />
+      <SiteHeader skipHref="#essay-content" />
       <main id="essay-content">
         <article className="essay" aria-labelledby="essay-title">
           <header className="essay-heading">
