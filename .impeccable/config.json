@@ -75,6 +75,32 @@
         ],
         "createdAt": "2026-12-13T06:04:23.050Z",
         "reason": "Portfolio design review: DESIGN.md lines 195-196 and 218 specify uppercase section labels. Film direction already identifies Preston’s contribution alongside The 170-acre title card in components/project-case.tsx at 34928bd."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "netlify-dist/films/passing/index.html",
+          "netlify-dist/films/workprint/airfield/index.html",
+          "netlify-dist/films/workprint/index.html",
+          "netlify-dist/films/workprint/object/index.html",
+          "netlify-dist/films/workprint/road/index.html"
+        ],
+        "createdAt": "2026-12-14T23:37:56.408Z",
+        "reason": "Portfolio review: the only flagged element is the native video. Its fallback link occupies no visible space. The films fill their frame at their original aspect ratios and the notes begin 24 to 43px below in Chrome at 320, 390 and 1440px."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "netlify-dist/films/passing/index.html",
+          "netlify-dist/films/workprint/airfield/index.html",
+          "netlify-dist/films/workprint/index.html",
+          "netlify-dist/films/workprint/object/index.html",
+          "netlify-dist/films/workprint/road/index.html"
+        ],
+        "createdAt": "2026-12-14T23:37:56.424Z",
+        "reason": "Portfolio review: DESIGN.md specifies Prairie Bone (#e8e1d4) as the page background. The five film pages use this shared color in app/globals.css."
       }
     ]
   }

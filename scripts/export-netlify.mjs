@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { isIndexableContext } from "../lib/deployment.mjs";
 import { projectSlugs } from "../data/project-order.mjs";
+import { films, workprintChapters } from "../data/films.mjs";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectDirectory = path.resolve(scriptDirectory, "..");
@@ -32,7 +33,9 @@ const routes = [
   "/",
   ...projectSlugs.map((slug) => `/work/${slug}`),
   "/writing/becoming-sir",
+  ...films.map(({ slug }) => `/films/${slug}`),
 ];
+const cueRoutes = workprintChapters.map(({ path }) => path.slice(0, -1));
 
 function makeEnvironment() {
   return {
@@ -134,7 +137,7 @@ for (const entry of [".vite", ".assetsignore", "vinext-client-entry-manifest.jso
   await rm(path.join(outputDirectory, entry), { recursive: true, force: true });
 }
 
-for (const route of routes) {
+for (const route of [...routes, ...cueRoutes]) {
   const targetDirectory =
     route === "/"
       ? outputDirectory
@@ -177,4 +180,4 @@ await writeFile(
     .replace(/<\/head>/i, '<meta name="robots" content="noindex, nofollow"/></head>'),
 );
 
-console.log(`Exported ${routes.length} routes to ${outputDirectory}`);
+console.log(`Exported ${routes.length} canonical routes and ${cueRoutes.length} film cues to ${outputDirectory}`);

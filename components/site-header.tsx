@@ -3,10 +3,9 @@ import Link from "next/link";
 type SiteHeaderProps = {
   skipHref: string;
   home?: boolean;
-  contactHref: string;
 };
 
-export function SiteHeader({ skipHref, home = false, contactHref }: SiteHeaderProps) {
+export function SiteHeader({ skipHref, home = false }: SiteHeaderProps) {
   const root = home ? "" : "/";
   return (
     <>
@@ -25,7 +24,7 @@ export function SiteHeader({ skipHref, home = false, contactHref }: SiteHeaderPr
           <a href={`${root}#independent`}>Films</a>
           <a href={`${root}#about`}>About</a>
           <a href="/downloads/preston-wimberly-resume.pdf">Résumé</a>
-          <a href={contactHref}>Contact <span aria-hidden="true">↗</span></a>
+          <a href={`${root}#contact`}>Contact</a>
         </nav>
       </header>
     </>

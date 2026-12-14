@@ -12,10 +12,12 @@ const isIndexable = isIndexableContext(process.env.CONTEXT, deployment.nonIndexa
 const pages = [
   ["../netlify-dist/index.html", /<h1 id="hero-title">Preston <span>Wimberly<\/span><\/h1>/, "https://work.prestonwimberly.com/", "home", "Preston Wimberly | Creative Director and Producer"],
   ["../netlify-dist/work/texas-aviation-partners/index.html", /What does it take to run an airport\?/, "https://work.prestonwimberly.com/work/texas-aviation-partners/", "texas-aviation-partners", "Texas Aviation Partners Creative Direction | Preston Wimberly"],
-  ["../netlify-dist/work/wild-feathers/index.html", /A band’s history, told from inside/, "https://work.prestonwimberly.com/work/wild-feathers/", "wild-feathers", "The Wild Feathers Archive Creative Direction | Preston Wimberly"],
+  ["../netlify-dist/work/wild-feathers/index.html", /I was there\. I still checked the dates\./, "https://work.prestonwimberly.com/work/wild-feathers/", "wild-feathers", "The Wild Feathers Archive Creative Direction | Preston Wimberly"],
   ["../netlify-dist/work/wimberly-guitars/index.html", /Building a guitar brand/, "https://work.prestonwimberly.com/work/wimberly-guitars/", "wimberly-guitars", "Wimberly Custom Guitars Creative Direction | Preston Wimberly"],
   ["../netlify-dist/work/preston-session-site/index.html", /The right part, played like it matters/, "https://work.prestonwimberly.com/work/preston-session-site/", "preston-session-site", "prestonwimberly.com Creative Direction | Preston Wimberly"],
   ["../netlify-dist/writing/becoming-sir/index.html", /We meet our fathers somewhere in the middle of their lives/, "https://work.prestonwimberly.com/writing/becoming-sir/", "becoming-sir", "Becoming Sir | Preston Wimberly"],
+  ["../netlify-dist/films/workprint/index.html", /<h1>Workprint<\/h1>/, "https://work.prestonwimberly.com/films/workprint/", "workprint", "Workprint | Preston Wimberly"],
+  ["../netlify-dist/films/passing/index.html", /<h1>Passing<\/h1>/, "https://work.prestonwimberly.com/films/passing/", "passing", "Passing | Preston Wimberly"],
 ];
 
 const exportRoot = new URL("../netlify-dist/", import.meta.url);
@@ -56,7 +58,7 @@ test("exports every portfolio route as standalone Netlify HTML", async () => {
     );
     assert.match(html, /name="twitter:card" content="summary_large_image"/i);
     assert.match(html, /rel="icon" href="\/favicon\.svg"/i);
-    if (socialSlug !== "becoming-sir") {
+    if (socialSlug === "home" || projectSlugs.includes(socialSlug)) {
       assert.match(html, /<picture class="responsive-picture">/i);
       assert.match(html, /srcset="\/optimized\/[^"']+\.avif [0-9]+w/i);
     }
@@ -66,7 +68,13 @@ test("exports every portfolio route as standalone Netlify HTML", async () => {
     const person = jsonLd["@graph"].find((node) => node["@type"] === "Person");
     assert.equal(person?.email, "preston.wimberly@gmail.com");
     assert.ok(jsonLd["@graph"].some((node) => node["@type"] === "WebSite"));
-    assert.match(html, /mailto:preston\.wimberly@gmail\.com/);
+    if (socialSlug === "home") {
+      assert.match(html, /mailto:preston\.wimberly@gmail\.com/);
+      assert.match(html, /href="#contact">Contact/);
+    } else {
+      assert.match(html, /href="\/#contact">Contact/);
+      assert.doesNotMatch(html, /href="mailto:/);
+    }
     assert.doesNotMatch(html, /preston@prestonwimberly\.com/);
     assert.doesNotMatch(JSON.stringify(jsonLd), /sameAs/);
     if (socialSlug === "home") {
@@ -81,6 +89,11 @@ test("exports every portfolio route as standalone Netlify HTML", async () => {
       assert.equal(essay.url, canonicalUrl);
       assert.equal(essay.author["@id"], person["@id"]);
       assert.match(html, /property="og:type" content="article"/);
+    } else if (canonicalUrl.includes("/films/")) {
+      const video = jsonLd["@graph"].find((node) => node["@type"] === "VideoObject");
+      assert.equal(video?.url, canonicalUrl);
+      assert.equal(new URL(video.contentUrl).pathname, "/video/" + socialSlug + ".mp4");
+      assert.match(html, /property="og:type" content="video\.other"/);
     } else {
       assert.equal(
         jsonLd["@graph"].filter((node) => node["@type"] === "CreativeWork").length,
@@ -94,7 +107,7 @@ test("keeps page metadata in <head> on every exported page", async () => {
   // Static pages ship without runtime JavaScript, so metadata streamed into
   // <body> would never be hoisted for crawlers or link-preview scrapers.
   const htmlFiles = await exportedFiles(".html");
-  assert.equal(htmlFiles.length, pages.length + 1);
+  assert.equal(htmlFiles.length, pages.length + 1 + 3); // 404 and three Workprint cues
   for (const file of htmlFiles) {
     const html = await readFile(file, "utf8");
     const head = html.slice(0, html.search(/<\/head>/i));

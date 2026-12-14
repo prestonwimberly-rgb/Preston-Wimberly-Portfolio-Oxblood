@@ -1,6 +1,6 @@
 import { projectSlugs } from "@/data/project-order.mjs";
 
-export type ProjectArtifact = { src: string; alt: string; caption: string; credit?: string; format: "landscape" | "portrait"; aspect?: string; crop?: { left: number; top: number; width: number; height: number } };
+export type ProjectArtifact = { src: string; alt: string; caption: string; credit?: string; format: "landscape" | "portrait"; aspect?: string; crop?: { left: number; top: number; width: number; height: number; rows?: number } };
 export type Project = {
   slug: string; chapterNumber: string; chapter: string; title: string; navTitle?: string;
   metaTitle: string; kicker: string; headline: string; homepagePremise?: string;
@@ -15,7 +15,7 @@ export type Project = {
   status: string; ownership: string; collaboration: string;
   collaborationExample?: { request: string; response: string; href: string; label: string };
   liveUrl?: string; liveLabel?: string;
-  decisionTitle: string; decision: string[]; artifactTitle: string; artifactIntro: string;
+  decisionTitle: string; decision: string[]; artifactTitle: string; artifactIntro?: string;
   recording?: { href: string; label: string };
   outcomeTitle: string; outcome: string[]; artifacts: ProjectArtifact[];
   leadArtifacts?: ProjectArtifact[];
@@ -59,7 +59,7 @@ const projectRecords: Project[] = [
     "scope": "Brand strategy, writing and photography direction",
     "year": "2026",
     "place": "San Marcos, Texas",
-    "engagementType": "Client engagement",
+    "engagementType": "Website redesign",
     "status": "Live",
     "ownership": "I wrote the service pages and leadership profile, organized the navigation, and led the launch review. Company leadership reviewed and approved the work.",
     "collaboration": "I developed the website independently. Leadership’s feedback shaped the profile below.",
@@ -76,17 +76,18 @@ const projectRecords: Project[] = [
       "I gave each service a verb and put a link to TAP’s operating record below the headline. By December, all three services were in the headline itself."
     ],
     "artifactTitle": "Before / After",
-    "artifactIntro": "The earlier homepage, captured in August 2026, appears beside the live September 2026 site.",
     "leadArtifactSource": {
       "href": "https://storymaps.arcgis.com/stories/61b3e40ae8e04c339a7e1d7a9e3ed35d#ref-n-97qaa8",
-      "label": "City of San Marcos feature · October 2, 2026"
+      "label": "The City of San Marcos featured the September redesign · October 2, 2026"
     },
     "detailArtifact": {
-      "src": "/images/tap-site-2026-12.jpg",
-      "alt": "TAP’s three services and a link to the operating record beside the control tower at San Marcos Regional Airport.",
-      "caption": "“Airport management, development, and advice.”",
-      "credit": "Live website capture · December 2026",
-      "format": "landscape"
+      "src": "/images/tap-site-live-2026-09.jpg",
+      "alt": "TAP’s September homepage with an airplane above bluebonnets and the headline “The runway is only the beginning.”",
+      "caption": "September redesign. “The runway is only the beginning.”",
+      "credit": "Live website capture · September 2026",
+      "format": "landscape",
+      "aspect": "8 / 5",
+      "crop": { "left": 0, "top": 0, "width": 1410, "height": 880 }
     },
     "outcomeTitle": "Airport owners can now go from a service to TAP’s operating record.",
     "outcome": [
@@ -102,13 +103,11 @@ const projectRecords: Project[] = [
         "aspect": "1363 / 852"
       },
       {
-        "src": "/images/tap-site-live-2026-09.jpg",
-        "alt": "TAP’s September homepage with an airplane above bluebonnets and the headline “The runway is only the beginning.”",
-        "caption": "After. “The runway is only the beginning.”",
-        "credit": "Live website capture · September 2026",
-        "format": "landscape",
-        "aspect": "8 / 5",
-        "crop": { "left": 0, "top": 0, "width": 1410, "height": 880 }
+        "src": "/images/tap-site-2026-12.jpg",
+        "alt": "TAP’s three services and a link to the operating record beside the control tower at San Marcos Regional Airport.",
+        "caption": "After. “Airport management, development, and advice.”",
+        "credit": "Live website capture · December 2026",
+        "format": "landscape"
       }
     ],
     "artifacts": [
@@ -223,7 +222,7 @@ const projectRecords: Project[] = [
     "liveLabel": "Explore the live archive",
     "decisionTitle": "I was there. I still checked the dates.",
     "decision": [
-      "I can tell you what it felt like to stand on Willie Nelson’s stage. For a date or a venue, I wanted a source someone else could check. When I couldn’t settle a question, I left it open."
+      "I remember running back through the casino to sing with Willie Nelson. The tour announcement lists Las Vegas on August 13, 2013. I could date the show. I couldn’t date the photograph of us onstage with Willie."
     ],
     "artifactTitle": "The stories and the source ledger.",
     "artifactIntro": "Seven stories and one supporting road record lead into six chronological chapters.",
@@ -242,12 +241,12 @@ const projectRecords: Project[] = [
       },
       {
         "src": "/images/wild-feathers-sources-live.png",
-        "alt": "Detail of the archive’s source ledger distinguishing documented fact from firsthand memory",
-        "caption": "The ledger separates documented facts, memories, inferences and open questions.",
+        "alt": "The archive’s four source ledger categories, Fact, Memory, Inference and Unknown",
+        "caption": "Fact is what I can document. Memory is what I recall. Inference is what the evidence suggests. Unknown stays open.",
         "credit": "Live archive capture · August 2026 · Select to view the complete ledger capture",
         "format": "landscape",
         "aspect": "36 / 25",
-        "crop": { "left": 43, "top": 748, "width": 677, "height": 252 }
+        "crop": { "left": 43, "top": 748, "width": 677, "height": 252, "rows": 2 }
       }
     ],
     "theme": "archive",
@@ -284,13 +283,11 @@ const projectRecords: Project[] = [
     "liveLabel": "Visit Wimberly Custom Guitars",
     "decisionTitle": "Get close enough to see the tooling.",
     "decision": [
-      "On the Jack, the pickguard is hand-tooled leather. I wanted a player looking at the photograph to see the depth of each cut and the grain of the walnut underneath.",
-      "A photograph can’t tell you how a guitar sounds. I recorded “Blue Hour” on the Jack so players could hear it right there on the homepage."
+      "I shot the Jack up close so you can see each cut in the leather and the grain of the walnut. I recorded “Blue Hour” on it so you can hear it, too."
     ],
     "recording": { "href": "https://wimberlycustomguitars.com/#blue-hour", "label": "Hear the Jack on “Blue Hour”" },
     "artifactTitle": "The workshop homepage",
     "mobileLeadArtifact": "/images/wimberly-mobile-2026-12.jpg",
-    "artifactIntro": "The website brings the models, materials, build journal, and waitlist into one place.",
     "outcomeTitle": "Players can join The Jack’s build waitlist or register interest in The Heirloom.",
     "outcome": [],
     "artifacts": [
@@ -326,7 +323,7 @@ const projectRecords: Project[] = [
     "kicker": "Creative direction · Positioning · Music",
     "headline": "The right part, played like it matters.",
     "cardSummary": "Recordings and session information for artists and producers hiring Preston Wimberly on guitar, pedal steel and bass.",
-    "summary": "I’ve spent two decades touring, recording in studios and playing on television. A producer with a song in front of them wants to hear what I’d play on it.",
+    "summary": "I’ve spent two decades touring, recording in studios and playing on television.",
     "image": "/images/preston-session-site-2026-12.jpg",
     "imageAlt": "prestonwimberly.com homepage with a musician playing guitar",
     "imageCaption": "Session homepage · December 2026",
@@ -342,13 +339,12 @@ const projectRecords: Project[] = [
     "liveLabel": "Listen at prestonwimberly.com",
     "decisionTitle": "Put the recordings before the résumé.",
     "decision": [
-      "If you’re looking for a steel player, the part I played on Jamestown Revival’s “Golden Age” will tell you more than a list of bands I’ve been in."
+      "I led with Jamestown Revival’s “Golden Age” so you can hear my pedal steel part."
     ],
     "recording": { "href": "https://prestonwimberly.com/#golden-age", "label": "Listen to “Golden Age”" },
     "artifactTitle": "Listen first",
     "mobileLeadArtifact": "/images/preston-session-mobile-2026-12.jpg",
-    "artifactIntro": "On either screen, you can go straight to a recording or tell me about your song.",
-    "outcomeTitle": "Producers can listen and ask about a session on the same page.",
+    "outcomeTitle": "Producers can listen and ask about a session on one page.",
     "outcome": [],
     "artifacts": [
       {

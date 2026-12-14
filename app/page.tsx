@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ResponsiveImage } from "@/components/responsive-image";
 import { SiteHeader } from "@/components/site-header";
 import { StructuredData } from "@/components/structured-data";
+import { workprintChapters } from "@/data/films.mjs";
 import { featuredProjects } from "@/data/projects";
 import { mailtoHref, siteConfig } from "@/lib/site";
 import { homeStructuredData } from "@/lib/structured-data";
@@ -12,12 +13,6 @@ const projectLinks: Record<string, { anchor: string; label: string } | undefined
 };
 
 const inquiryHref = mailtoHref("Creative direction conversation");
-const reel = "/video/workprint.mp4";
-const chapters = [
-  { slug: "texas-aviation-partners", at: 4, frame: "/images/workprint-1.webp" },
-  { slug: "wimberly-guitars", at: 12, frame: "/images/workprint-2.webp" },
-  { slug: "wild-feathers", at: 20, frame: "/images/workprint-3.webp" },
-];
 
 const writing = [
   {
@@ -40,7 +35,7 @@ export default function Home() {
   return (
     <>
       <StructuredData data={homeStructuredData(featuredProjects)} />
-      <SiteHeader home skipHref="#main-content" contactHref={inquiryHref} />
+      <SiteHeader home skipHref="#main-content" />
       <main id="main-content">
         <section className="hero" aria-labelledby="hero-title">
           <h1 id="hero-title">Preston <span>Wimberly</span></h1>
@@ -71,7 +66,7 @@ export default function Home() {
           </div>
 
           <figure className="workprint" id="workprint" aria-labelledby="reel-title">
-            <a className="reel-cover" href={reel} aria-labelledby="reel-title reel-action reel-time">
+            <Link className="reel-cover" href="/films/workprint/" aria-labelledby="reel-title reel-action reel-time">
               <ResponsiveImage
                 src="/images/workprint.webp"
                 alt="A loupe rests above a strip of film on a light table. The frames show a tractor on the runway, the Jack and The Wild Feathers."
@@ -82,24 +77,24 @@ export default function Home() {
                 <svg width="15" height="18" viewBox="0 0 15 18" fill="currentColor" aria-hidden="true">
                   <path d="M0 0L15 9L0 18Z" />
                 </svg>
-                <span id="reel-action">Play film</span>{" "}
+                <span id="reel-action">Watch film</span>{" "}
                 <span id="reel-time">00:32</span>
               </span>
-            </a>
+            </Link>
             <div className="reel-cues" role="group" aria-label="Film chapters and case studies">
-              {chapters.map(({ slug, at, frame }) => {
+              {workprintChapters.map(({ slug, at, frame, path }) => {
                 const project = featuredProjects.find(item => item.slug === slug);
                 if (!project) throw new Error(`Missing Workprint project: ${slug}`);
                 const offset = `00:${String(at).padStart(2, "0")}`;
                 return (
                   <div className="reel-chapter" key={slug}>
-                    <a className="reel-play" href={`${reel}#t=${at}`} aria-label={`Play ${offset} ${project.chapter}`}>
+                    <Link className="reel-play" href={path} aria-label={`Watch ${offset} ${project.chapter}`}>
                       <span className="reel-frame">
                         <ResponsiveImage src={frame} alt="" sizes="(max-width: 760px) 30vw, min(90vw, 1500px)" />
                       </span>
                       <span className="reel-offset">{offset}</span>{" "}
                       <span>{project.chapter}</span>
-                    </a>
+                    </Link>
                     <Link className="reel-case" href={`/work/${slug}/`} aria-label={`Case study for ${project.title}`}>
                       Case study <span aria-hidden="true">→</span>
                     </Link>
@@ -133,7 +128,7 @@ export default function Home() {
                 key={project.slug}
               >
                 <header className="project-heading">
-                  <p className="project-kicker"><span className="project-index">{project.chapterNumber}</span>{project.chapter}</p>
+                  <p className="project-kicker">{project.chapter}</p>
                   <h3><Link href={`/work/${project.slug}/`}>{project.title}</Link></h3>
                 </header>
                 <figure className="project-visual">
@@ -246,7 +241,7 @@ export default function Home() {
               <p id="afterlight-story">
                 The low part moves the copper strands. The high part moves the
                 blue ones. A single G from the last chord gave the playable
-                ten-string E9 its voice.
+                ten-string E9 pedal steel its voice.
               </p>
               <p className="film-credit" id="afterlight-credit">
                 Both pedal steel parts by Preston Wimberly. The two recordings drive the 3D animation.
@@ -280,15 +275,15 @@ export default function Home() {
                 Score, electric guitar and pedal steel by Preston Wimberly.
                 The film combines AI-generated stills, animated lighting and synthesized sound effects.
               </p>
-              <a
+              <Link
                 id="passing-action"
                 className="text-link"
-                href="/video/passing.mp4?v=9321ebeb"
+                href="/films/passing/"
                 aria-labelledby="passing-title passing-action passing-time"
                 aria-describedby="passing-story passing-credit"
               >
-                Watch with sound <span aria-hidden="true">↗</span>
-              </a>
+                Watch with sound <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </article>
           <Link className="writing-card" href="/work/preston-session-site/">
@@ -300,17 +295,14 @@ export default function Home() {
         </section>
 
         <section className="about-section" id="about" aria-labelledby="about-title">
-          <figure>
-            <div className="about-image">
-              <ResponsiveImage
-                src="/images/preston-stage.jpeg"
-                alt="Preston Wimberly, wearing a wide-brimmed hat, plays an electric guitar under amber stage lights."
-                sizes="(max-width: 760px) 100vw, 46vw"
-                style={{ objectPosition: "62% center" }}
-              />
-            </div>
-            <figcaption>Preston Wimberly in performance.</figcaption>
-          </figure>
+          <div className="about-image">
+            <ResponsiveImage
+              src="/images/preston-about.jpg"
+              alt="Preston Wimberly smiling outdoors in a black jacket."
+              sizes="(max-width: 760px) 100vw, 46vw"
+              style={{ objectPosition: "center 28%" }}
+            />
+          </div>
           <div className="about-copy">
             <h2 id="about-title" className="section-number">04 / About</h2>
             <p className="about-lead">
@@ -318,22 +310,29 @@ export default function Home() {
               I write, photograph, design and direct.
             </p>
             <p>
-              I’ve sold advertising at Texas Monthly, made records for Warner Bros.,
-              founded a guitar company and led creative work for airports.
+              At Texas Aviation Partners, I led the website redesign, wrote the
+              service pages and photographed the airfields. I build guitars with
+              my father, Jim, at Wimberly Custom Guitars. I named the models
+              and developed the brand.
             </p>
             <p>
-              Texas Monthly was my first job out of college. From 2008 to 2011,
-              I worked with ranch and real estate advertisers and the magazine’s
-              art team to get copy and photographs to press.
+              I sold advertising at Texas Monthly. Later, I made
+              records for Warner Bros. with The Wild Feathers and toured and
+              recorded with Jamestown Revival.
             </p>
             <p>
-              In The Wild Feathers, I played lead guitar and pedal steel, wrote
-              songs and worked on the photography and album art. I later toured
-              and recorded with Jamestown Revival.
+              I have a home studio where I write and record original music
+              for creative projects. For Passing, I wrote the score and
+              played electric guitar and pedal steel.
             </p>
-            <a className="text-link resume-link" href="/downloads/preston-wimberly-resume.pdf">
-              Résumé <span>PDF · 1 page</span> <span aria-hidden="true">↓</span>
-            </a>
+            <div className="about-links">
+              <a className="text-link resume-link" href="/downloads/preston-wimberly-resume.pdf">
+                Résumé <span>PDF · 1 page</span> <span aria-hidden="true">↓</span>
+              </a>
+              <Link className="text-link" href="/films/passing/">
+                Watch Passing <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -343,7 +342,7 @@ export default function Home() {
             I’m open to agency and in-house roles in creative direction,
             creative production, brand strategy and editorial work.
             I also take on independent projects in branding,
-            web design and photography.
+            web design, photography and original music.
           </p>
           <a href={inquiryHref}>{siteConfig.email}</a>
         </section>

@@ -4,30 +4,43 @@ import { GuitarCampaign } from "@/components/guitar-campaign";
 import imageManifest from "@/config/images.json";
 import type { Project, ProjectArtifact } from "@/data/projects";
 
-function ArtifactImage({ artifact, priority = false, sizes }: { artifact: ProjectArtifact; priority?: boolean; sizes?: string }) {
+function ArtifactImage({ artifact, priority = false, sizes, recording }: {
+  artifact: ProjectArtifact; priority?: boolean; sizes?: string; recording?: Project["recording"];
+}) {
   const source = imageManifest[artifact.src as keyof typeof imageManifest];
   const crop = artifact.crop;
+  const rows = crop?.rows ?? 1;
   const scale = crop ? source.width / crop.width : 1;
   return (
-    <a className="artifact-image" href={artifact.src} aria-label={`Open full-size image: ${artifact.alt}`}
-      style={{ aspectRatio: crop ? `${crop.width} / ${crop.height}` : artifact.aspect ?? (artifact.format === "portrait" ? "390 / 844" : "8 / 5") }}>
-      <ResponsiveImage src={artifact.src} alt={artifact.alt} priority={priority}
-        sizes={sizes ?? (artifact.format === "portrait" ? "(max-width: 760px) 74vw, 24vw" : `(max-width: 760px) ${Math.ceil(100 * scale)}vw, ${Math.ceil(60 * scale)}vw`)}
-        objectFit="contain" style={crop ? {
-          width: `${source.width / crop.width * 100}%`, height: `${source.height / crop.height * 100}%`,
-          left: `${-crop.left / crop.width * 100}%`, top: `${-crop.top / crop.height * 100}%`,
-          maxWidth: "none",
-        } : undefined} />
+    <a className="artifact-image" href={recording?.href ?? artifact.src}
+      target={recording ? "_blank" : undefined} rel={recording ? "noreferrer" : undefined}
+      aria-label={recording ? `${recording.label}. ${artifact.alt}` : `Open full-size image: ${artifact.alt}`}
+      style={{ aspectRatio: crop ? `${crop.width} / ${crop.height * rows}` : artifact.aspect ?? (artifact.format === "portrait" ? "390 / 844" : "8 / 5") }}>
+      {Array.from({ length: rows }, (_, row) => (
+        <span className="artifact-slice" key={row}>
+          <ResponsiveImage src={artifact.src} alt={row ? "" : artifact.alt} priority={priority}
+            sizes={sizes ?? (artifact.format === "portrait" ? "(max-width: 760px) 74vw, 24vw" : `(max-width: 760px) ${Math.ceil(100 * scale)}vw, ${Math.ceil(60 * scale)}vw`)}
+            objectFit="contain" style={crop ? {
+              width: `${source.width / crop.width * 100}%`, height: `${source.height / crop.height * 100}%`,
+              left: `${-(crop.left / crop.width + row) * 100}%`, top: `${-crop.top / crop.height * 100}%`,
+              maxWidth: "none",
+            } : undefined} />
+        </span>
+      ))}
     </a>
   );
 }
 
 const phoneCaptureSizes = "(max-width: 760px) min(390px, calc(100vw - 32px)), 24vw";
 
-function CaptureCaption({ artifact, desktopCapture }: { artifact: ProjectArtifact; desktopCapture?: string }) {
+function CaptureCaption({ artifact, source }: { artifact: ProjectArtifact; source?: Project["leadArtifactSource"] }) {
   return <figcaption>
     {artifact.caption}{artifact.credit ? <span>{artifact.credit}</span> : null}
-    {desktopCapture ? <a className="text-link case-full-capture-link" href={desktopCapture}>View full-size desktop capture</a> : null}
+    {source ? (
+      <a className="text-link case-source" href={source.href} target="_blank" rel="noreferrer">
+        {source.label} <span aria-hidden="true">↗</span>
+      </a>
+    ) : null}
   </figcaption>;
 }
 
@@ -39,7 +52,6 @@ function CaseArtifacts({ project, leading = false }: { project: Project; leading
     ? artifacts.find(artifact => artifact.format === "landscape")
     : undefined;
   const showHeading = leading || !project.leadArtifacts?.length;
-  const isSession = project.theme === "studio";
   return (
     <section className={leading ? "case-artifacts case-artifacts-lead" : "case-artifacts"}
       aria-labelledby={showHeading ? "case-artifacts-title" : undefined}
@@ -51,7 +63,7 @@ function CaseArtifacts({ project, leading = false }: { project: Project; leading
       ) : showHeading ? (
         <header className="case-section-heading">
           <p className="section-number">The work</p>
-          <div><h2 id="case-artifacts-title">{project.artifactTitle}</h2><p>{project.artifactIntro}</p></div>
+          <div><h2 id="case-artifacts-title">{project.artifactTitle}</h2>{project.artifactIntro ? <p>{project.artifactIntro}</p> : null}</div>
         </header>
       ) : null}
       <div className="artifact-grid">
@@ -60,18 +72,21 @@ function CaseArtifacts({ project, leading = false }: { project: Project; leading
           const variant = artifact === desktop ? " case-wide-only" : phone ? " case-phone-evidence" : "";
           return (
             <figure className={`artifact artifact-${artifact.format}${variant}`} key={artifact.src}>
-              <ArtifactImage artifact={artifact} priority={leading && artifact !== desktop} sizes={phone ? phoneCaptureSizes : undefined} />
-              <CaptureCaption artifact={artifact} desktopCapture={phone ? desktop?.src : undefined} />
+              <ArtifactImage artifact={artifact} recording={project.recording} priority={leading && artifact !== desktop} sizes={phone ? phoneCaptureSizes : undefined} />
+              <CaptureCaption artifact={artifact} />
             </figure>
           );
         })}
       </div>
-      {project.leadArtifactSource && leading ? (
-        <a className="text-link case-source" href={project.leadArtifactSource.href} target="_blank" rel="noreferrer">
-          {project.leadArtifactSource.label} <span aria-hidden="true">↗</span>
-        </a>
+      {project.recording && desktop && project.mobileLeadArtifact ? (
+        <div className="case-capture-links">
+          <a className="text-link" href={project.recording.href} target="_blank" rel="noreferrer">
+            {project.recording.label} <span aria-hidden="true">↗</span>
+          </a>
+          <a href={desktop.src}>Enlarge desktop image</a>
+          <a href={project.mobileLeadArtifact}>Enlarge phone image</a>
+        </div>
       ) : null}
-      {isSession ? <p className="case-capture-intro">{project.artifactIntro}</p> : null}
     </section>
   );
 }
@@ -83,9 +98,9 @@ function CaseDecision({ project }: { project: Project }) {
       <div>
         <h2 id="case-decision-title">{project.decisionTitle}</h2>
         {project.decision.map(p => <p key={p}>{p}</p>)}
-        {project.recording ? (
-          <a className="text-link" href={project.recording.href} target="_blank" rel="noreferrer">
-            {project.recording.label} <span aria-hidden="true">↗</span>
+        {project.theme === "archive" ? (
+          <a className="text-link" href="https://thewildfeathersband.com/story/coming-full-circle/" target="_blank" rel="noreferrer">
+            Read “Coming Full Circle” <span aria-hidden="true">↗</span>
           </a>
         ) : null}
       </div>
@@ -106,6 +121,14 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         <strong>{project.status}</strong>
       </div>
     </div>
+  );
+  const outcome = (
+    <section className="case-outcome" aria-labelledby="case-outcome-title">
+      <p className="section-number">What changed</p>
+      <div><h2 id="case-outcome-title">{project.outcomeTitle}</h2>{project.outcome.map(p => <p key={p}>{p}</p>)}
+        {project.liveUrl ? <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">{project.liveLabel} <span aria-hidden="true">↗</span></a> : null}
+      </div>
+    </section>
   );
   const image = (
     <figure className="case-image">
@@ -134,10 +157,20 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
               {project.liveLabel} <span aria-hidden="true">↗</span>
             </a>
           ) : null}
+          {isWorkshop ? (
+            <a className="text-link case-concept-link" href="#print-concept">
+              View print concept <span aria-hidden="true">↓</span>
+            </a>
+          ) : null}
         </div>
       </header>
 
-      {hasLeadArtifacts || pairedCaptures ? <CaseArtifacts project={project} leading /> : image}
+      {hasLeadArtifacts || pairedCaptures ? <CaseArtifacts project={project} leading /> : (
+        <>
+          <CaseDecision project={project} />
+          {image}
+        </>
+      )}
 
       {hasLeadArtifacts ? (
         <div className="case-strategy">
@@ -148,10 +181,35 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
           {project.detailArtifact ? (
             <figure className="artifact">
               <ArtifactImage artifact={project.detailArtifact} />
-              <CaptureCaption artifact={project.detailArtifact} />
+              <CaptureCaption artifact={project.detailArtifact} source={project.leadArtifactSource} />
             </figure>
           ) : null}
         </div>
+      ) : null}
+
+      {project.filmComparison ? (
+        <section className="case-artifacts film-comparison" id="film-direction" aria-labelledby="film-direction-title">
+          <header className="case-section-heading">
+            <p className="section-number">Film direction</p>
+            <h2 id="film-direction-title">{project.filmComparison.title}</h2>
+          </header>
+          <div className="film-viewer">
+            <fieldset className="film-switch" aria-label="Compare the film titles">
+              <label><input type="radio" name="film-view" value="original" /><span>Original</span></label>
+              <label><input type="radio" name="film-view" value="revised" defaultChecked /><span>Revised</span></label>
+              <label><input type="radio" name="film-view" value="both" /><span>Both cuts</span></label>
+            </fieldset>
+            <div className="artifact-grid">
+              {project.filmComparison.frames.map(frame => (
+                <figure className="artifact artifact-landscape" key={frame.src}>
+                  <ArtifactImage artifact={frame} sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 999px) 90vw, 60vw" />
+                  <CaptureCaption artifact={frame} />
+                </figure>
+              ))}
+            </div>
+          </div>
+          <p className="film-direction-copy">{project.filmComparison.direction}</p>
+        </section>
       ) : null}
 
       <section className="case-ownership" aria-label="Project overview">
@@ -183,45 +241,9 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         ) : null}
       </section>
 
-      {project.filmComparison ? (
-        <section className="case-artifacts film-comparison" id="film-direction" aria-labelledby="film-direction-title">
-          <header className="case-section-heading">
-            <p className="section-number">Film direction</p>
-            <h2 id="film-direction-title">{project.filmComparison.title}</h2>
-          </header>
-          <div className="film-viewer">
-            <fieldset className="film-switch" aria-label="Compare the film titles">
-              <label><input type="radio" name="film-view" value="original" /><span>Original</span></label>
-              <label><input type="radio" name="film-view" value="revised" defaultChecked /><span>Revised</span></label>
-              <label><input type="radio" name="film-view" value="both" /><span>Both cuts</span></label>
-            </fieldset>
-            <div className="artifact-grid">
-              {project.filmComparison.frames.map(frame => (
-                <figure className="artifact artifact-landscape" key={frame.src}>
-                  <ArtifactImage artifact={frame} sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 999px) 90vw, 60vw" />
-                  <CaptureCaption artifact={frame} />
-                </figure>
-              ))}
-            </div>
-          </div>
-          <p className="film-direction-copy">{project.filmComparison.direction}</p>
-        </section>
-      ) : null}
-
       {hasLeadArtifacts ? image : null}
 
-      {project.slug === "wild-feathers" ? (
-        <aside className="case-reading" aria-label="Read the writing">
-          <p className="section-number">From “Willie in Las Vegas”</p>
-          <blockquote>“We left the most spiritual moment of my professional life and walked straight to a craps table.”</blockquote>
-          <p>From memory, on tour in 2013.</p>
-          <a className="text-link" href="https://thewildfeathersband.com/field-notes/willie-in-las-vegas/" target="_blank" rel="noreferrer">Read the essay <span aria-hidden="true">↗</span></a>
-        </aside>
-      ) : null}
-
       {!pairedCaptures ? <CaseArtifacts project={project} /> : null}
-
-      {!hasLeadArtifacts ? <CaseDecision project={project} /> : null}
 
       {project.printAd ? (
         <section className="case-print" aria-labelledby="case-print-title">
@@ -253,12 +275,12 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         </section>
       ) : null}
 
-      <section className="case-outcome" aria-labelledby="case-outcome-title">
-        <p className="section-number">What changed</p>
-        <div><h2 id="case-outcome-title">{project.outcomeTitle}</h2>{project.outcome.map(p => <p key={p}>{p}</p>)}
-          {project.liveUrl ? <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">{project.liveLabel} <span aria-hidden="true">↗</span></a> : null}
+      {pairedCaptures ? (
+        <div className="case-results">
+          <CaseDecision project={project} />
+          {outcome}
         </div>
-      </section>
+      ) : outcome}
       {isWorkshop ? <GuitarCampaign motionStudy={project.motionStudy} /> : null}
       {project.motionStudy && !isWorkshop ? (
         <section className="motion-study" aria-labelledby="motion-study-title">

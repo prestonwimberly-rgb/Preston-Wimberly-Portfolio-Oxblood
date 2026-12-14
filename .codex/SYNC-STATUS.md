@@ -1,5 +1,112 @@
 # Shared Codex and Claude handoff
 
+## December 14, 2026 · Studio, case studies and film pages · Release authorized
+
+Creative Portfolio, `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`.
+Branch `codex/about-portrait` at `088bc1ca92c6115c6008fdb7dfdf3d7557c844ce`.
+Preston reviewed the [local portfolio](http://127.0.0.1:4172/#about)
+with the selected portrait. He requested the new home studio paragraph,
+added original music to the independent services in Contact and authorized
+the release. The other three follow-up suggestions remain outside this change.
+GitHub main, local main and Netlify production all matched PR #73 at the start.
+
+- [About](http://127.0.0.1:4172/#about) leads with aviation and the workshop.
+  Preston’s original music leads into the Passing score and a viewing link.
+  The résumé and homepage social card use Creative Director & Producer.
+  Project names and section numbers are separate. Contact goes to the
+  invitation and email address on the homepage.
+- [TAP](http://127.0.0.1:4172/work/texas-aviation-partners/) compares August
+  and December. The September capture retains the City source. The 170-acre
+  title comparison comes before the longer team and production details.
+  [The Wild Feathers](http://127.0.0.1:4172/work/wild-feathers/) distinguishes
+  the documented Las Vegas show from the photograph dated only to the tour.
+  The ledger displays all four categories.
+- [The workshop](http://127.0.0.1:4172/work/wimberly-guitars/) links the
+  speculative spread directly from the heading. The five-second study sits
+  inside the ad disclosure. The workshop and [session case](http://127.0.0.1:4172/work/preston-session-site/)
+  pair shorter copy and linked recordings with separate image links.
+- [Workprint](http://127.0.0.1:4172/films/workprint/) and
+  [Passing](http://127.0.0.1:4172/films/passing/) use native players, English
+  captions and credits. Original film files and essay text remain intact.
+  A recut and another writing sample remain separate proposals.
+
+### Files in this local review
+
+- Homepage and navigation include `app/page.tsx`, `app/globals.css`,
+  `app/not-found.tsx`, `components/site-header.tsx`, `app/work/[slug]/page.tsx`
+  and `app/writing/becoming-sir/page.tsx`. Portrait files are
+  `public/images/preston-about.jpg` and `config/images.json`.
+- Project changes are in `data/projects.ts`, `components/project-case.tsx`,
+  `components/guitar-campaign.tsx` and `app/case-studies.css`.
+- Film and export files are `app/films/[...path]/page.tsx`,
+  `app/films/[...path]/film.css`, `data/films.mjs`, `public/video/passing.vtt`,
+  `public/video/workprint.vtt`, `scripts/export-netlify.mjs`,
+  `lib/structured-data.ts` and `config/social-cards.json`.
+- Résumé files are `scripts/prepare-portfolio-pdfs.py` and
+  `public/downloads/preston-wimberly-resume.pdf`.
+- Tests are `tests/assets.test.mjs`, `tests/motion-study.test.mjs`,
+  `tests/netlify-export.test.mjs` and `tests/rendered-html.test.mjs`.
+  Updated `README.md`, `DESIGN.md`, `docs/design-direction.md`,
+  `docs/launch-checklist.md` and `.codex/SYNC-STATUS.md`.
+- In `.impeccable/config.json`, only the last two entries for the five
+  film exports belong to this review. Preserve the prior edits and local
+  skills separately. The detector flagged native video fallback text and
+  the specified Prairie Bone background. Chrome confirmed the fallback
+  takes no space and the nearest notes sit 24–43px below the player.
+  The repeat scan returned zero warnings. Leave the optional link color
+  advisory enabled. The underlines render in Instrument Black at all three widths.
+
+### Local verification and next action
+
+- `node .codex/workflow.mjs check` passed lint, build, static export,
+  29 tests, audit and diff checks. Port 4172 matches the export.
+  Eight canonical pages, three chapter starts and the branded 404 passed
+  Chrome and WebKit checks at 1440, 390 and 320px with reduced motion.
+  No broken images, horizontal overflow, undersized visible links or
+  unexpected runtime scripts. Checked 204 internal link targets, skip
+  navigation, Contact, the comparison controls and keyboard disclosures.
+- Both engines played each film, loaded captions, sought near the end and
+  opened cues at 4, 12 and 20 seconds. Neither requested MP4s on the home
+  page. Confirmed the two live song anchors and the archive story. Both
+  configured redirect destinations loaded and retired paths returned 404.
+  The static preview does not run Netlify redirects or hosting headers.
+- The one-page résumé retains all 12 links and round bullets. It remains
+  untagged. Active TypeScript passed. The separate archived study still
+  reports three prior errors in `outputs/motion-02/project-case.tsx`.
+- Local assessment out of five. Authenticity 4, hierarchy 5, material
+  character 5, evidence 5, restraint 5, usability 5, performance 4,
+  accessibility 4. The separate Fontshare worktree at `023555e` remains
+  untouched. No required local environment entries are missing. Record
+  the final merge, preview refresh and production checks in the pull request.
+
+## December 14, 2026 · About portrait · Local review only
+
+Creative Portfolio at work.prestonwimberly.com. Branch `codex/about-portrait`
+started at `088bc1ca92c6115c6008fdb7dfdf3d7557c844ce` (PR #73).
+Preston selected the lighter AI edit of IMG_0092 with the black jacket
+and soft side light for [local review](http://127.0.0.1:4172/#about).
+
+- Added `public/images/preston-about.jpg` at 1086 × 1448 and registered it
+  in `config/images.json`. In `app/page.tsx` and `app/globals.css`, updated
+  the alt text, removed the performance caption and kept the full head and
+  collar in a square crop. The bio, résumé, session link photo and social
+  card are unchanged.
+- Updated `tests/rendered-html.test.mjs`, `DESIGN.md`,
+  `docs/design-direction.md` and this handoff. The unrelated local
+  Impeccable settings and skill directories remain separate.
+- `npm run quality` passed lint, static export, 28 tests and audit. Chrome
+  and WebKit checked six pages and the 404 at 1440, 390 and 320px with
+  reduced motion. The portrait loaded at all widths. No broken images,
+  overflow or visible controls under 44px. Checked the skip link, About
+  navigation, both configured redirect destinations and retired URLs.
+  The local server does not run Netlify redirects. Active-site types passed.
+  The separate motion study still has three existing TypeScript errors in
+  `outputs/motion-02/project-case.tsx`.
+- Local assessment out of five. Authenticity 4, hierarchy 5, material
+  character 5, evidence 4, restraint 5, usability 5, performance 4,
+  accessibility 4. Preston will review the likeness and crop before any
+  commit, push or merge. No release authorized for this portrait.
+
 ## December 14, 2026 · Creative director and producer · Release authorized
 
 Creative Portfolio at work.prestonwimberly.com, repository

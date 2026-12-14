@@ -41,9 +41,12 @@ test("homepage leads with selected work and gives hiring readers direct paths", 
   assert.match(nav, /href="#work"/);
   assert.match(nav, /href="#independent">Films/);
   assert.match(nav, /href="#about">About/);
+  assert.match(nav, /href="#contact">Contact/);
+  assert.doesNotMatch(nav, /mailto:/);
   assert.match(html, /id="writing"/);
   const rows = [...html.matchAll(/<article class="project-row[\s\S]*?<\/article>/g)].map(match => match[0]);
   assert.equal(rows.length, 3);
+  assert.doesNotMatch(rows.join(""), /project-index/);
   assert.deepEqual(rows.map(row => row.match(/<h3><a[^>]*href="([^"]+)"/)[1]), [
     "/work/texas-aviation-partners/",
     "/work/wimberly-guitars/",
@@ -74,10 +77,15 @@ test("homepage leads with selected work and gives hiring readers direct paths", 
   assert.match(html, /agency and in-house roles/);
   assert.match(html, /independent projects/);
   const about = html.match(/<section class="about-section"[\s\S]*?<\/section>/)[0];
-  assert.match(about, /I’ve sold advertising at Texas Monthly/);
-  assert.match(about, /From 2008 to 2011/);
+  assert.equal(about.match(/Texas Monthly/g)?.length, 1);
+  assert.match(about, /Texas Aviation Partners[\s\S]*?Wimberly Custom Guitars[\s\S]*?Texas Monthly/);
+  assert.match(about, /I have a home studio where I write and record original music for creative projects\./);
+  assert.match(about, /For Passing, I wrote the score and played electric guitar and pedal steel\./);
+  assert.match(about, /href="\/films\/passing\/"[^>]*>Watch Passing/);
   assert.match(about, /I’m a creative director and producer based in Salt Lake City, Utah\./);
-  assert.match(about, /src="\/images\/preston-stage\.jpeg"/);
+  assert.match(about, /src="\/images\/preston-about\.jpg"/);
+  assert.match(about, /alt="Preston Wimberly smiling outdoors in a black jacket\."/);
+  assert.doesNotMatch(about, /preston-stage|in performance|stage lights/);
   assert.doesNotMatch(about, /planning a move|planning to relocate/i);
   assert.match(about, /href="\/downloads\/preston-wimberly-resume\.pdf"/);
   assert.match(html, /Warner Bros\./);
@@ -85,6 +93,7 @@ test("homepage leads with selected work and gives hiring readers direct paths", 
   assert.doesNotMatch(html, /sandpaper/i);
   const contact = html.match(/<section class="contact-section"[\s\S]*?<\/section>/)[0];
   assert.match(contact, /creative production/);
+  assert.match(contact, /independent projects in branding, web design, photography and original music\./);
   assert.match(contact, /<a href="mailto:preston\.wimberly@gmail\.com[^"]*">preston\.wimberly@gmail\.com<\/a>/);
   assert.doesNotMatch(html, /40%|preston@prestonwimberly\.com|Starter Project/);
 });
@@ -134,7 +143,7 @@ test("Independent work keeps the session case and links to Afterlight without lo
   assert.doesNotMatch(independent, /<(?:video|audio|iframe)\b|\/films\/afterlight\//);
 });
 
-test("case studies show ownership and artifacts before the process explanation", async () => {
+test("case studies lead with work or a documented story and identify ownership", async () => {
   for (const [slug, title] of [
     ["wimberly-guitars", "Wimberly Custom Guitars"],
     ["texas-aviation-partners", "Texas Aviation Partners"],
@@ -152,7 +161,10 @@ test("case studies show ownership and artifacts before the process explanation",
     assert.match(html, /My role/);
     const credit = slug === "wild-feathers" ? "Sources" : slug === "preston-session-site" ? "Session work" : "Working together";
     assert.ok(html.includes(`<h2>${credit}</h2>`));
-    assert.ok(html.indexOf('id="case-artifacts-title"') < html.indexOf('id="case-decision-title"'));
+    const artifacts = main.indexOf('id="case-artifacts-title"');
+    const decision = main.indexOf('id="case-decision-title"');
+    assert.ok(artifacts > 0 && decision > 0);
+    assert.ok(slug === "wild-feathers" ? decision < main.indexOf("<img") : artifacts < decision);
     assert.match(html, /aria-label="Next project"/);
     assert.match(html, /All selected work/);
     assert.match(html, /"@type":"CreativeWork"/);
@@ -176,15 +188,24 @@ test("sequential project browsing cycles through the four case studies", async (
   }
 });
 
+function checkRecordingLinks(html, track, desktop, mobile) {
+  const lead = html.match(/<section class="case-artifacts case-artifacts-lead"[\s\S]*?<\/section>/)[0];
+  const links = [...lead.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href);
+  assert.deepEqual(links, [track, track, track, desktop, mobile]);
+  assert.match(lead, /class="case-capture-links"[\s\S]*?Enlarge desktop image[\s\S]*?Enlarge phone image/);
+}
+
 test("project status distinguishes launched work from review and speculative work", async () => {
   const tap = await (await render("/work/texas-aviation-partners")).text();
-  assert.match(tap, /<span>Client engagement<\/span><strong>Live<\/strong>/);
+  assert.match(tap, /<span>Website redesign<\/span><strong>Live<\/strong>/);
+  assert.doesNotMatch(tap, /Client engagement/);
   assert.doesNotMatch(tap, /proposed|review build|different design/i);
   assert.match(tap, /Visit the live TAP website/);
   assert.match(tap, /tap-site-before/);
   assert.match(tap, /tap-site-live-2026-09/);
   assert.match(tap, /Public website capture · August 2026/);
   assert.match(tap, /Live website capture · September 2026/);
+  assert.match(tap, /Live website capture · December 2026/);
   const film = tap.match(/<section\b[^>]*id="film-direction"[^>]*>[\s\S]*?<\/section>/)[0];
   assert.match(film, /<fieldset\b[^>]*aria-label="Compare the film titles"/);
   const views = [...film.matchAll(/<input\b[^>]*>/g)].map(([input]) => {
@@ -200,13 +221,14 @@ test("project status distinguishes launched work from review and speculative wor
   ]);
   const evidence = [
     'id="case-artifacts-title"',
-    "tap-site-before",
-    "tap-site-live-2026-09",
+    'href="/images/tap-site-before.jpg"',
+    'href="/images/tap-site-2026-12.jpg"',
     'class="case-brief"',
     'id="case-decision-title"',
-    "tap-site-2026-12",
-    'class="case-ownership"',
+    'href="/images/tap-site-live-2026-09.jpg"',
+    "featured the September redesign · October 2, 2026",
     'id="film-direction"',
+    'class="case-ownership"',
     'class="case-image"',
     "tap-surveyor",
     'id="case-print-title"',
@@ -236,13 +258,20 @@ test("project status distinguishes launched work from review and speculative wor
   assert.match(wild, /125 source records/);
   assert.match(wild, /href="https:\/\/thewildfeathersband\.com\/"/);
   assert.doesNotMatch(wild, /private archive|Public review archive|Deployment to the owned domain|wildfeathers\.netlify\.app/);
-  assert.match(wild, /field-notes\/willie-in-las-vegas/);
+  assert.match(archive, /I was there\. I still checked the dates\./);
+  assert.match(archive, /Las Vegas on August 13, 2013/);
+  assert.match(archive, /couldn’t date the photograph of us onstage with Willie/);
+  assert.match(archive, /href="https:\/\/thewildfeathersband\.com\/story\/coming-full-circle\/"/);
+  assert.doesNotMatch(archive, /walked straight to a craps table/);
+  assert.match(archive, /Fact, Memory, Inference and Unknown/);
+  assert.equal(archive.match(/<img\b[^>]*src="\/images\/wild-feathers-sources-live.png"/g)?.length, 2);
 
   const guitar = await (await render("/work/wimberly-guitars")).text();
   assert.match(guitar, /Founder \/ Creative Director/);
   assert.match(guitar, /Jim Wimberly/);
   assert.match(guitar, /Speculative · Not launched/);
   assert.match(guitar, /Print advertisement concept/);
+  assert.match(guitar, /<header class="case-hero">[\s\S]*?href="#print-concept"/);
   const print = guitar.match(/<div class="campaign-print" id="print-concept">[\s\S]*?<\/details>/)?.[0];
   assert.ok(print, "The homepage print link should land on the spread and its transcript");
   assert.match(print, /Speculative · Not launched[\s\S]*id="campaign-title">The mark you’d never fix\./);
@@ -258,7 +287,9 @@ test("project status distinguishes launched work from review and speculative wor
   assert.doesNotMatch(guitar, /wimberly-reference|co-founder|commission|commerce/i);
   assert.match(guitar, /wimberly-mobile-2026-12/);
   assert.match(guitar, /wimberly-site-2026-12/);
-  assert.match(guitar, /href="https:\/\/wimberlycustomguitars\.com\/#blue-hour"/);
+  checkRecordingLinks(guitar, "https://wimberlycustomguitars.com/#blue-hour",
+    "/images/wimberly-site-2026-12.jpg", "/images/wimberly-mobile-2026-12.jpg");
+  assert.match(guitar, /id="case-outcome-title">Players can join[\s\S]*?Speculative · Not launched/);
   assert.ok(guitar.indexOf("Blue Hour") < guitar.indexOf("Speculative · Not launched"));
   const guitarMain = guitar.match(/<main[\s\S]*?<\/main>/)[0];
   assert.equal((guitarMain.match(/<img\b[^>]*\bsrc="\/images\/wimberly-jack-antique-bronze-knobs\.jpeg"/g) ?? []).length, 1);
@@ -272,17 +303,15 @@ test("session case leads with listening and keeps mobile context with the captur
   const hero = html.match(/<header class="case-hero">[\s\S]*?<\/header>/)[0];
   assert.match(hero, /href="https:\/\/prestonwimberly\.com\/"[^>]*>Listen at prestonwimberly\.com/);
   assert.match(html, /Live website capture · December 2026/);
-  assert.match(html, /href="https:\/\/prestonwimberly\.com\/#golden-age"/);
-  const phone = html.match(/<figure class="artifact artifact-portrait case-phone-evidence">[\s\S]*?<p class="case-capture-intro">[\s\S]*?<\/p>/)[0];
-  assert.match(phone, /href="\/images\/preston-session-mobile-2026-12\.jpg"/);
-  assert.match(phone, /href="\/images\/preston-session-site-2026-12\.jpg"/);
-  assert.match(phone, /go straight to a recording or tell me about your song/);
+  checkRecordingLinks(html, "https://prestonwimberly.com/#golden-age",
+    "/images/preston-session-site-2026-12.jpg", "/images/preston-session-mobile-2026-12.jpg");
+  assert.doesNotMatch(html, /case-capture-intro/);
   assert.match(html, /Jamestown Revival’s “Golden Age”/);
   assert.match(html, /<figure class="artifact artifact-landscape case-wide-only"/);
 });
 
 test("server-renders unknown and retired routes with the portfolio 404", async () => {
-  for (const path of ["/__missing-portfolio-route__", "/sandpaper"]) {
+  for (const path of ["/__missing-portfolio-route__", "/sandpaper", "/films/missing", "/films/passing/road", "/films/workprint/missing"]) {
     const response = await render(path);
     assert.equal(response.status, 404, path);
 

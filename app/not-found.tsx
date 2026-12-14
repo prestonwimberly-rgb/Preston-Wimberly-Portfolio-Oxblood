@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <SiteHeader skipHref="#not-found-content" contactHref={mailtoHref()} />
+      <SiteHeader skipHref="#not-found-content" />
       <main className="not-found-page" id="not-found-content">
         <p className="eyebrow">404 / Page not found</p>
         <h1>That page<br />is not here.</h1>

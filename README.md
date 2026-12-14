@@ -109,7 +109,8 @@ all dependencies, including build tooling.
 ## Build and deployment
 
 Netlify runs `npm run build:netlify` and publishes `netlify-dist/`, as declared
-in `netlify.toml`. The export contains six routes, a branded `404.html`,
+in `netlify.toml`. The export contains eight canonical routes, three
+Workprint chapter pages, a branded `404.html`,
 `robots.txt`, `sitemap.xml`, generated social cards, and responsive AVIF/WebP
 assets. No application JavaScript is required in the exported pages.
 
@@ -136,7 +137,8 @@ links before release.
 
 ## Project structure
 
-- `app/` — homepage, four case studies, an essay, metadata, 404, and global styles
+- `app/` contains the homepage, four case studies, two film pages, an essay,
+  metadata, the 404 and global styles.
 - [Writing](http://127.0.0.1:4172/#writing) opens with
   [Becoming Sir](http://127.0.0.1:4172/writing/becoming-sir/).
   The essay has its own static route in `app/writing/becoming-sir/`.
@@ -178,16 +180,21 @@ workflow. Set `PORT` in the preview launch environment to override its port. Sto
 preview with Ctrl+C before starting it again. Local preview does not reproduce Netlify
 headers, redirects, or form delivery.
 
-### Workprint · December 13, 2026
+### Film pages · December 14, 2026
 
-[Open Selected work in the preview](http://127.0.0.1:4172/#workprint)
-to play the 32-second film. Each chapter pairs a playback cue with a separate
-case study link. The MP4 lives at
+[Workprint](http://127.0.0.1:4172/films/workprint/) and
+[Passing](http://127.0.0.1:4172/films/passing/) use native controls,
+English sound captions and links back to the portfolio. The homepage
+loads stills only. `data/films.mjs` supplies the films and chapter paths
+to the page and static exporter. The Airfield, Object and Road pages
+cue Workprint at 4, 12 and 20 seconds via MP4 media fragments. They
+share Workprint’s canonical URL and stay out of the sitemap.
+
+The 32-second film lives at
 `public/video/workprint.mp4`. The soundtrack is an edit of Preston’s
 [studio demo](https://prestonwimberly.com/#audio-sample) with Collings D2H
 acoustic, Telecaster and pedal steel. The four stills use the responsive image pipeline.
-The preview build passed 26 tests. Chrome and WebKit opened all three cues
-on desktop and mobile layouts. Keep the MP4 off the initial page load.
+Keep both films on demand. Check each cue and the neighboring case link.
 [Local production notes and editable sources](/Users/prestonsmacbookair/Documents/Codex/2026-12-13/workprint/README.md).
 
 ## Windows and shared handoff

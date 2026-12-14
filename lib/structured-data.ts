@@ -1,4 +1,5 @@
 import type { Project } from "@/data/projects";
+import type { films } from "@/data/films.mjs";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 const personId = `${siteConfig.origin}/#person`;
@@ -119,6 +120,28 @@ export function projectStructuredData(project: Project) {
   return {
     "@context": "https://schema.org",
     "@graph": [personNode(), websiteNode(), webPageNode(project), creativeWorkNode(project)],
+  };
+}
+
+export function filmStructuredData(film: (typeof films)[number]) {
+  const url = absoluteUrl(`/films/${film.slug}/`);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      personNode(),
+      websiteNode(),
+      {
+        "@type": "VideoObject",
+        "@id": `${url}#film`,
+        url,
+        name: film.title,
+        description: film.description,
+        duration: film.duration,
+        thumbnailUrl: absoluteUrl(film.poster),
+        contentUrl: absoluteUrl(film.source),
+        isPartOf: { "@id": websiteId },
+      },
+    ],
   };
 }
 

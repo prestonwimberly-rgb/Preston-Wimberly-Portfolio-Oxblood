@@ -4,8 +4,8 @@
     "source": "/images/tap-tractor.jpg",
     "eyebrow": "SELECTED WORK",
     "title": [
-      "Creative direction,",
-      "writing and design"
+      "Creative Director",
+      "& Producer"
     ]
   },
   {
@@ -23,8 +23,8 @@
     "source": "/images/wild-feathers-laugh.jpg",
     "eyebrow": "THE WILD FEATHERS · CASE STUDY",
     "title": [
-      "A band’s history,",
-      "told from inside."
+      "I was there.",
+      "I still checked the dates."
     ]
   },
   {
@@ -51,5 +51,18 @@
     "position": "left",
     "eyebrow": "PERSONAL ESSAY",
     "title": ["Becoming Sir"]
+  },
+  {
+    "slug": "workprint",
+    "source": "/images/workprint.webp",
+    "eyebrow": "PORTFOLIO FILM",
+    "title": ["Workprint"]
+  },
+  {
+    "slug": "passing",
+    "source": "/images/passing.jpg",
+    "position": "attention",
+    "eyebrow": "SHORT FILM · ORIGINAL SCORE",
+    "title": ["Passing"]
   }
 ]
