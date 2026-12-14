@@ -1,5 +1,25 @@
 # Shared Codex and Claude handoff
 
+## December 14, 2026 · Salt Lake City · Release authorized
+
+Creative Portfolio at work.prestonwimberly.com, repository
+`prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`. Branch
+`codex/portfolio-salt-lake-city` started from `1567266f85d41f248d0c4b6154c251f3307b8979`
+(PR #71). Preston confirmed that he lives in Salt Lake City, Utah, and
+approved publishing both the About section and the résumé.
+
+Updated About in `app/page.tsx`, the location in `scripts/prepare-portfolio-pdfs.py`
+and the one-page `public/downloads/preston-wimberly-resume.pdf`.
+`tests/rendered-html.test.mjs` now checks the current city and rejects the
+old moving language. Project locations and prior work remain unchanged.
+
+Lint, build, 28 tests, audit and whitespace checks passed. The six pages
+and 404 fit at 1440, 390 and 320 pixels. Verified About, the portrait,
+keyboard focus and both résumé links. The PDF retains all 12 links and
+round bullets. Only its location line changed. After merge, check the
+[local preview](http://127.0.0.1:4172/#about) and the live page and PDF
+against the merged commit. Record the result in the pull request.
+
 ## December 13, 2026 · Passing revision 2 · Release authorized
 
 Creative Portfolio at work.prestonwimberly.com, repository

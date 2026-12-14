@@ -332,10 +332,7 @@ export default function Home() {
               first two records for Warner Bros. and later toured and recorded
               with Jamestown Revival.
             </p>
-            <p>
-              I’m a creative director in San Marcos, Texas. I’m planning a move
-              to Salt Lake City, Utah.
-            </p>
+            <p>I’m a creative director living in Salt Lake City, Utah.</p>
             <a className="text-link resume-link" href="/downloads/preston-wimberly-resume.pdf">
               Résumé <span>PDF · 1 page</span> <span aria-hidden="true">↓</span>
             </a>
