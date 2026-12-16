@@ -5,6 +5,9 @@
 [build.environment]
   NODE_VERSION = "22.13.0"
 
+[[plugins]]
+  package = "./plugins/portfolio-image-cache"
+
 [[headers]]
   for = "/*"
   [headers.values]

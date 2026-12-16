@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { candidateWidths } from "../lib/image-widths.mjs";
+import { createImageCache, digest } from "./image-cache.mjs";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectDirectory = path.resolve(scriptDirectory, "..");
@@ -54,9 +55,17 @@ await rm(socialDirectory, { recursive: true, force: true });
 await mkdir(optimizedDirectory, { recursive: true });
 await mkdir(socialDirectory, { recursive: true });
 
-let responsiveFileCount = 0;
+const cache = await createImageCache(
+  path.join(projectDirectory, ".cache", "portfolio-images"),
+  [process.platform, process.arch, sharp.versions],
+);
+const responsive = { generated: 0, reused: 0 };
+const social = { generated: 0, reused: 0 };
+const formats = { avif: { quality: 56, effort: 4 }, webp: { quality: 78, effort: 4 } };
+
 for (const [source, expected] of Object.entries(imageManifest)) {
-  const input = path.join(publicDirectory, source.replace(/^\//, ""));
+  const input = await readFile(path.join(publicDirectory, source.replace(/^\//, "")));
+  const hash = digest(input);
   const metadata = await sharp(input).metadata();
   if (metadata.width !== expected.width || metadata.height !== expected.height) {
     throw new Error(
@@ -65,31 +74,42 @@ for (const [source, expected] of Object.entries(imageManifest)) {
   }
 
   for (const width of candidateWidths(expected.width)) {
-    const resized = sharp(input).resize({ width, withoutEnlargement: true });
-    await Promise.all([
-      resized.clone().avif({ quality: 56, effort: 4 }).toFile(outputName(source, width, "avif")),
-      resized.clone().webp({ quality: 78, effort: 4 }).toFile(outputName(source, width, "webp")),
-    ]);
-    responsiveFileCount += 2;
+    const resize = { width, withoutEnlargement: true };
+    await Promise.all(Object.entries(formats).map(([format, options]) =>
+      cache.write(
+        outputName(source, width, format),
+        [hash, resize, format, options],
+        () => sharp(input).resize(resize).toFormat(format, options).toBuffer(),
+        responsive,
+      ),
+    ));
   }
 }
 
 for (const card of socialCards) {
-  const input = path.join(publicDirectory, card.source.replace(/^\//, ""));
-  const photograph = await sharp(input)
-    .resize(480, 630, { fit: "cover", position: card.position ?? "centre" })
-    .toBuffer();
-  await sharp({
-    create: { width: 1200, height: 630, channels: 3, background: "#252624" },
-  })
-    .composite([
-      { input: photograph, left: 720, top: 0 },
-      { input: socialOverlay(card), left: 0, top: 0 },
-    ])
-    .jpeg({ quality: 84, progressive: true })
-    .toFile(path.join(socialDirectory, `${card.slug}.jpg`));
+  const input = await readFile(path.join(publicDirectory, card.source.replace(/^\//, "")));
+  const overlay = socialOverlay(card);
+  const crop = { width: 480, height: 630, fit: "cover", position: card.position ?? "centre" };
+  const create = { width: 1200, height: 630, channels: 3, background: "#252624" };
+  const placement = { left: 720, top: 0 };
+  const jpeg = { quality: 84, progressive: true };
+  await cache.write(
+    path.join(socialDirectory, `${card.slug}.jpg`),
+    [digest(input), digest(overlay), crop, create, placement, jpeg],
+    async () => {
+      const photograph = await sharp(input).resize(crop).toBuffer();
+      return sharp({ create })
+        .composite([
+          { input: photograph, ...placement },
+          { input: overlay, left: 0, top: 0 },
+        ])
+        .jpeg(jpeg)
+        .toBuffer();
+    },
+    social,
+  );
 }
 
-console.log(
-  `Generated ${responsiveFileCount} responsive images and ${socialCards.length} social cards`,
-);
+await cache.prune();
+console.log(`Responsive images: ${responsive.generated} generated, ${responsive.reused} reused`);
+console.log(`Social cards: ${social.generated} generated, ${social.reused} reused`);
