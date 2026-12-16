@@ -1,5 +1,23 @@
 # Shared Codex and Claude handoff
 
+## December 16, 2026 · Full-resolution About portrait · Branch checks
+
+Creative Portfolio, `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`.
+Branch `codex/full-resolution-about-portrait` started from
+`f28886294eb2e885dbe101854938c2581e6f6c6d` on main. Preston approved the
+original 1254 × 1254 JPEG for [About](https://work.prestonwimberly.com/#about)
+and authorized the push and merge.
+
+- The JPEG matches the attachment byte for byte. The new filename gives each
+  responsive size a fresh URL. The earlier 704 px WebP stays in source only.
+  The square frame, alt text, rest of the homepage and Frontier Silence are unchanged.
+- `npm run quality` passed all 30 tests with no audit findings. The local
+  preview loaded 1254 px at 1440px (2×), 1200 px at 390px (3×) and 768 px at
+  320px (2×). Chrome and mobile WebKit showed no broken images or overflow.
+- No release blocker. A separate TypeScript check flagged an older, ignored
+  motion study outside the site. Next, verify the Netlify preview, merge,
+  refresh the local preview and confirm the published JPEG against the upload.
+
 ## December 16, 2026 · About portrait · Release authorized
 
 Creative Portfolio, `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`. Branch `codex/update-about-photo-20261216`

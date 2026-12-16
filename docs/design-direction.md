@@ -104,6 +104,12 @@ Preston selected the lighter retouch of the outdoor portrait in a black
 jacket. Use a square crop on desktop and mobile. Keep the performance
 photograph for the link to the session case and its social card.
 
+### December 16, 2026 · About portrait
+
+Preston selected the [portrait in front of pine branches](../public/images/preston-about-pines.jpg).
+Use the original 1254 × 1254 JPEG to generate the responsive images. Keep the
+full square composition at every width.
+
 ### December 16, 2026 · Frontier Silence
 
 Preston approved the full-screen film for `work.prestonwimberly.com/frontier-silence/`.

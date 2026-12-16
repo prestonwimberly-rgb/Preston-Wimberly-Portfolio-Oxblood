@@ -297,7 +297,7 @@ export default function Home() {
         <section className="about-section" id="about" aria-labelledby="about-title">
           <div className="about-image">
             <ResponsiveImage
-              src="/images/preston-about-portrait.webp"
+              src="/images/preston-about-pines.jpg"
               alt="Preston Wimberly smiling in front of pine branches."
               sizes="(max-width: 760px) 100vw, 46vw"
             />
