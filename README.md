@@ -120,10 +120,23 @@ its default is the portfolio production origin at `work.prestonwimberly.com`.
 Netlify preview and branch-deploy contexts automatically emit noindex metadata
 and a fully disallowing robots file.
 
-Generated assets live in `public/optimized/` and `public/social/`. They are not
-committed; `npm run build` recreates them from `config/images.json` and
-`config/social-cards.json`. A card can set `position` for a specific crop.
-The default is centered.
+`npm run build` repopulates `public/optimized/` and `public/social/` from
+`config/images.json` and `config/social-cards.json`. A card can set `position`
+for a specific crop. The default is centered. Keep generated files out of Git.
+
+The [image cache](scripts/image-cache.mjs) stores encoded files in
+`.cache/portfolio-images/`, outside the published site. The
+[Netlify plugin](plugins/portfolio-image-cache/index.js) restores that directory
+before the build and saves it afterward. New previews can start from the
+production cache. The first build with an empty cache encodes every image.
+
+The optimizer checks source bytes, dimensions, encoder versions and settings,
+including each card's crop and rendered overlay. It verifies cached checksums,
+regenerates missing or damaged files and drops obsolete entries. Bump
+`rendererVersion` for rendering changes outside those inputs. For a clean
+build, clear only `.cache/portfolio-images/` locally or use Netlify's
+**Retry without cache**. The build log reports generated and reused counts
+for responsive images and social cards. HTML and deployment checks run each time.
 
 `scripts/export-netlify.mjs` excludes archived photographs and video by exact
 path. Keep the originals in source and remove a path from `archivedMedia`
