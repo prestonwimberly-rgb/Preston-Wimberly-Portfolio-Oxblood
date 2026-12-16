@@ -106,6 +106,7 @@ async function render(route, expectedStatus = 200) {
 // files can be direct downloads even when no portfolio page links to them.
 const archivedMedia = new Set([
   "images/preston-about.jpg",
+  "images/preston-about-portrait.webp",
   "images/preston-session-mobile.jpg",
   "images/preston-session-site.jpg",
   "images/tap-projects-live.png",
