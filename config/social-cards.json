@@ -64,5 +64,11 @@
     "position": "attention",
     "eyebrow": "SHORT FILM · ORIGINAL SCORE",
     "title": ["Passing"]
+  },
+  {
+    "slug": "frontier-silence",
+    "source": "/frontier-silence/media/square.jpg",
+    "eyebrow": "INTERACTIVE FILM",
+    "title": ["Frontier Silence"]
   }
 ]

@@ -104,6 +104,14 @@ Preston selected the lighter retouch of the outdoor portrait in a black
 jacket. Use a square crop on desktop and mobile. Keep the performance
 photograph for the link to the session case and its social card.
 
+### December 16, 2026 · Frontier Silence
+
+Preston approved the full-screen film for `work.prestonwimberly.com/frontier-silence/`.
+Keep the original title lettering, the rider and eclipse compositions for
+wide, square and portrait screens, and a single Enter control. The recording
+drives the camera and strings. Controls recede during playback. Preserve the
+conventional video option and the rest of the portfolio’s static layout.
+
 ### December 14, 2026 · Producer edit
 
 Preston requested the producer edit with the existing About photograph.

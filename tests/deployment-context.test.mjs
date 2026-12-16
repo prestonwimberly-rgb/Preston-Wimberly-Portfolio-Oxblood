@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { isIndexableContext } from "../lib/deployment.mjs";
@@ -19,7 +20,7 @@ test("only production-like contexts are indexable", () => {
   assert.equal(isIndexableContext(" DEPLOY-PREVIEW ", deployment.nonIndexableContexts), false);
 });
 
-test("Netlify permits only the production monitoring script and collector", async () => {
+test("Netlify permits only the exact film player, production monitoring script and collector", async () => {
   const config = await readFile(new URL("../netlify.toml", import.meta.url), "utf8");
   const policies = [...config.matchAll(/^\s*Content-Security-Policy\s*=\s*"([^"]+)"$/gm)];
   assert.equal(policies.length, 1);
@@ -32,6 +33,13 @@ test("Netlify permits only the production monitoring script and collector", asyn
   assert.equal(directives.size, entries.length, "CSP directives must be unique");
   assert.equal(directives.has("script-src-elem"), false);
   assert.equal(directives.has("script-src-attr"), false);
-  assert.deepEqual(directives.get("script-src"), [`${site.defaultOrigin}/.netlify/scripts/rum`]);
+  const film = await readFile(new URL("../netlify-dist/frontier-silence/index.html", import.meta.url), "utf8");
+  const script = film.match(/<script type="module">([\s\S]+?)<\/script>/);
+  assert.ok(script);
+  const hash = createHash("sha256").update(script[1]).digest("base64");
+  assert.deepEqual(directives.get("script-src"), [
+    `${site.defaultOrigin}/.netlify/scripts/rum`,
+    `'sha256-${hash}'`,
+  ]);
   assert.deepEqual(directives.get("connect-src"), ["'self'", "https://ingesteer.services-prod.nsvcs.net/rum_collection"]);
 });

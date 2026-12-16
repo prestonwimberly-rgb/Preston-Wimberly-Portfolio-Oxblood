@@ -1,6 +1,8 @@
+import { createHash } from "node:crypto";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { build } from "vite";
 import { isIndexableContext } from "../lib/deployment.mjs";
 import { projectSlugs } from "../data/project-order.mjs";
 import { films, workprintChapters } from "../data/films.mjs";
@@ -150,9 +152,38 @@ for (const route of [...routes, ...cueRoutes]) {
   );
 }
 
+// The film is a standalone document. Never pass portfolio pages through this step.
+const filmDirectory = path.join(projectDirectory, "frontier-silence");
+const [bundle] = await build({
+  configFile: false,
+  publicDir: false,
+  logLevel: "silent",
+  build: {
+    write: false,
+    target: "es2022",
+    lib: { entry: path.join(filmDirectory, "player.js"), formats: ["iife"], name: "FrontierSilence" },
+  },
+});
+const [player] = bundle.output;
+if (bundle.output.length !== 1 || player.type !== "chunk" || /<\/script/i.test(player.code)) {
+  throw new Error("Frontier Silence must build as one inline script");
+}
+const hash = createHash("sha256").update(player.code).digest("base64");
+const headers = await readFile(path.join(projectDirectory, "netlify.toml"), "utf8");
+if (!headers.includes(`'sha256-${hash}'`)) {
+  throw new Error(`Review the Frontier Silence changes and update script-src in netlify.toml to include 'sha256-${hash}'`);
+}
+const filmTemplate = await readFile(path.join(filmDirectory, "index.html"), "utf8");
+const filmPage = filmTemplate
+  .replaceAll("{{origin}}", siteOrigin)
+  .replace("{{robots}}", isIndexable ? "index, follow" : "noindex, nofollow, noarchive")
+  .replace("{{player}}", () => player.code);
+await writeFile(path.join(outputDirectory, "frontier-silence", "index.html"), filmPage);
+
+const canonicalRoutes = [...routes, "/frontier-silence"];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes
+${canonicalRoutes
   .map((route) => {
     const canonicalUrl = route === "/" ? `${siteOrigin}/` : `${siteOrigin}${route}/`;
     return `  <url><loc>${canonicalUrl}</loc></url>`;
@@ -180,4 +211,4 @@ await writeFile(
     .replace(/<\/head>/i, '<meta name="robots" content="noindex, nofollow"/></head>'),
 );
 
-console.log(`Exported ${routes.length} canonical routes and ${cueRoutes.length} film cues to ${outputDirectory}`);
+console.log(`Exported ${canonicalRoutes.length} canonical routes and ${cueRoutes.length} film cues to ${outputDirectory}`);

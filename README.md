@@ -109,10 +109,11 @@ all dependencies, including build tooling.
 ## Build and deployment
 
 Netlify runs `npm run build:netlify` and publishes `netlify-dist/`, as declared
-in `netlify.toml`. The export contains eight canonical routes, three
+in `netlify.toml`. The export contains nine canonical routes, three
 Workprint chapter pages, a branded `404.html`,
 `robots.txt`, `sitemap.xml`, generated social cards, and responsive AVIF/WebP
-assets. No application JavaScript is required in the exported pages.
+assets. The React pages ship without application JavaScript. Only the
+standalone Frontier Silence player runs an application script.
 
 `SITE_URL` controls the canonical origin. Copy `.env.example` for local testing;
 its default is the portfolio production origin at `work.prestonwimberly.com`.
@@ -179,6 +180,26 @@ Preview rebuilds on launch; for live development, use the existing `npm run dev`
 workflow. Set `PORT` in the preview launch environment to override its port. Stop a
 preview with Ctrl+C before starting it again. Local preview does not reproduce Netlify
 headers, redirects, or form delivery.
+
+### Frontier Silence · December 16, 2026
+
+Open [Frontier Silence](http://127.0.0.1:4172/frontier-silence/) in the
+tracked preview. The Netlify export builds this page separately from the
+Vinext routes. Its canonical address is
+[work.prestonwimberly.com/frontier-silence/](https://work.prestonwimberly.com/frontier-silence/).
+The homepage stays unchanged.
+
+`frontier-silence/` contains the document, controls, camera and WebGL 2
+renderer. The styles, artwork, three takes, timing data, recording and MP4
+live in `public/frontier-silence/`. Enter starts playback. Drag to change
+the view, scroll or pinch to zoom, and use R to reset. Reduced motion or
+unavailable WebGL selects video. With scripting disabled, Enter opens the
+MP4 directly.
+
+The exporter bundles the player once with Vite. For an intentional script
+change, review the source diff, replace the previous `script-src` hash in
+`netlify.toml` with the value reported by the exporter and rerun
+`npm run quality`. Keep the monitoring URL and the static page checks intact.
 
 ### Film pages · December 14, 2026
 

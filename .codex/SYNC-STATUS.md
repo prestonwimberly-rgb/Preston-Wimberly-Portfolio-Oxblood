@@ -1,5 +1,31 @@
 # Shared Codex and Claude handoff
 
+## December 16, 2026 · Frontier Silence · Release authorized
+
+Creative Portfolio, `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`.
+Branch `codex/frontier-silence` started at `5486f6fb82a73959bf041d8e9694100944afa05a`
+on main. Preston reviewed the private browser version and authorized the merge
+for [the portfolio film](https://work.prestonwimberly.com/frontier-silence/).
+This entry records branch verification before the push. See the release PR
+for the merged commit, synchronized checkout and production results.
+
+- The standalone page uses the approved opening, full recording, music analysis,
+  three performance takes and video fallback. All 16 media files match the
+  reviewed copy. The homepage, React routes and musician site are unchanged.
+- The export adds one inline player with a checked SHA-256 policy, a ninth
+  sitemap entry and a social card. The local preview supports MP3 seeking.
+  The lockfile updates only transitive semver patches for the audit.
+- A clean install and `npm run quality` passed with 30 tests and zero audit
+  findings. The deploy-preview export passed 11 checks. Chrome and WebKit
+  exercised drag or touch, zoom, paused seeking with delayed footage, automatic
+  hiding and the video switch. Chrome covered 320px, rotation, reduced motion,
+  keyboard, context loss and disabled scripting. Existing pages passed at
+  1440, 390 and 320px. No physical iPhone test was recorded.
+- Next, verify the deploy preview, merge the PR, synchronize main, restart
+  [the tracked preview](http://127.0.0.1:4172/frontier-silence/) and match the
+  production deploy to the merge. Leave unrelated local configuration, skills
+  and the historical Fontshare checkout intact.
+
 ## December 14, 2026 · Studio, case studies and film pages · Release authorized
 
 Creative Portfolio, `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`.
