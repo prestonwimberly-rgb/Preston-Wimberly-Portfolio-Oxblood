@@ -357,6 +357,7 @@ document.addEventListener('keydown',event=>{
   keyboard=true;
   if (event.key==='Tab') { reveal(); return; }
   if (mode==='opening') {
+    if (event.target===byId('portfolio')) return;
     if (['Enter',' '].includes(event.key)) {event.preventDefault();enter.click();}
     return;
   }

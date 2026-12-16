@@ -63,7 +63,13 @@ test("homepage leads with selected work and gives hiring readers direct paths", 
   assert.match(rows[0], /Led the website redesign and launch/);
   assert.match(rows[0], /tap-site-2026-12/);
   assert.match(rows[0], /call us for advice/);
-  assert.match(rows[0], /href="https:\/\/texasaviationpartners\.com\/capabilities\/"/);
+  assert.match(rows[0], /Operate\. Develop\. Advise\./);
+  assert.doesNotMatch(rows[0], /capabilities\/|storymaps\.arcgis\.com/);
+  assert.match(rows[1], /The mark you’d never fix\./);
+  assert.match(rows[1], /speculative print ad/);
+  assert.doesNotMatch(rows[1], /waitlist|Heirloom/i);
+  assert.match(rows[2], /I was there\. I still checked the dates\./);
+  assert.match(rows[2], /couldn’t date the photograph.*Willie Nelson/);
   assert.match(rows[0], /href="\/work\/texas-aviation-partners\/#film-direction"/);
   assert.match(rows[1], /href="\/work\/wimberly-guitars\/#print-concept"/);
   for (const [index, title] of ["Texas Aviation Partners", "Wimberly Custom Guitars", "The Wild Feathers"].entries()) {
@@ -125,24 +131,13 @@ test("Writing leads with the full local essay and keeps the bench essay and TAP 
   assert.match(article, /I shook his hand and thanked him for coming\./);
 });
 
-test("Independent work keeps the session case and links to Afterlight without loading a player", async () => {
+test("Independent work keeps the session case and omits Afterlight and embedded players", async () => {
   const html = await (await render()).text();
   const independent = html.match(/<section\b[^>]*id="independent"[\s\S]*?<\/section>/)[0];
   assert.match(independent, /href="\/work\/preston-session-site\/"/);
   assert.match(independent, /What does he sound like\?/);
-  const feature = independent.match(/<article\b[^>]*id="afterlight"[\s\S]*?<\/article>/)[0];
-  assert.match(feature, /aria-labelledby="afterlight-title afterlight-action afterlight-time"/);
-  assert.match(feature, /aria-describedby="afterlight-story afterlight-credit"/);
-  assert.match(feature, /href="https:\/\/prestonwimberly\.com\/afterlight"/);
-  assert.match(feature, /<h3 id="afterlight-title">Afterlight<\/h3>/);
-  assert.match(feature, /<img\b[^>]*src="\/images\/afterlight\.webp"[^>]*loading="lazy"/);
-  assert.match(feature, /afterlight-768\.avif 768w/);
-  assert.match(feature, /afterlight-1600\.webp 1600w/);
-  assert.match(feature, /00:48/);
-  assert.match(feature, /ten-string E9/);
-  assert.match(feature, /Both pedal steel parts by Preston Wimberly/);
-  assert.match(feature, /3D animation/);
-  assert.doesNotMatch(independent, /<(?:video|audio|iframe)\b|\/films\/afterlight\//);
+  assert.doesNotMatch(html, /afterlight/i);
+  assert.doesNotMatch(independent, /<(?:video|audio|iframe)\b/);
 });
 
 test("case studies lead with work or a documented story and identify ownership", async () => {
@@ -159,14 +154,18 @@ test("case studies lead with work or a documented story and identify ownership",
     assert.ok(hero.includes(`<h1>${title}</h1>`));
     assert.match(hero, /class="case-role-line"/);
     const main = html.slice(html.indexOf('<main class="case-study'));
-    assert.ok(main.indexOf("<img") > 0 && main.indexOf("<img") < main.indexOf('class="case-brief"'));
+    assert.ok(main.indexOf("<img") > 0);
+    if (slug !== "preston-session-site") {
+      assert.ok(main.indexOf("<img") < main.indexOf('class="case-brief"'));
+    }
     assert.match(html, /My role/);
     const credit = slug === "wild-feathers" ? "Sources" : slug === "preston-session-site" ? "Session work" : "Working together";
     assert.ok(html.includes(`<h2>${credit}</h2>`));
     const artifacts = main.indexOf('id="case-artifacts-title"');
     const decision = main.indexOf('id="case-decision-title"');
     assert.ok(artifacts > 0 && decision > 0);
-    assert.ok(slug === "wild-feathers" ? decision < main.indexOf("<img") : artifacts < decision);
+    const storyFirst = slug === "wild-feathers" || slug === "preston-session-site";
+    assert.ok(storyFirst ? decision < main.indexOf("<img") : artifacts < decision);
     assert.match(html, /aria-label="Next project"/);
     assert.match(html, /All selected work/);
     assert.match(html, /"@type":"CreativeWork"/);
@@ -193,7 +192,9 @@ test("sequential project browsing cycles through the four case studies", async (
 function checkRecordingLinks(html, track, desktop, mobile) {
   const lead = html.match(/<section class="case-artifacts case-artifacts-lead"[\s\S]*?<\/section>/)[0];
   const links = [...lead.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href);
-  assert.deepEqual(links, [track, track, track, desktop, mobile]);
+  const studio = html.includes('class="studio-feature"');
+  assert.deepEqual(links, studio ? [track, track, desktop, mobile] : [track, track, track, desktop, mobile]);
+  assert.equal(html.split('href="' + track + '"').length - 1, 3);
   assert.match(lead, /class="case-capture-links"[\s\S]*?Enlarge desktop image[\s\S]*?Enlarge phone image/);
 }
 
@@ -215,7 +216,7 @@ test("project status distinguishes launched work from review and speculative wor
     assert.match(input, /name="film-view"/);
     return [input.match(/value="([^"]+)"/)[1], /\bchecked\b/.test(input)];
   });
-  assert.deepEqual(views, [["original", false], ["revised", true], ["both", false]]);
+  assert.deepEqual(views, [["original", false], ["revised", false], ["both", true]]);
   const frames = [...film.matchAll(/<figure\b[^>]*>\s*<a\b[^>]*href="([^"]+)"[\s\S]*?<figcaption>([^<]+)<\/figcaption>/g)];
   assert.deepEqual(frames.map(([, src, caption]) => [src, caption]), [
     ["/images/tap-land-acquisition-original.jpg", "Original cut · November 2, 2026 · 0:12"],
@@ -224,15 +225,18 @@ test("project status distinguishes launched work from review and speculative wor
   const evidence = [
     'id="case-artifacts-title"',
     'href="/images/tap-site-before.jpg"',
+    'href="/images/tap-site-live-2026-09.jpg"',
+    "featured the September redesign · October 2, 2026",
     'href="/images/tap-site-2026-12.jpg"',
     'class="case-brief"',
     'id="case-decision-title"',
-    'href="/images/tap-site-live-2026-09.jpg"',
-    "featured the September redesign · October 2, 2026",
+    'href="https://texasaviationpartners.com/capabilities/"',
     'id="film-direction"',
-    'class="case-ownership"',
+    "producer Jeff Goldblatt",
+    'id="field-title"',
     'class="case-image"',
     "tap-surveyor",
+    'class="case-ownership"',
     'id="case-print-title"',
     'id="case-outcome-title"',
   ];
@@ -307,7 +311,10 @@ test("session case leads with listening and keeps mobile context with the captur
   assert.match(html, /Live website capture · December 2026/);
   checkRecordingLinks(html, "https://prestonwimberly.com/#golden-age",
     "/images/preston-session-site-2026-12.jpg", "/images/preston-session-mobile-2026-12.jpg");
-  assert.doesNotMatch(html, /case-capture-intro/);
+  assert.doesNotMatch(html, /case-capture-intro|case-results|case-outcome|case-brief/);
+  assert.match(html, /class="studio-listen"[\s\S]*?Listen to “Golden Age”[\s\S]*?class="case-artifacts/);
+  assert.match(html, /two decades touring/);
+  assert.match(html, /guitar, pedal steel and bass/);
   assert.match(html, /Jamestown Revival’s “Golden Age”/);
   assert.match(html, /<figure class="artifact artifact-landscape case-wide-only"/);
 });

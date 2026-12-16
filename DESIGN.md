@@ -192,8 +192,8 @@ and identifiers, never as texture.
 
 The homepage opens with a full-width runway photograph. Its caption leads
 into a short first-person introduction under Selected Work. Alternate the
-first two project photographs and text columns. Run the band photograph
-across the page. Set the first-person excerpt in upright Newsreader on
+first two project photographs and text columns. Keep the band photograph
+static and full width. Set the first-person excerpt in upright Newsreader on
 Instrument Black. Follow it with Writing, Independent work, About, contact and the footer.
 Keep the Southwest Airlines request with the Jim Wimberly profile.
 
@@ -202,7 +202,7 @@ live link near the title, with the first artifact ahead of the longer brief.
 Place credits and capture dates beneath each image. On phones, give the
 guitar and session captures a link to the desktop version. Close each
 case with a photograph, the next project name and a directional arrow
-inside one link. Keep Selected Work in the footer.
+inside one link. Keep Selected Work, the résumé and a direct email link in each case footer.
 
 Use 16px gutters through 760px. The introduction spans up to 1500px,
 project rows up to 1296px and the remaining homepage sections up to 1440px
@@ -244,8 +244,9 @@ and all five members of The Wild Feathers in the panorama.
 - Offer Work, Writing, Films, About, Résumé and Contact at every width.
   On phones, center the role or wordmark above the navigation.
 - Contact lands on the homepage invitation with the visible email address.
-- Each Workprint chapter has a play link and a separate case study link.
-  Stack the two controls on narrow screens.
+- A project name in Workprint opens its case study. The chapter and time open
+  its film cue. Place the names beside the still on desktop. On phones use
+  three rows below the still, with a separate play link on the right.
 - Show the hover underline immediately and retain the translucent Aluminum
   tap highlight on touch devices.
 
@@ -258,20 +259,22 @@ site. Keep the source, date and project status visible where available.
 Reserve homepage numbers for section headings. Use Aviation Blue for the
 chapter names and keep chapter numbers on the case pages. Use Khand
 570 for the project title. Keep the premise, role, date and result together.
-Pair the case link with a direct link to the film comparison, print concept
-or public archive. Rows alternate sides on desktop and stack on phones.
+Give the case link priority over the secondary link to the film comparison,
+print concept or public archive. Rows alternate sides on desktop and stack on phones.
 
 ### Guitar campaign
 Keep the speculative label and “The mark you’d never fix.” inside the
-print link target, above the open spread. Set the headline in upright
-Newsreader. Keep the five-second study with the full photograph in the
-ad disclosure. Leave the proposed test in the second disclosure.
+print link target. Set the upright Newsreader headline beside the larger
+spread on desktop and above it on phones. Keep the ad copy and full
+photograph in the first disclosure.
+Leave the proposed test in the second disclosure.
 
 ### Film Pages
 Use the shared header, an upright Khand title, the running time and a native
 player at the film’s aspect ratio. Pair a Newsreader introduction with Archivo
 credits. Give each Workprint chapter its own time link and case link. Keep
-captions optional and playback under the visitor’s control.
+captions optional and playback under the visitor’s control. On the Frontier
+Silence title screen, keep a link back to the portfolio below Enter.
 
 ### Writing Rows
 Lead with the essay title beside an excerpt. Stack them on phones.
@@ -286,7 +289,7 @@ note to Instrument Black in the same frame.
 
 ### Homepage Cover
 The runway image opens the TAP case study. Leave the title still as the
-photograph opens across the tractor over 2.5 seconds. Show the final image
+photograph opens across the tractor over 1.5 seconds. Show the final image
 immediately when the visitor requests reduced motion.
 
 ### Contact Section

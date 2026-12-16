@@ -11,10 +11,10 @@ const isIndexable = isIndexableContext(process.env.CONTEXT, deployment.nonIndexa
 
 const pages = [
   ["../netlify-dist/index.html", /<h1 id="hero-title">Preston <span>Wimberly<\/span><\/h1>/, "https://work.prestonwimberly.com/", "home", "Preston Wimberly | Creative Director and Producer"],
-  ["../netlify-dist/work/texas-aviation-partners/index.html", /What does it take to run an airport\?/, "https://work.prestonwimberly.com/work/texas-aviation-partners/", "texas-aviation-partners", "Texas Aviation Partners Creative Direction | Preston Wimberly"],
+  ["../netlify-dist/work/texas-aviation-partners/index.html", /What if the city already runs its airport\?/, "https://work.prestonwimberly.com/work/texas-aviation-partners/", "texas-aviation-partners", "Texas Aviation Partners Creative Direction | Preston Wimberly"],
   ["../netlify-dist/work/wild-feathers/index.html", /I was there\. I still checked the dates\./, "https://work.prestonwimberly.com/work/wild-feathers/", "wild-feathers", "The Wild Feathers Archive Creative Direction | Preston Wimberly"],
   ["../netlify-dist/work/wimberly-guitars/index.html", /Building a guitar brand/, "https://work.prestonwimberly.com/work/wimberly-guitars/", "wimberly-guitars", "Wimberly Custom Guitars Creative Direction | Preston Wimberly"],
-  ["../netlify-dist/work/preston-session-site/index.html", /The right part, played like it matters/, "https://work.prestonwimberly.com/work/preston-session-site/", "preston-session-site", "prestonwimberly.com Creative Direction | Preston Wimberly"],
+  ["../netlify-dist/work/preston-session-site/index.html", /Put the recordings before the résumé/, "https://work.prestonwimberly.com/work/preston-session-site/", "preston-session-site", "prestonwimberly.com Creative Direction | Preston Wimberly"],
   ["../netlify-dist/writing/becoming-sir/index.html", /We meet our fathers somewhere in the middle of their lives/, "https://work.prestonwimberly.com/writing/becoming-sir/", "becoming-sir", "Becoming Sir | Preston Wimberly"],
   ["../netlify-dist/films/workprint/index.html", /<h1>Workprint<\/h1>/, "https://work.prestonwimberly.com/films/workprint/", "workprint", "Workprint | Preston Wimberly"],
   ["../netlify-dist/films/passing/index.html", /<h1>Passing<\/h1>/, "https://work.prestonwimberly.com/films/passing/", "passing", "Passing | Preston Wimberly"],
@@ -74,7 +74,16 @@ test("exports every portfolio route as standalone Netlify HTML", async () => {
       assert.match(html, /href="#contact">Contact/);
     } else {
       assert.match(html, /href="\/#contact">Contact/);
-      assert.doesNotMatch(html, /href="mailto:/);
+      if (projectSlugs.includes(socialSlug)) {
+        const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
+        assert.ok(footer, socialSlug);
+        assert.match(footer, /href="\/#work">All selected work<\/a>/);
+        assert.match(footer, /href="\/downloads\/preston-wimberly-resume\.pdf">Résumé/);
+        assert.match(footer, /href="mailto:preston\.wimberly@gmail\.com">preston\.wimberly@gmail\.com<\/a>/);
+        assert.equal(html.match(/href="mailto:/gi)?.length, 1, socialSlug);
+      } else {
+        assert.doesNotMatch(html, /href="mailto:/);
+      }
     }
     assert.doesNotMatch(html, /preston@prestonwimberly\.com/);
     assert.doesNotMatch(JSON.stringify(jsonLd), /sameAs/);
@@ -116,7 +125,10 @@ test("keeps the interactive film separate with on-demand playback and a direct M
   assert.doesNotMatch(html, /modulepreload|\/_next\/|\{\{(origin|robots|player)\}\}/);
   assert.match(html, /<audio id="track" preload="none">/);
   assert.match(html, /<video id="film" preload="none" playsinline/);
-  assert.ok(html.includes('id="enter" href="/frontier-silence/media/film.mp4"'));
+  const opening = html.match(/<section id="opening"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(opening);
+  assert.ok(opening.includes('id="enter" href="/frontier-silence/media/film.mp4"'));
+  assert.match(opening, /<a id="portfolio" href="\/#frontier-silence">[\s\S]*?portfolio<\/a>/i);
   const media = [
     "Air.jpg", "Atlas.png", "Dirt.png", "Valley.jpg", "music.bin", "recording.mp3",
     "take-0.bin", "take-1.bin", "take-2.bin", "film.mp4", "wide.jpg", "square.jpg",

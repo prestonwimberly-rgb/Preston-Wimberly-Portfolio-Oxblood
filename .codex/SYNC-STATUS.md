@@ -1,5 +1,79 @@
 # Shared Codex and Claude handoff
 
+## December 16, 2026 · Portfolio release checks
+
+Preston approved the two local edits recorded below for release to main.
+Branch `codex/refine-portfolio-work` started at `72b02eb` in the Dell checkout.
+The two file lists below cover the site, tests and design notes. This pass
+also updated `README.md`, `package.json`, `package-lock.json` and this handoff.
+Local instruction changes and unrelated handoff entries stay outside the release.
+
+The Vite 8.3.7 patch clears the development advisory. Locked installation,
+TypeScript and `npm run quality` passed with all 33 tests and zero audit
+findings. All 302 compared HTML, style, script and image files matched the
+approved export byte for byte. Local logs are in `outputs/portfolio-direction/`.
+Next, check the Netlify preview, merge the approved branch, refresh the
+Dell preview and verify production. Record the final evidence in the PR.
+
+## December 16, 2026 · Eight portfolio changes for local review
+
+- Dell `main` started at `72b02eb` with earlier local work preserved.
+  Preston requested [local review](http://127.0.0.1:4172/) before release.
+  No commit, push or publication. The static preview matches the export.
+- Shortened the runway reveal to 1.5 seconds. Resized Workprint and paired
+  each project with its film cue. Changed the homepage emphasis to TAP’s
+  services, the Jack print idea and the archive’s photo dating decision.
+  Kept the band still and the previous video removals.
+- The TAP case shows dated captures, both 170-acre frames, photographs
+  and the published ad. The workshop case gives the speculative spread
+  more space. The shorter session case leads with Golden Age. Each case
+  ends with email, résumé and Selected Work. Frontier Silence links back
+  to its homepage feature and preserves the player shortcuts.
+- Files in this pass include `app/page.tsx`, `app/globals.css`,
+  `app/case-studies.css`, `app/work/[slug]/page.tsx`,
+  `components/project-case.tsx`, `components/guitar-campaign.tsx`,
+  `data/projects.ts`, `config/social-cards.json`, `frontier-silence/index.html`,
+  `frontier-silence/player.js`, `public/frontier-silence/style.css`,
+  `netlify.toml`, `tests/design-system.test.mjs`, `tests/motion-study.test.mjs`,
+  `tests/netlify-export.test.mjs`, `tests/rendered-html.test.mjs`,
+  `docs/design-direction.md`, `DESIGN.md` and this handoff.
+- Lint, build, static export and 33 tests passed. The final audit in
+  `npm run quality` failed on the existing [Vite development advisory](https://github.com/advisories/GHSA-p4f5-76q4-ffq7).
+  Production audit and TypeScript passed. Verified 207 local links and
+  fragments, two redirect targets and the Frontier Silence CSP hash.
+- Checked Chrome at 1440, 390 and 320px for crops, overflow, keyboard focus,
+  skip links, return links, touch targets, reduced motion and film controls.
+  Checked playback starts for Workprint, its three cues, Passing and the
+  Frontier Silence video fallback. See `outputs/portfolio-direction/` for
+  screenshots and the quality log. Physical devices remain untested.
+- Next action is Preston’s local review. Handle the Vite upgrade separately.
+
+## December 16, 2026 · Portfolio films and Wild Feathers photograph
+
+- Preston requested local changes on Dell `main` at `72b02eb`. The
+  [band photograph](http://127.0.0.1:4172/#wild-feathers) stays full width.
+  TAP retains its opening animation. [Independent work](http://127.0.0.1:4172/#independent)
+  opens with Passing, then Frontier Silence. Afterlight stays on the musician site.
+  The [Jack ad](http://127.0.0.1:4172/work/wimberly-guitars/#print-concept)
+  keeps the print reveal and full photograph. Removed the five-second player.
+  Source media remains in Git. The export omits the retired files.
+- Changed `app/page.tsx`, `app/globals.css`, `app/case-studies.css`,
+  `components/guitar-campaign.tsx`, `components/project-case.tsx`,
+  `data/projects.ts`, `config/images.json`, `scripts/export-netlify.mjs`,
+  `tests/design-system.test.mjs`, `tests/motion-study.test.mjs`,
+  `tests/rendered-html.test.mjs`, `docs/design-direction.md`, `DESIGN.md`
+  and this handoff. Preserved prior local edits.
+- `npm run quality` passed lint, build, export and all 33 tests. The final
+  audit failed on the existing [Vite 8.3.5 advisory](https://github.com/advisories/GHSA-p4f5-76q4-ffq7).
+  Production audit, TypeScript and Git whitespace checks passed. Checked
+  205 local links and fragments and both configured redirect destinations.
+- Chrome at 1440, 390 and 320px passed five scroll positions, image and
+  overflow checks, keyboard focus, reduced motion, film links and the ad.
+  Playback started on Workprint, its three cues, Passing and the Frontier
+  Silence video fallback. Screenshots and log in `outputs/portfolio-media-review/`.
+- Local and unstaged. Review the preview before any release. No publication
+  requested. Address the Vite dependency separately.
+
 ## December 16, 2026 · Netlify image cache · Branch checks
 
 Creative Portfolio, `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`.

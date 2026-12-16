@@ -10,7 +10,7 @@ of the direction, not competing job titles.
 
 **Page direction:** A modern editorial portfolio for hiring leaders and collaborators that feels field-tested, tactile, and exacting and helps visitors see what Preston owned, what he made, and what changed.
 
-The primary path is to scan the work, open the most relevant case study, and then start a conversation. Homepage projects surface an observable change alongside a compact role/date line. Place and detailed collaboration remain in the case studies.
+The primary path is to scan the work, open the most relevant case study, and then start a conversation. Each homepage project pairs a creative decision with Preston’s role and the date. Place and detailed collaboration remain in the case studies.
 
 ## What the supplied references clarified
 
@@ -40,7 +40,7 @@ turning the portfolio into an aviation theme.
 
 - Lead with the full-width runway photograph. Place Preston’s name across
   the sky with Creative Director & Producer and the navigation above it. Keep the name
-  still during the reveal. The photograph opens Texas Aviation Partners.
+  still during the 1.5-second reveal. The photograph opens Texas Aviation Partners.
 - Use the 3:2 Lightroom crop of `IMG_6319.DNG` for the cover. The 2880px
   source keeps the tractor, driver and machinery in frame on phones. Apply
   contrast and a single gradient in CSS for a deeper blue sky behind the
@@ -48,19 +48,15 @@ turning the portfolio into an aviation theme.
   desktop and below it on phones. The TAP case retains its separate edit.
 - Number the homepage sections and use plain chapter names under Selected Work. Follow The
   Airfield, The Object and The Road in order. Place the first-person excerpt
-  below the band panorama. Keep the musician case available through Independent work
-  and the case-study sequence.
+  below the static, full-width band photograph. Keep the musician case
+  available through Independent work and the case-study sequence.
 - Lead Writing with the full text of [Becoming Sir](../app/writing/becoming-sir/page.tsx)
   on its own page. Follow its homepage excerpt with the guitar bench essay
   and Jim Wimberly’s profile. Keep the homepage link to “Willie in Las Vegas”
   with the quotation under the band photograph.
 - Keep italics for the surname in the homepage title and interior wordmark.
   Use upright type for the essay, film titles, quotations and section headings.
-- Open Independent work with [Afterlight](https://prestonwimberly.com/afterlight).
-  Pair the uncropped 2:1 cover with Preston’s account of playing both steel
-  parts. The entire feature opens the film and playable E9 on the musician
-  site. Load only the still on the portfolio.
-- Follow Afterlight with [Passing](../public/video/passing.mp4). Keep the
+- Open Independent work with [Passing](../public/video/passing.mp4). Keep the
   headlights frame at its full 20:9 ratio. Credit Preston for writing and
   playing the score. The whole feature opens the one-minute film on its own
   page. Only the still loads before a visitor chooses it.
@@ -73,9 +69,10 @@ turning the portfolio into an aviation theme.
   concept from launched work.
 - Put TAP’s request about Jim Wimberly’s Southwest Airlines years in the
   profile entry under Writing. Keep the full exchange in the TAP case.
-- Compare TAP’s August and December homepages. Keep the September launch
-  and City report beside the three service verbs. Show the 170-acre film
-  decision before ownership, leadership feedback, photographs and print.
+- Show TAP’s August, September and December homepages in order. Attach
+  the City report only to September. Open the 170-acre comparison with
+  both cuts visible. Follow with field photographs, the collaboration
+  record and the published ad.
 - Open The Wild Feathers with the Las Vegas show date and the photograph
   dated only to the tour. Show all four categories together in the ledger.
 - The guitar campaign, “The mark you’d never fix,” uses a new-instrument print
@@ -87,6 +84,31 @@ turning the portfolio into an aviation theme.
   at widths up to 760px. Link both captures to “Blue Hour” or “Golden Age”
   on the respective site. Offer separate links to enlarge each capture.
 
+### December 16, 2026 · Portfolio review
+
+Preston reviewed the eight changes locally and approved the release. Keep the
+Workprint still at 70% of the wide layout. Each project name opens its
+case, with a separate time link for the corresponding film chapter. Set
+three compact rows below the still on phones.
+
+Lead the projects with TAP’s service positioning, the Jack’s speculative
+campaign and the distinction between a documented concert and an undated
+photograph. Keep the links to the cases prominent. Give the print spread
+more room beside its premise. Keep the live workshop and Blue Hour first
+in the guitar case. In the musician case, put the Golden Age recording
+beside the site captures, followed by short role and session credits.
+
+Keep Selected Work, the résumé and email at the end of each case. Give
+the Frontier Silence opening a separate return to the portfolio.
+
+### December 16, 2026 · Homepage and guitar case
+
+Preston removed Afterlight from the homepage and kept the film and playable
+steel on the musician site. The Jack ad opens with the full photograph and
+copy. Keep the five-second study out of the case and the static export.
+The Wild Feathers photo now stays full width throughout the scroll. Keep
+all five people in frame and retain the runway reveal.
+
 ### December 14, 2026 · Portfolio and original music
 
 Preston requested the site review changes and a mention of his home
@@ -95,7 +117,7 @@ connect original music to the Passing score. Use Creative Director &
 Producer on the résumé and homepage social card. Send Contact to the
 homepage invitation, where original music appears alongside branding,
 web design and photography. Keep the speculative print concept accessible from
-the guitar case heading. Its motion study opens with the ad and photograph.
+the guitar case heading.
 
 Workprint and Passing each have a static viewing page, optional English
 captions, credits and a return link. Keep the existing edits and the three
@@ -342,7 +364,7 @@ small screens.
 Preston approved the second pass on these four interactions for the portfolio.
 
 - Open the runway photograph from a narrow strip across the tractor.
-  Let the image settle over 2.5 seconds while the type stays still.
+  The initial 2.5-second timing changed to 1.5 seconds on December 16.
 - On a direct print link, the Blender camera rises from the Jack’s leather
   and circles back to the full spread. The three-second move ends on the
   original still. Preserve the unpublished caption and full-size link.
@@ -350,8 +372,8 @@ Preston approved the second pass on these four interactions for the portfolio.
 - Wipe from the original TAP title to the revision at 0:12. The three
   controls span the image width. Visitors can switch cuts in place or
   compare both dated frames together.
-- Grow the Wild Feathers photograph from 44% to the full page width on
-  scroll. Keep all five people in frame.
+- The Wild Feathers photograph originally grew from 44% to full width on
+  scroll. Preston retired that effect on December 16.
 
 Use the existing photographs and static HTML. Reduced motion shows the
 finished compositions immediately. Browsers without scroll animations keep
@@ -392,4 +414,4 @@ the work. Show the website comparison, earlier captures or archive photograph
 before the longer explanation of the project. Retain each source date,
 credit, launch status and distinction between client and independent work.
 End each case with a linked photograph and the name of the next project.
-Keep the separate return to Selected Work in the footer.
+Keep the separate return to Selected Work in the footer, alongside the résumé and email.

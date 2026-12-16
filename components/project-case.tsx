@@ -33,11 +33,12 @@ function ArtifactImage({ artifact, priority = false, sizes, recording }: {
 
 const phoneCaptureSizes = "(max-width: 760px) min(390px, calc(100vw - 32px)), 24vw";
 
-function CaptureCaption({ artifact, source }: { artifact: ProjectArtifact; source?: Project["leadArtifactSource"] }) {
+function CaptureCaption({ artifact }: { artifact: ProjectArtifact }) {
+  const { source } = artifact;
   return <figcaption>
     {artifact.caption}{artifact.credit ? <span>{artifact.credit}</span> : null}
     {source ? (
-      <a className="text-link case-source" href={source.href} target="_blank" rel="noreferrer">
+      <a className="case-source" href={source.href} target="_blank" rel="noreferrer">
         {source.label} <span aria-hidden="true">↗</span>
       </a>
     ) : null}
@@ -72,7 +73,7 @@ function CaseArtifacts({ project, leading = false }: { project: Project; leading
           const variant = artifact === desktop ? " case-wide-only" : phone ? " case-phone-evidence" : "";
           return (
             <figure className={`artifact artifact-${artifact.format}${variant}`} key={artifact.src}>
-              <ArtifactImage artifact={artifact} recording={project.recording} priority={leading && artifact !== desktop} sizes={phone ? phoneCaptureSizes : undefined} />
+              <ArtifactImage artifact={artifact} recording={project.recording} priority={leading && artifact !== desktop} sizes={phone ? phoneCaptureSizes : leading && project.theme === "field" ? "(max-width: 760px) 100vw, 30vw" : undefined} />
               <CaptureCaption artifact={artifact} />
             </figure>
           );
@@ -80,9 +81,11 @@ function CaseArtifacts({ project, leading = false }: { project: Project; leading
       </div>
       {project.recording && desktop && project.mobileLeadArtifact ? (
         <div className="case-capture-links">
-          <a className="text-link" href={project.recording.href} target="_blank" rel="noreferrer">
-            {project.recording.label} <span aria-hidden="true">↗</span>
-          </a>
+          {project.theme !== "studio" ? (
+            <a className="text-link" href={project.recording.href} target="_blank" rel="noreferrer">
+              {project.recording.label} <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
           <a href={desktop.src}>Enlarge desktop image</a>
           <a href={project.mobileLeadArtifact}>Enlarge phone image</a>
         </div>
@@ -98,6 +101,11 @@ function CaseDecision({ project }: { project: Project }) {
       <div>
         <h2 id="case-decision-title">{project.decisionTitle}</h2>
         {project.decision.map(p => <p key={p}>{p}</p>)}
+        {project.theme === "field" ? (
+          <a className="text-link" href="https://texasaviationpartners.com/capabilities/" target="_blank" rel="noreferrer">
+            Read the service pages <span aria-hidden="true">↗</span>
+          </a>
+        ) : null}
         {project.theme === "archive" ? (
           <a className="text-link" href="https://thewildfeathersband.com/story/coming-full-circle/" target="_blank" rel="noreferrer">
             Read “Coming Full Circle” <span aria-hidden="true">↗</span>
@@ -111,6 +119,7 @@ function CaseDecision({ project }: { project: Project }) {
 export function ProjectCase({ project, nextProject }: { project: Project; nextProject: Project }) {
   const hasLeadArtifacts = Boolean(project.leadArtifacts?.length);
   const isWorkshop = project.theme === "workshop";
+  const isStudio = project.theme === "studio";
   const pairedCaptures = Boolean(project.mobileLeadArtifact);
   const brief = (
     <div className="case-brief">
@@ -157,6 +166,11 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
               {project.liveLabel} <span aria-hidden="true">↗</span>
             </a>
           ) : null}
+          {project.filmComparison ? (
+            <a className="text-link case-concept-link" href="#film-direction">
+              Compare the 170-acre titles <span aria-hidden="true">↓</span>
+            </a>
+          ) : null}
           {isWorkshop ? (
             <a className="text-link case-concept-link" href="#print-concept">
               View print concept <span aria-hidden="true">↓</span>
@@ -165,7 +179,18 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         </div>
       </header>
 
-      {hasLeadArtifacts || pairedCaptures ? <CaseArtifacts project={project} leading /> : (
+      {isStudio && project.recording ? (
+        <div className="studio-feature">
+          <div className="studio-listen">
+            <h2 id="case-decision-title">{project.decisionTitle}</h2>
+            {project.decision.map(p => <p key={p}>{p}</p>)}
+            <a className="text-link" href={project.recording.href} target="_blank" rel="noreferrer">
+              {project.recording.label} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <CaseArtifacts project={project} leading />
+        </div>
+      ) : hasLeadArtifacts || pairedCaptures ? <CaseArtifacts project={project} leading /> : (
         <>
           <CaseDecision project={project} />
           {image}
@@ -174,16 +199,8 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
 
       {hasLeadArtifacts ? (
         <div className="case-strategy">
-          <div>
-            {brief}
-            <CaseDecision project={project} />
-          </div>
-          {project.detailArtifact ? (
-            <figure className="artifact">
-              <ArtifactImage artifact={project.detailArtifact} />
-              <CaptureCaption artifact={project.detailArtifact} source={project.leadArtifactSource} />
-            </figure>
-          ) : null}
+          {brief}
+          <CaseDecision project={project} />
         </div>
       ) : null}
 
@@ -196,8 +213,8 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
           <div className="film-viewer">
             <fieldset className="film-switch" aria-label="Compare the film titles">
               <label><input type="radio" name="film-view" value="original" /><span>Original</span></label>
-              <label><input type="radio" name="film-view" value="revised" defaultChecked /><span>Revised</span></label>
-              <label><input type="radio" name="film-view" value="both" /><span>Both cuts</span></label>
+              <label><input type="radio" name="film-view" value="revised" /><span>Revised</span></label>
+              <label><input type="radio" name="film-view" value="both" defaultChecked /><span>Both cuts</span></label>
             </fieldset>
             <div className="artifact-grid">
               {project.filmComparison.frames.map(frame => (
@@ -212,16 +229,24 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         </section>
       ) : null}
 
+      {hasLeadArtifacts ? (
+        <section className="field-photography" aria-labelledby="field-title">
+          <h2 className="section-number" id="field-title">Field photography</h2>
+          {image}
+          <CaseArtifacts project={project} />
+        </section>
+      ) : null}
+
       <section className="case-ownership" aria-label="Project overview">
-        {!hasLeadArtifacts ? brief : null}
+        {!hasLeadArtifacts && !isStudio ? brief : null}
         <div>
           <h2>My role</h2>
           {project.caseRole ? <p className="case-role">{project.scope}</p> : null}
           <p>{project.ownership}</p>
         </div>
         <div>
-          <h2>{project.theme === "archive" ? "Sources" : project.theme === "studio" ? "Session work" : "Working together"}</h2>
-          <p>{project.collaboration}</p>
+          <h2>{project.theme === "archive" ? "Sources" : isStudio ? "Session work" : "Working together"}</h2>
+          <p>{isStudio ? project.summary + " " : null}{project.collaboration}</p>
           <p className="case-place">{project.place}</p>
         </div>
         {project.collaborationExample ? (
@@ -241,9 +266,7 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         ) : null}
       </section>
 
-      {hasLeadArtifacts ? image : null}
-
-      {!pairedCaptures ? <CaseArtifacts project={project} /> : null}
+      {project.theme === "archive" ? <CaseArtifacts project={project} /> : null}
 
       {project.printAd ? (
         <section className="case-print" aria-labelledby="case-print-title">
@@ -275,27 +298,15 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
         </section>
       ) : null}
 
-      {pairedCaptures ? (
-        <div className="case-results">
-          <CaseDecision project={project} />
-          {outcome}
-        </div>
-      ) : outcome}
-      {isWorkshop ? <GuitarCampaign motionStudy={project.motionStudy} /> : null}
-      {project.motionStudy && !isWorkshop ? (
-        <section className="motion-study" aria-labelledby="motion-study-title">
-          <details>
-            <summary id="motion-study-title">Supporting motion study <span>Higgsfield · 5 seconds</span></summary>
-            <figure>
-              <video controls muted playsInline preload="none" poster={project.motionStudy.poster} aria-describedby="motion-study-caption">
-                <source src={project.motionStudy.src} type="video/mp4" />
-                <a href={project.motionStudy.src}>Download the motion study</a>
-              </video>
-              <figcaption id="motion-study-caption">{project.motionStudy.description}</figcaption>
-            </figure>
-          </details>
-        </section>
-      ) : null}
+      {isWorkshop ? (
+        <>
+          <div className="case-results">
+            <CaseDecision project={project} />
+            {outcome}
+          </div>
+          <GuitarCampaign />
+        </>
+      ) : isStudio ? null : outcome}
       <nav className="next-project" aria-label="Next project">
         <Link href={`/work/${nextProject.slug}/`} className="next-link">
           <span className="next-photo">
