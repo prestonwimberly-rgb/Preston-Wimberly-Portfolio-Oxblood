@@ -83,8 +83,8 @@ test("homepage leads with selected work and gives hiring readers direct paths", 
   assert.match(about, /For Passing, I wrote the score and played electric guitar and pedal steel\./);
   assert.match(about, /href="\/films\/passing\/"[^>]*>Watch Passing/);
   assert.match(about, /I’m a creative director and producer based in Salt Lake City, Utah\./);
-  assert.match(about, /src="\/images\/preston-about\.jpg"/);
-  assert.match(about, /alt="Preston Wimberly smiling outdoors in a black jacket\."/);
+  assert.match(about, /src="\/images\/preston-about-portrait\.webp"/);
+  assert.match(about, /alt="Preston Wimberly smiling in front of pine branches\."/);
   assert.doesNotMatch(about, /preston-stage|in performance|stage lights/);
   assert.doesNotMatch(about, /planning a move|planning to relocate/i);
   assert.match(about, /href="\/downloads\/preston-wimberly-resume\.pdf"/);
