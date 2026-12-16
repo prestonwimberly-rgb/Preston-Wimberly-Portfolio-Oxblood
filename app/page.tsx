@@ -297,10 +297,9 @@ export default function Home() {
         <section className="about-section" id="about" aria-labelledby="about-title">
           <div className="about-image">
             <ResponsiveImage
-              src="/images/preston-about.jpg"
-              alt="Preston Wimberly smiling outdoors in a black jacket."
+              src="/images/preston-about-portrait.webp"
+              alt="Preston Wimberly smiling in front of pine branches."
               sizes="(max-width: 760px) 100vw, 46vw"
-              style={{ objectPosition: "center 28%" }}
             />
           </div>
           <div className="about-copy">
