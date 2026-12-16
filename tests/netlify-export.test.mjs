@@ -21,6 +21,7 @@ const pages = [
 ];
 
 const exportRoot = new URL("../netlify-dist/", import.meta.url);
+const filmUrl = "https://work.prestonwimberly.com/frontier-silence/";
 
 async function exportedFiles(extension, directory = exportRoot) {
   const files = [];
@@ -103,11 +104,34 @@ test("exports every portfolio route as standalone Netlify HTML", async () => {
   }
 });
 
+test("keeps the interactive film separate with on-demand playback and a direct MP4 fallback", async () => {
+  const directory = new URL("frontier-silence/", exportRoot);
+  const html = await readFile(new URL("index.html", directory), "utf8");
+  assert.ok(html.includes(`rel="canonical" href="${filmUrl}"`));
+  assert.ok(html.includes(`property="og:url" content="${filmUrl}"`));
+  assert.ok(html.includes("/social/frontier-silence.jpg"));
+  assert.match(html, /<title>Frontier Silence \| Preston Wimberly<\/title>/);
+  assert.match(html, isIndexable ? /name="robots" content="index, follow"/ : /name="robots" content="noindex, nofollow, noarchive"/);
+  assert.equal(html.match(/<script\b/gi)?.length, 1);
+  assert.doesNotMatch(html, /modulepreload|\/_next\/|\{\{(origin|robots|player)\}\}/);
+  assert.match(html, /<audio id="track" preload="none">/);
+  assert.match(html, /<video id="film" preload="none" playsinline/);
+  assert.ok(html.includes('id="enter" href="/frontier-silence/media/film.mp4"'));
+  const media = [
+    "Air.jpg", "Atlas.png", "Dirt.png", "Valley.jpg", "music.bin", "recording.mp3",
+    "take-0.bin", "take-1.bin", "take-2.bin", "film.mp4", "wide.jpg", "square.jpg",
+    "tall.jpg", "lettering.png", "archivo-latin-400-normal.woff2", "LICENSE",
+  ];
+  for (const file of ["style.css", ...media.map((name) => `media/${name}`)]) {
+    assert.ok((await stat(new URL(file, directory))).size > 0, file);
+  }
+});
+
 test("keeps page metadata in <head> on every exported page", async () => {
   // Static pages ship without runtime JavaScript, so metadata streamed into
   // <body> would never be hoisted for crawlers or link-preview scrapers.
   const htmlFiles = await exportedFiles(".html");
-  assert.equal(htmlFiles.length, pages.length + 1 + 3); // 404 and three Workprint cues
+  assert.equal(htmlFiles.length, pages.length + 2 + 3); // Frontier Silence, 404 and three Workprint cues
   for (const file of htmlFiles) {
     const html = await readFile(file, "utf8");
     const head = html.slice(0, html.search(/<\/head>/i));
@@ -177,7 +201,7 @@ test("exports crawl files for every canonical route", async () => {
       : "User-agent: *\nDisallow: /\n",
   );
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
-  assert.deepEqual(locations.sort(), pages.map(([, , url]) => url).sort());
+  assert.deepEqual(locations.sort(), [...pages.map(([, , url]) => url), filmUrl].sort());
 });
 
 test("every case-study project has a matching exported route and sitemap entry", async () => {

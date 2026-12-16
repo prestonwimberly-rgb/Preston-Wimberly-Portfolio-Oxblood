@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="{{robots}}">
+  <meta name="theme-color" content="#0b1012">
+  <title>Frontier Silence | Preston Wimberly</title>
+  <meta name="description" content="An interactive film by Preston Wimberly. A rider follows a telegraph line across a basin. As the guitar swells, six wires rise into the sky.">
+  <link rel="canonical" href="{{origin}}/frontier-silence/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="Frontier Silence | Preston Wimberly">
+  <meta property="og:description" content="A rider follows a telegraph line across a basin. As the guitar swells, six wires rise into the sky.">
+  <meta property="og:url" content="{{origin}}/frontier-silence/">
+  <meta property="og:image" content="{{origin}}/social/frontier-silence.jpg">
+  <meta property="og:image:alt" content="Frontier Silence. A rider watches luminous strands circle an eclipse.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/frontier-silence/style.css">
+  <script type="module">{{player}}</script>
+</head>
+<body>
+  <main id="stage" aria-label="Frontier Silence">
+    <audio id="track" preload="none"></audio>
+    <video id="film" preload="none" playsinline disablepictureinpicture aria-label="Frontier Silence, instrumental film"></video>
+    <canvas id="view" role="img" aria-label="A cowgirl tracks a telegraph line through a basin under a ringed planet. The wires rise and curl around an eclipse as the guitar swells."></canvas>
+    <section id="opening" aria-label="Film entrance">
+      <picture>
+        <source media="(max-aspect-ratio: 7/10)" srcset="/frontier-silence/media/tall.jpg" width="1200" height="2400">
+        <source media="(max-aspect-ratio: 5/4)" srcset="/frontier-silence/media/square.jpg" width="1800" height="1800">
+        <img src="/frontier-silence/media/wide.jpg" width="2880" height="1800" alt="A rider watches luminous strands circle an eclipse." fetchpriority="high">
+      </picture>
+      <h1><span>Frontier Silence</span></h1>
+      <a id="enter" href="/frontier-silence/media/film.mp4" aria-label="Enter Frontier Silence with sound">
+        <svg viewBox="0 0 16 18" aria-hidden="true"><path fill="currentColor" d="M2 1 15 9 2 17Z"/></svg>
+        <span>Enter</span>
+      </a>
+    </section>
+    <div id="message" role="status"></div>
+    <div id="controls" hidden>
+      <div class="upper">
+        <button id="exit" aria-label="Return to opening" title="Return to opening">
+          <svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg>
+        </button>
+        <span class="mode">Frontier Silence</span>
+        <button id="switch" title="Switch to conventional video">Watch as video</button>
+      </div>
+      <div class="lower">
+        <p id="guide">Drag to explore <i>·</i> <span id="gesture">Scroll to zoom</span></p>
+        <div class="deck">
+          <button id="play" title="Play or pause (Space)" aria-label="Play">
+            <svg viewBox="0 0 24 24" class="fill"><path class="play" d="M5 3 21 12 5 21Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+          </button>
+          <span id="clock">0:00</span>
+          <input id="time" type="range" min="0" max="198.8" value="0" step=".05" aria-label="Playback position">
+          <span id="duration">3:19</span>
+          <button id="reset" title="Reset camera (R)" aria-label="Reset camera">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>
+          </button>
+          <button id="sound" title="Mute or unmute (M)" aria-label="Mute">
+            <svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path class="on" d="M16 8q3.4 4 0 8m3-11q6 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg>
+          </button>
+          <button id="full" title="Full screen (F)" aria-label="Enter full screen">
+            <svg viewBox="0 0 24 24"><path class="expand" d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/><path class="shrink" d="M9 4v5H3m18 0h-6V4M3 15h6v5m6 0v-5h6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -5,6 +5,9 @@ import os
 import re
 import sys
 
+class PreviewServer(ThreadingHTTPServer):
+    request_queue_size = 64
+
 class PreviewHandler(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         target = super().translate_path(path)
@@ -13,12 +16,12 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         return target
 
     def send_head(self):
-        # Native video players use byte ranges to seek to chapter links.
+        # Audio and video players use byte ranges to seek.
         self.remaining = None
         path = Path(self.translate_path(self.path))
-        self.video = path.suffix == '.mp4' and path.is_file()
+        self.media = path.suffix in ('.mp4', '.mp3') and path.is_file()
         span = re.fullmatch(r'bytes=([0-9]*)-([0-9]*)', self.headers.get('Range', ''))
-        if not self.video or not span or not any(span.groups()):
+        if not self.media or not span or not any(span.groups()):
             return super().send_head()
 
         size = path.stat().st_size
@@ -36,7 +39,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         stream.seek(start)
         self.remaining = end - start + 1
         self.send_response(206)
-        self.send_header('Content-Type', 'video/mp4')
+        self.send_header('Content-Type', self.guess_type(str(path)))
         self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
         self.send_header('Content-Length', str(self.remaining))
         self.end_headers()
@@ -56,14 +59,14 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             pass  # A seek can cancel an in-flight request.
 
     def end_headers(self):
-        if getattr(self, 'video', False):
+        if getattr(self, 'media', False):
             self.send_header('Accept-Ranges', 'bytes')
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
 port = int(os.environ['PORT'])
 handler = partial(PreviewHandler, directory=sys.argv[1])
-with ThreadingHTTPServer(('127.0.0.1', port), handler) as server:
+with PreviewServer(('127.0.0.1', port), handler) as server:
     print(f'Preview: http://127.0.0.1:{port}/', flush=True)
     try:
         server.serve_forever()
