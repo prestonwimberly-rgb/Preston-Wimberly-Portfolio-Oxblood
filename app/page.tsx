@@ -286,6 +286,36 @@ export default function Home() {
               </Link>
             </div>
           </article>
+          <article className="film-feature" id="frontier-silence">
+            <div className="film-art" style={{ aspectRatio: "8 / 5" }}>
+              <ResponsiveImage
+                src="/frontier-silence/media/wide.jpg"
+                alt="A rider on horseback watches blue and gold strands circle an eclipse above a desert lake."
+                sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 832px) 90vw, min(53.33vw, 768px)"
+              />
+            </div>
+            <div className="film-copy">
+              <p className="project-kicker">Interactive film <span id="frontier-silence-time" className="project-year">03:19</span></p>
+              <h3 id="frontier-silence-title">Frontier Silence</h3>
+              <p id="frontier-silence-story">
+                A cowgirl follows a telegraph line across the basin. As the guitar
+                swells, six wires come loose and rise into the sky.
+              </p>
+              <p className="film-credit" id="frontier-silence-credit">
+                Film by Preston Wimberly. The recording drives the motion of the wires.
+                The horse and rider are AI-generated.
+              </p>
+              <a
+                id="frontier-silence-action"
+                className="text-link"
+                href="/frontier-silence/"
+                aria-labelledby="frontier-silence-title frontier-silence-action frontier-silence-time"
+                aria-describedby="frontier-silence-story frontier-silence-credit"
+              >
+                Explore the film <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
           <Link className="writing-card" href="/work/preston-session-site/">
             <p>Website · Session musician</p>
             <h3>The right part, played like it matters.</h3>

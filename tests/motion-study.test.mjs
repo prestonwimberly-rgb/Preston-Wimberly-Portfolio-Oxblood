@@ -86,7 +86,6 @@ test("Passing follows Afterlight with a responsive still and an on-demand film",
   const home = await readFile(new URL("../netlify-dist/index.html", import.meta.url), "utf8");
   const independent = home.match(/<section\b[^>]*id="independent"[\s\S]*?<\/section>/)?.[0];
   assert.ok(independent);
-  assert.deepEqual([...independent.matchAll(/class="film-feature" id="([^"]+)"/g)].map(m => m[1]), ["afterlight", "passing"]);
   const film = independent.match(/<article\b[^>]*id="passing"[\s\S]*?<\/article>/)?.[0];
   assert.ok(film);
   assert.match(film, /aria-labelledby="passing-title passing-action passing-time"/);
@@ -104,4 +103,25 @@ test("Passing follows Afterlight with a responsive still and an on-demand film",
   assert.match(film, /href="\/films\/passing\/"/);
   const player = await readFile(new URL("../netlify-dist/films/passing/index.html", import.meta.url), "utf8");
   assert.ok(player.includes('src="/video/passing.mp4?v=' + version + '"'));
+});
+
+test("Frontier Silence follows Passing and links to its standalone player from a still", async () => {
+  const home = await readFile(new URL("../netlify-dist/index.html", import.meta.url), "utf8");
+  const independent = home.match(/<section\b[^>]*id="independent"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(independent);
+  assert.deepEqual(
+    [...independent.matchAll(/class="film-feature" id="([^"]+)"/g)].map(m => m[1]),
+    ["afterlight", "passing", "frontier-silence"],
+  );
+  const film = independent.match(/<article\b[^>]*id="frontier-silence"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(film);
+  assert.match(film, /<h3 id="frontier-silence-title">Frontier Silence<\/h3>/);
+  assert.match(film, /03:19/);
+  assert.match(film, /aria-labelledby="frontier-silence-title frontier-silence-action frontier-silence-time"/);
+  assert.match(film, /aria-describedby="frontier-silence-story frontier-silence-credit"/);
+  assert.match(film, /href="\/frontier-silence\/"/);
+  assert.match(film, /<img\b[^>]*src="\/frontier-silence\/media\/wide\.jpg"[^>]*loading="lazy"/);
+  assert.match(film, /wide-768\.avif 768w/);
+  assert.match(film, /wide-1600\.webp 1600w/);
+  assert.doesNotMatch(home, /\/frontier-silence\/media\/[^"'\s]+\.(?:mp3|mp4|bin)/);
 });

@@ -1,5 +1,27 @@
 # Shared Codex and Claude handoff
 
+## December 16, 2026 · Frontier Silence in Films · Branch checks
+
+Creative Portfolio, `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`.
+Branch `codex/frontier-silence-homepage` started at
+`d40fcccf1d942b01dc04793f1c19660910040c1e`, the published portrait release.
+Preston requested the homepage listing and approved the push and merge.
+
+- [Films](http://127.0.0.1:4172/#independent) now includes
+  [Frontier Silence](http://127.0.0.1:4172/#frontier-silence) after Passing.
+  The full 8:5 opening still links to the existing interactive film. The entry
+  identifies the runtime, film credit and generated horse and rider.
+- The local export matched the previous homepage outside the entry. The
+  standalone film page and portrait matched their previous hashes. No media
+  starts on the homepage. The recording and video wait for Enter.
+- `npm run quality` passed all 31 tests with no audit findings. Chrome at
+  1440, 390 and 320px and phone-sized WebKit at 390px opened the film.
+  Playback passed with the interactive and reduced-motion players. Keyboard
+  focus, touch, image loading and layout passed. No physical device test.
+- No blocker. Next, check the hosted preview, merge, synchronize main,
+  restart the tracked preview and verify the live entry against the merge.
+  The release PR records the final status.
+
 ## December 16, 2026 · Full-resolution About portrait · Branch checks
 
 Creative Portfolio, `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`.
