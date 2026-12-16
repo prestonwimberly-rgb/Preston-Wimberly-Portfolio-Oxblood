@@ -1,5 +1,31 @@
 # Shared Codex and Claude handoff
 
+## December 16, 2026 · Netlify image cache · Branch checks
+
+Creative Portfolio, `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`.
+Preston authorized testing and releasing the cache. Branch
+`codex/cache-portfolio-images` started at the published Films release
+`0a984e577ae8fc686b64da218ccafe705583abab`.
+
+- The Netlify plugin restores and saves `.cache/portfolio-images/`. The
+  optimizer verifies each file against its source, settings and checksum.
+  The export includes only current images and rebuilds HTML on every run.
+- The local Netlify CLI took 46.7 seconds to encode every image and build the
+  site. After moving the local cache aside, the CLI restored all 267 files
+  and built in 2.5 seconds. Both runs matched the original SHA-256 checksums.
+  Replaying the Films change regenerated 12 variants and reused 246 variants
+  and nine cards.
+- `npm run quality` passed 32 tests with no audit findings. Tests cover
+  same-name replacements, card text and crop changes, file damage, missing
+  cache, removal and dimensions. Chromium loaded all nine routes at 1440,
+  390 and 320px without broken images or horizontal overflow.
+- The [first hosted preview](https://app.netlify.com/projects/preston-wimberly-portfolio/deploys/6b22d87387f10b4fd592e526)
+  built all 267 files and saved the cache. Netlify reported a 7m 36s deploy.
+  The preview disallows crawling. This handoff changes no image inputs.
+- No local blocker. Next, confirm reuse on the hosted preview, merge,
+  sync main, restart the local preview and verify production. Record the
+  published commit and timing in [PR #79](https://github.com/prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood/pull/79).
+
 ## December 16, 2026 · Frontier Silence in Films · Branch checks
 
 Creative Portfolio, `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`.
