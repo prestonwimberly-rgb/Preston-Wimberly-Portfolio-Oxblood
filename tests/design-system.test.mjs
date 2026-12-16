@@ -82,6 +82,12 @@ test("the Prairie Airframe system keeps its named design tokens", () => {
   // Keep the color treatment confined to the homepage photograph.
   assert.match(css, /\.hero-image::after\s*\{[^}]*background:\s*linear-gradient/);
   assert.equal(css.match(/linear-gradient/g)?.length, 1);
+  assert.match(css, /\.hero-image img\s*\{[^}]*animation:\s*open-runway 1500ms/);
+});
+
+test("the homepage band photo stays full width without a scroll animation", () => {
+  assert.match(css, /#wild-feathers \.project-image\s*\{[^}]*width:\s*100cqw/);
+  assert.doesNotMatch(css, /#wild-feathers [^{]*\{[^}]*\banimation(?:-timeline)?:/);
 });
 
 test("mobile navigation and contact targets preserve the 44-pixel minimum", () => {

@@ -1,10 +1,9 @@
 import { ResponsiveImage } from "@/components/responsive-image";
-import type { Project } from "@/data/projects";
 
 const printSpread = "/images/wimberly-jack-print-spread.webp";
-const printSizes = "(max-width: 760px) calc(100vw - 32px), min(90vw, clamp(640px, 96svh, 960px))";
+const printSizes = "(max-width: 760px) calc(100vw - 32px), (max-width: 960px) 90vw, min(66vw, 1120px)";
 
-export function GuitarCampaign({ motionStudy }: { motionStudy?: Project["motionStudy"] }) {
+export function GuitarCampaign() {
   return (
     <section className="campaign" aria-labelledby="campaign-title">
       <div className="campaign-print" id="print-concept">
@@ -34,14 +33,14 @@ export function GuitarCampaign({ motionStudy }: { motionStudy?: Project["motionS
           leave alone, and why? Then I’d cut to the Jack, fresh off the bench.
         </p>
         <details>
-          <summary>{motionStudy ? "Read the ad, see the full photograph and watch the five-second study" : "Read the ad and see the full photograph"}</summary>
+          <summary>Read the ad and see the full photograph</summary>
           <div className="campaign-poster">
             <header className="campaign-print-heading">
               <p className="campaign-brand">Wimberly Custom Guitars</p>
               <h3>The first mark<br />is yours.</h3>
             </header>
             <div className="campaign-print-image">
-              <ResponsiveImage src="/images/wimberly-jack-antique-bronze-knobs.jpeg" alt="The Jack’s walnut body, leather pickguard with a tooled floral pattern, and two antique bronze knobs." sizes={printSizes} objectFit="contain" />
+              <ResponsiveImage src="/images/wimberly-jack-antique-bronze-knobs.jpeg" alt="The Jack’s walnut body, leather pickguard with a tooled floral pattern, and two antique bronze knobs." sizes="min(100vw, 960px)" objectFit="contain" />
             </div>
             <div className="campaign-print-copy">
               <p className="campaign-print-premise">We choose the walnut.<br />Work the leather.<br />Shape the instrument.</p>
@@ -51,18 +50,6 @@ export function GuitarCampaign({ motionStudy }: { motionStudy?: Project["motionS
               </div>
             </div>
           </div>
-          {motionStudy ? (
-            <section className="campaign-motion" aria-labelledby="campaign-motion-title">
-              <header><p className="section-number">Material study · Higgsfield</p><h3 id="campaign-motion-title">The Jack, in motion.</h3></header>
-              <figure>
-                <video controls muted playsInline preload="none" poster={motionStudy.poster} aria-describedby="motion-study-caption">
-                  <source src={motionStudy.src} type="video/mp4" />
-                  <a href={motionStudy.src}>Download the motion study</a>
-                </video>
-                <figcaption id="motion-study-caption">{motionStudy.description}</figcaption>
-              </figure>
-            </section>
-          ) : null}
         </details>
       </div>
       <details className="campaign-treatments">

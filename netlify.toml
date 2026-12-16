@@ -13,7 +13,7 @@
   [headers.values]
     # Netlify injects the monitoring script on the canonical production domain.
     # Only Frontier Silence includes the hashed player. The export verifies its bytes.
-    Content-Security-Policy = "default-src 'self'; base-uri 'self'; connect-src 'self' https://ingesteer.services-prod.nsvcs.net/rum_collection; font-src 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; object-src 'none'; script-src https://work.prestonwimberly.com/.netlify/scripts/rum 'sha256-pYUkHDfsN6BLzQnkEOdxdWJmAckGmaob9SQuPeys248='; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; connect-src 'self' https://ingesteer.services-prod.nsvcs.net/rum_collection; font-src 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; object-src 'none'; script-src https://work.prestonwimberly.com/.netlify/scripts/rum 'sha256-5XvB6yYgkmRGDUKNfeuD2j0e2hbZlzH19583ywhnT2c='; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Content-Type-Options = "nosniff"

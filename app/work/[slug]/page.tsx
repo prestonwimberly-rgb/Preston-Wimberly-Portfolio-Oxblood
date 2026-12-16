@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { StructuredData } from "@/components/structured-data";
 import { getProject, projects } from "@/data/projects";
 import { getNextProjectLink } from "@/data/project-order.mjs";
-import { siteConfig } from "@/lib/site";
+import { mailtoHref, siteConfig } from "@/lib/site";
 import { projectStructuredData } from "@/lib/structured-data";
 
 type WorkPageProps = { params: Promise<{ slug: string }> };
@@ -62,6 +62,13 @@ export default async function WorkPage({ params }: WorkPageProps) {
     <StructuredData data={projectStructuredData(project)} />
     <SiteHeader skipHref="#case-content" />
     <ProjectCase project={project} nextProject={nextProject} />
-    <footer className="site-footer"><p>© 2026 Preston Wimberly</p><Link href="/#work">All selected work</Link><Link href="/#contact">Contact</Link></footer>
+    <footer className="site-footer case-footer">
+      <p>© 2026 Preston Wimberly</p>
+      <nav aria-label="Portfolio">
+        <Link href="/#work">All selected work</Link>
+        <a href="/downloads/preston-wimberly-resume.pdf">Résumé <span aria-hidden="true">↓</span></a>
+      </nav>
+      <a href={mailtoHref()}>{siteConfig.email}</a>
+    </footer>
   </>;
 }

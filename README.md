@@ -203,7 +203,8 @@ Vinext routes. Its canonical address is
 The [Films section](http://127.0.0.1:4172/#independent) links to the standalone
 page after Passing. The [homepage entry](http://127.0.0.1:4172/#frontier-silence)
 uses responsive versions of the wide opening still. The player and recording
-stay on the film page.
+stay on the film page. The portfolio link below Enter returns to the
+homepage feature without starting playback.
 
 `frontier-silence/` contains the document, controls, camera and WebGL 2
 renderer. The styles, artwork, three takes, timing data, recording and MP4
@@ -231,7 +232,11 @@ The 32-second film lives at
 `public/video/workprint.mp4`. The soundtrack is an edit of Preston’s
 [studio demo](https://prestonwimberly.com/#audio-sample) with Collings D2H
 acoustic, Telecaster and pedal steel. The four stills use the responsive image pipeline.
-Keep both films on demand. Check each cue and the neighboring case link.
+Keep both films on demand. On the homepage, each project name opens the
+case study. Its separate chapter link starts Workprint at the matching cue.
+Afterlight stays on the musician site. The guitar case retains the Jack
+print reveal and full photograph. The static export omits the retired
+homepage artwork and five-second guitar study.
 [Local production notes and editable sources](/Users/prestonsmacbookair/Documents/Codex/2026-12-13/workprint/README.md).
 
 ## Windows and shared handoff

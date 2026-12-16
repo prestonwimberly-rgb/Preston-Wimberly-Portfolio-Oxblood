@@ -105,6 +105,7 @@ async function render(route, expectedStatus = 200) {
 // Keep the historical originals in public/ without publishing them. Other
 // files can be direct downloads even when no portfolio page links to them.
 const archivedMedia = new Set([
+  "images/afterlight.webp",
   "images/preston-about.jpg",
   "images/preston-about-portrait.webp",
   "images/preston-session-mobile.jpg",
@@ -120,6 +121,7 @@ const archivedMedia = new Set([
   "images/wimberly-site.jpg",
   "images/wimberly-workshop-hero.avif",
   "video/wimberly-material-study.mp4",
+  "video/wimberly-material-study-refined.mp4",
 ].map((file) => path.join(clientDirectory, file)));
 
 await rm(outputDirectory, { recursive: true, force: true });

@@ -8,8 +8,8 @@ import { mailtoHref, siteConfig } from "@/lib/site";
 import { homeStructuredData } from "@/lib/structured-data";
 
 const projectLinks: Record<string, { anchor: string; label: string } | undefined> = {
-  "texas-aviation-partners": { anchor: "film-direction", label: "Film direction" },
-  "wimberly-guitars": { anchor: "print-concept", label: "Print concept" },
+  "texas-aviation-partners": { anchor: "film-direction", label: "Compare the 170-acre titles" },
+  "wimberly-guitars": { anchor: "print-concept", label: "View print concept" },
 };
 
 const inquiryHref = mailtoHref("Creative direction conversation");
@@ -70,7 +70,7 @@ export default function Home() {
               <ResponsiveImage
                 src="/images/workprint.webp"
                 alt="A loupe rests above a strip of film on a light table. The frames show a tractor on the runway, the Jack and The Wild Feathers."
-                sizes="(max-width: 760px) calc(100vw - 32px), min(90vw, 1500px)"
+                sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1040px) 90vw, min(63vw, 1050px)"
               />
               <span className="reel-title" id="reel-title">Workprint</span>{" "}
               <span className="reel-action">
@@ -88,15 +88,15 @@ export default function Home() {
                 const offset = `00:${String(at).padStart(2, "0")}`;
                 return (
                   <div className="reel-chapter" key={slug}>
-                    <Link className="reel-play" href={path} aria-label={`Watch ${offset} ${project.chapter}`}>
-                      <span className="reel-frame">
-                        <ResponsiveImage src={frame} alt="" sizes="(max-width: 760px) 30vw, min(90vw, 1500px)" />
-                      </span>
-                      <span className="reel-offset">{offset}</span>{" "}
-                      <span>{project.chapter}</span>
-                    </Link>
                     <Link className="reel-case" href={`/work/${slug}/`} aria-label={`Case study for ${project.title}`}>
-                      Case study <span aria-hidden="true">→</span>
+                      {project.title} <span aria-hidden="true">→</span>
+                    </Link>
+                    <Link className="reel-play" href={path} aria-label={`${project.chapter} ${offset}, watch chapter`}>
+                      <span className="reel-frame">
+                        <ResponsiveImage src={frame} alt="" sizes="(max-width: 1040px) 1px, min(63vw, 1050px)" />
+                      </span>
+                      <span>{project.chapter}</span>
+                      <span className="reel-offset">{offset}</span>
                     </Link>
                   </div>
                 );
@@ -152,7 +152,7 @@ export default function Home() {
                 </figure>
                 <div className="project-copy">
                   <p className="project-premise">
-                    {project.homepagePremise ?? project.cardSummary}
+                    {project.homepagePremise ?? project.decisionTitle}
                   </p>
                   <p className="project-meta">
                     <span>{project.caseRole ?? project.role}</span><span className="project-year">{project.year}</span>
@@ -166,13 +166,8 @@ export default function Home() {
                     </Link>
                     {projectLink ? (
                       <Link className="text-link" href={`/work/${project.slug}/#${projectLink.anchor}`}>
-                        {projectLink.label} <span aria-hidden="true">↗</span>
+                        {projectLink.label} <span aria-hidden="true">→</span>
                       </Link>
-                    ) : null}
-                    {project.slug === "texas-aviation-partners" ? (
-                      <a className="text-link" href="https://texasaviationpartners.com/capabilities/" target="_blank" rel="noreferrer">
-                        Service pages <span aria-hidden="true">↗</span>
-                      </a>
                     ) : null}
                     {project.slug === "wild-feathers" ? (
                       <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">
@@ -227,38 +222,6 @@ export default function Home() {
 
         <section className="section independent-section" id="independent" aria-labelledby="independent-title">
           <h2 id="independent-title"><span className="section-number">03 / </span>Independent work</h2>
-          <article className="film-feature" id="afterlight">
-            <div className="film-art">
-              <ResponsiveImage
-                src="/images/afterlight.webp"
-                alt="Copper and blue strands of light cross above a mountain lake and reflect in the water."
-                sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 832px) 90vw, min(53.33vw, 768px)"
-              />
-            </div>
-            <div className="film-copy">
-              <p className="project-kicker">Film &amp; playable steel <span id="afterlight-time" className="project-year">00:48</span></p>
-              <h3 id="afterlight-title">Afterlight</h3>
-              <p id="afterlight-story">
-                The low part moves the copper strands. The high part moves the
-                blue ones. A single G from the last chord gave the playable
-                ten-string E9 pedal steel its voice.
-              </p>
-              <p className="film-credit" id="afterlight-credit">
-                Both pedal steel parts by Preston Wimberly. The two recordings drive the 3D animation.
-              </p>
-              <a
-                id="afterlight-action"
-                className="text-link"
-                href="https://prestonwimberly.com/afterlight"
-                target="_blank"
-                rel="noreferrer"
-                aria-labelledby="afterlight-title afterlight-action afterlight-time"
-                aria-describedby="afterlight-story afterlight-credit"
-              >
-                Watch the film &amp; play along <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
           <article className="film-feature" id="passing">
             <div className="film-art" style={{ aspectRatio: "20 / 9" }}>
               <ResponsiveImage
