@@ -187,7 +187,10 @@ Open [Frontier Silence](http://127.0.0.1:4172/frontier-silence/) in the
 tracked preview. The Netlify export builds this page separately from the
 Vinext routes. Its canonical address is
 [work.prestonwimberly.com/frontier-silence/](https://work.prestonwimberly.com/frontier-silence/).
-The homepage stays unchanged.
+The [Films section](http://127.0.0.1:4172/#independent) links to the standalone
+page after Passing. The [homepage entry](http://127.0.0.1:4172/#frontier-silence)
+uses responsive versions of the wide opening still. The player and recording
+stay on the film page.
 
 `frontier-silence/` contains the document, controls, camera and WebGL 2
 renderer. The styles, artwork, three takes, timing data, recording and MP4

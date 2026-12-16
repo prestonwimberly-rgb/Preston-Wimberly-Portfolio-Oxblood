@@ -64,6 +64,9 @@ turning the portfolio into an aviation theme.
   headlights frame at its full 20:9 ratio. Credit Preston for writing and
   playing the score. The whole feature opens the one-minute film on its own
   page. Only the still loads before a visitor chooses it.
+- Place Frontier Silence after Passing, before the session website. Show the
+  full [8:5 opening still](../public/frontier-silence/media/wide.jpg) and link
+  the whole feature to the interactive film. Keep playback on the film page.
 - Give each case the project name as its main heading. Identify Preston’s
   role and link to the live work. Show the first artifact before the longer
   brief. Keep captions with the evidence and distinguish the campaign
