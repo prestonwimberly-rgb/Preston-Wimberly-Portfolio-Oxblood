@@ -105,6 +105,7 @@ async function render(route, expectedStatus = 200) {
 // Keep the historical originals in public/ without publishing them. Other
 // files can be direct downloads even when no portfolio page links to them.
 const archivedMedia = new Set([
+  "images/preston-about.jpg",
   "images/preston-session-mobile.jpg",
   "images/preston-session-site.jpg",
   "images/tap-projects-live.png",

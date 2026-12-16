@@ -1,5 +1,16 @@
 # Shared Codex and Claude handoff
 
+## December 16, 2026 · About portrait · Release authorized
+
+Creative Portfolio, `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`. Branch `codex/update-about-photo-20261216`
+started at `c86e248cb4ccc234125cbf81aa334fd6f2f56cdd` on main. Preston selected the square
+portrait for the About section on the live portfolio.
+
+- The 704 × 704 WebP has a new URL and uses the existing responsive image pipeline.
+  The previous portrait remains in source and is excluded from the Netlify export.
+- The selected asset's dimensions and format were checked. See the release pull
+  request for the build checks and public deployment verification.
+
 ## December 16, 2026 · Frontier Silence · Release authorized
 
 Creative Portfolio, `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`.
