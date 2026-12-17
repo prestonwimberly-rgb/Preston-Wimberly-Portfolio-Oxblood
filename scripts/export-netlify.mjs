@@ -112,6 +112,7 @@ const archivedMedia = new Set([
   "images/preston-session-site.jpg",
   "images/tap-projects-live.png",
   "images/tap-san-marcos-live.png",
+  "images/tap-san-marcos-model.webp",
   "images/tap-site-after.jpg",
   "images/wild-feathers-mobile.jpg",
   "images/wild-feathers-site.jpg",

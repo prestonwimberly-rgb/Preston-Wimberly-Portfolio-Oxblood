@@ -212,17 +212,34 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
 
       {airportModel ? (
         <section className="airport-model" id="airport-model" aria-labelledby="airport-model-title">
-          <div>
-            <h2 id="airport-model-title">{airportModel.title}</h2>
-            <p>{airportModel.description}</p>
-            <a className="text-link" href={airportModel.link.href} target="_blank" rel="noreferrer">
-              {airportModel.link.label} <span aria-hidden="true">↗</span>
-            </a>
+          <h2 id="airport-model-title">{airportModel.title}</h2>
+          <div className="model-views">
+            <fieldset className="model-switch" aria-label="Choose a view of the airport model">
+              {airportModel.views.map((view, index) => (
+                <label key={view.src}>
+                  <input type="radio" name="airport-view" value={view.label} defaultChecked={index === 0} />
+                  <span>{view.label}</span>
+                </label>
+              ))}
+            </fieldset>
+            {airportModel.views.map(view => (
+              <figure key={view.src} className="artifact">
+                <ArtifactImage artifact={view} destination={view.destination} sizes="(max-width: 1024px) 100vw, 62vw" />
+                <CaptureCaption artifact={view} />
+              </figure>
+            ))}
+            <small>{airportModel.credit}</small>
           </div>
-          <figure className="artifact">
-            <ArtifactImage artifact={airportModel.artifact} destination={airportModel.link} sizes="(max-width: 1024px) 100vw, 62vw" />
-            <CaptureCaption artifact={airportModel.artifact} />
-          </figure>
+          <div className="model-story">
+            {airportModel.description.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            <div className="model-links">
+              {airportModel.links.map(link => (
+                <a key={link.href} className="text-link" href={link.href} target="_blank" rel="noreferrer">
+                  {link.label} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
         </section>
       ) : null}
 

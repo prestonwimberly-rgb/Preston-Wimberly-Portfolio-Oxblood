@@ -18,7 +18,10 @@ export type Project = {
   liveUrl?: string; liveLabel?: string;
   decisionTitle: string; decision: string[]; artifactTitle: string; artifactIntro?: string;
   recording?: ProjectLink;
-  airportModel?: { title: string; description: string; link: ProjectLink; artifact: ProjectArtifact };
+  airportModel?: {
+    title: string; description: string[]; links: ProjectLink[]; credit: string;
+    views: (ProjectArtifact & { label: string; destination: ProjectLink })[];
+  };
   outcomeTitle: string; outcome: string[]; artifacts: ProjectArtifact[];
   leadArtifacts?: ProjectArtifact[];
   mobileLeadArtifact?: string;
@@ -27,6 +30,9 @@ export type Project = {
   theme: "archive" | "field" | "workshop" | "studio";
   verificationNotes?: string[];
 };
+
+const exploreAirfield = { href: "https://texasaviationpartners.com/experience/#khyi-3d", label: "Explore the airfield" };
+const airportTour = { href: "https://texasaviationpartners.com/experience/#khyi-tour", label: "Take the six-stop tour" };
 
 const projectRecords: Project[] = [
   {
@@ -37,7 +43,7 @@ const projectRecords: Project[] = [
     "metaTitle": "Texas Aviation Partners Creative Direction",
     "kicker": "Creative direction · Brand strategy · Editorial",
     "headline": "What if the city already runs its airport?",
-    "cardSummary": "Positioning, original photography, writing, and the live website for Texas Aviation Partners.",
+    "cardSummary": "I led the Texas Aviation Partners website redesign and built an interactive 3D model of San Marcos Regional Airport.",
     "summary": "A city with its own airport manager might need advice on a single project. TAP offered that service, but it was hard to find on the old homepage.",
     "image": "/images/tap-hay-windsock.jpg",
     "imageAlt": "A round hay bale in a grassy field with an orange windsock behind it.",
@@ -51,7 +57,7 @@ const projectRecords: Project[] = [
     "homepageImageCredit": "Website capture · December 14, 2026",
     "homepageImageFit": "cover",
     "homepageImageAspect": "8 / 5",
-    "homepageProof": "A city with its own airport manager could still call us for advice. I put that service in the headline, wrote the service pages and photographed the airfields.",
+    "homepageProof": "A city with its own airport manager could still call us for advice. I put that service in the headline and built a 3D model of San Marcos Regional Airport, which we manage.",
     "role": "Creative Director / Brand Strategy",
     "caseRole": "Led the website redesign and launch",
     "scope": "Brand strategy, writing, photography direction and 3D modeling",
@@ -110,19 +116,45 @@ const projectRecords: Project[] = [
     ],
     "airportModel": {
       "title": "San Marcos in 3D",
-      "description": "I built this interactive model for TAP’s homepage using 63 building footprints from the City of San Marcos and five more traced from aerial photos. Visitors can select a hangar to see its building record.",
-      "link": {
-        "href": "https://texasaviationpartners.com/experience/#khyi-3d",
-        "label": "Explore the airfield"
-      },
-      "artifact": {
-        "src": "/images/tap-san-marcos-model.webp",
-        "alt": "A 3D view across parked aircraft toward the control tower, flight school and hangars at San Marcos.",
-        "caption": "The central apron at San Marcos Regional Airport. Illustrative 3D model by Preston Wimberly, December 2026.",
-        "credit": "Aerial imagery by TxGIO, 2021 · Terrain data by USGS, 2017",
-        "format": "landscape",
-        "aspect": "16 / 9"
-      }
+      "description": [
+        "I modeled San Marcos Regional Airport in Blender using 63 building footprints from the city and five more traced from aerial photos.",
+        "You can move from an aerial view to the flight line and select a hangar to see its building record. I built the viewer in Three.js and WebGL with coding help from Codex.",
+        "I chose daylight for exploring and warmer light for the six-stop tour I designed. Higgsfield generated both skies and the textures for concrete and painted metal."
+      ],
+      "links": [exploreAirfield, airportTour],
+      "credit": "Illustrative 3D model by Preston Wimberly, December 2026. Aerial imagery by TxGIO, 2021 · Terrain data by USGS, 2017.",
+      "views": [
+        {
+          "label": "Tower",
+          "src": "/images/tap-san-marcos-tower.webp",
+          "alt": "The San Marcos control tower seen from ground level in warm light, with clouds reflected in the cab windows.",
+          "caption": "The first stop on the tour. Move around the control tower to see the clouds reflected in the glass.",
+          "destination": airportTour,
+          "format": "landscape",
+          "aspect": "16 / 9"
+        },
+        {
+          "label": "Apron",
+          "src": "/images/tap-san-marcos-apron.webp",
+          "alt": "Parked aircraft line the central apron below the control tower, flight school and hangars.",
+          "caption": "Free exploration starts above the central apron in daylight.",
+          "destination": exploreAirfield,
+          "format": "landscape",
+          "aspect": "16 / 9"
+        },
+        {
+          "label": "Hangar",
+          "src": "/images/tap-san-marcos-caf.webp",
+          "alt": "A twin-engine aircraft outside the open doors of the Commemorative Air Force hangar.",
+          "caption": "The Commemorative Air Force hangar in daylight. The aircraft and hangar interior are illustrative.",
+          "destination": {
+            "href": "https://texasaviationpartners.com/experience/#khyi-50",
+            "label": "Open the Commemorative Air Force hangar in 3D"
+          },
+          "format": "landscape",
+          "aspect": "16 / 9"
+        }
+      ]
     },
     "artifacts": [
       {

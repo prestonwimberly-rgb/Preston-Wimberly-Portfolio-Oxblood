@@ -39,6 +39,18 @@ steps remain separate approvals.
 
 ### Texas Aviation Partners
 
+- December 17, 2026. Preston requested updated views and process credits.
+  The [tower](../public/images/tap-san-marcos-tower.webp),
+  [apron](../public/images/tap-san-marcos-apron.webp) and
+  [CAF hangar](../public/images/tap-san-marcos-caf.webp) are renders from
+  TAP’s [published model](https://texasaviationpartners.com/experience/#khyi-3d),
+  version `v-41425b786994`, with the controls hidden. The [tour](https://texasaviationpartners.com/experience/#khyi-tour)
+  uses Late light. The other two views use Daylight. The model’s Sources
+  & limits panel documents the building and terrain data. TAP’s release
+  records document Blender, Three.js, WebGL and the text-generated
+  Higgsfield materials. Credit Codex for coding assistance. Keep the
+  earlier approved still in source. Preston approved the three new views
+  and process credits for release on December 17.
 - December 17, 2026. Preston identified the San Marcos 3D model as his work
   and requested a portfolio feature. The [central apron still](../public/images/tap-san-marcos-model.webp)
   matches the [TAP homepage](https://texasaviationpartners.com/#san-marcos-title).
