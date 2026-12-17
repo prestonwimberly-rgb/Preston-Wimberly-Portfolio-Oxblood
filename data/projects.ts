@@ -1,6 +1,7 @@
 import { projectSlugs } from "@/data/project-order.mjs";
 
-export type ProjectArtifact = { src: string; alt: string; caption: string; credit?: string; source?: { href: string; label: string }; format: "landscape" | "portrait"; aspect?: string; crop?: { left: number; top: number; width: number; height: number; rows?: number } };
+type ProjectLink = { href: string; label: string };
+export type ProjectArtifact = { src: string; alt: string; caption: string; credit?: string; source?: ProjectLink; format: "landscape" | "portrait"; aspect?: string; crop?: { left: number; top: number; width: number; height: number; rows?: number } };
 export type Project = {
   slug: string; chapterNumber: string; chapter: string; title: string; navTitle?: string;
   metaTitle: string; kicker: string; headline: string; homepagePremise?: string;
@@ -16,7 +17,8 @@ export type Project = {
   collaborationExample?: { request: string; response: string; href: string; label: string };
   liveUrl?: string; liveLabel?: string;
   decisionTitle: string; decision: string[]; artifactTitle: string; artifactIntro?: string;
-  recording?: { href: string; label: string };
+  recording?: ProjectLink;
+  airportModel?: { title: string; description: string; link: ProjectLink; artifact: ProjectArtifact };
   outcomeTitle: string; outcome: string[]; artifacts: ProjectArtifact[];
   leadArtifacts?: ProjectArtifact[];
   mobileLeadArtifact?: string;
@@ -45,14 +47,14 @@ const projectRecords: Project[] = [
     "imagePosition": "center 46%",
     "homepageImage": "/images/tap-site-2026-12.jpg",
     "homepageImageAlt": "The San Marcos control tower beside the TAP headline “Airport management, development, and advice.”",
-    "homepageImageCaption": "All three services now appear in the headline.",
-    "homepageImageCredit": "Live website capture · December 2026",
+    "homepageImageCaption": "The headline named all three services.",
+    "homepageImageCredit": "Website capture · December 14, 2026",
     "homepageImageFit": "cover",
     "homepageImageAspect": "8 / 5",
     "homepageProof": "A city with its own airport manager could still call us for advice. I put that service in the headline, wrote the service pages and photographed the airfields.",
     "role": "Creative Director / Brand Strategy",
     "caseRole": "Led the website redesign and launch",
-    "scope": "Brand strategy, writing and photography direction",
+    "scope": "Brand strategy, writing, photography direction and 3D modeling",
     "year": "2026",
     "place": "San Marcos, Texas",
     "engagementType": "Website redesign",
@@ -102,10 +104,26 @@ const projectRecords: Project[] = [
         "src": "/images/tap-site-2026-12.jpg",
         "alt": "TAP’s three services and a link to the operating record beside the control tower at San Marcos Regional Airport.",
         "caption": "“Airport management, development, and advice.”",
-        "credit": "Live website capture · December 2026",
+        "credit": "Website capture · December 14, 2026",
         "format": "landscape"
       }
     ],
+    "airportModel": {
+      "title": "San Marcos in 3D",
+      "description": "I built this interactive model for TAP’s homepage using 63 building footprints from the City of San Marcos and five more traced from aerial photos. Visitors can select a hangar to see its building record.",
+      "link": {
+        "href": "https://texasaviationpartners.com/experience/#khyi-3d",
+        "label": "Explore the airfield"
+      },
+      "artifact": {
+        "src": "/images/tap-san-marcos-model.webp",
+        "alt": "A 3D view across parked aircraft toward the control tower, flight school and hangars at San Marcos.",
+        "caption": "The central apron at San Marcos Regional Airport. Illustrative 3D model by Preston Wimberly, December 2026.",
+        "credit": "Aerial imagery by TxGIO, 2021 · Terrain data by USGS, 2017",
+        "format": "landscape",
+        "aspect": "16 / 9"
+      }
+    },
     "artifacts": [
       {
         "src": "/images/tap-surveyor.jpg",

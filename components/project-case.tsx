@@ -4,17 +4,17 @@ import { GuitarCampaign } from "@/components/guitar-campaign";
 import imageManifest from "@/config/images.json";
 import type { Project, ProjectArtifact } from "@/data/projects";
 
-function ArtifactImage({ artifact, priority = false, sizes, recording }: {
-  artifact: ProjectArtifact; priority?: boolean; sizes?: string; recording?: Project["recording"];
+function ArtifactImage({ artifact, priority = false, sizes, destination }: {
+  artifact: ProjectArtifact; priority?: boolean; sizes?: string; destination?: ProjectArtifact["source"];
 }) {
   const source = imageManifest[artifact.src as keyof typeof imageManifest];
   const crop = artifact.crop;
   const rows = crop?.rows ?? 1;
   const scale = crop ? source.width / crop.width : 1;
   return (
-    <a className="artifact-image" href={recording?.href ?? artifact.src}
-      target={recording ? "_blank" : undefined} rel={recording ? "noreferrer" : undefined}
-      aria-label={recording ? `${recording.label}. ${artifact.alt}` : `Open full-size image: ${artifact.alt}`}
+    <a className="artifact-image" href={destination?.href ?? artifact.src}
+      target={destination ? "_blank" : undefined} rel={destination ? "noreferrer" : undefined}
+      aria-label={destination ? `${destination.label}. ${artifact.alt}` : `Open full-size image: ${artifact.alt}`}
       style={{ aspectRatio: crop ? `${crop.width} / ${crop.height * rows}` : artifact.aspect ?? (artifact.format === "portrait" ? "390 / 844" : "8 / 5") }}>
       {Array.from({ length: rows }, (_, row) => (
         <span className="artifact-slice" key={row}>
@@ -73,7 +73,7 @@ function CaseArtifacts({ project, leading = false }: { project: Project; leading
           const variant = artifact === desktop ? " case-wide-only" : phone ? " case-phone-evidence" : "";
           return (
             <figure className={`artifact artifact-${artifact.format}${variant}`} key={artifact.src}>
-              <ArtifactImage artifact={artifact} recording={project.recording} priority={leading && artifact !== desktop} sizes={phone ? phoneCaptureSizes : leading && project.theme === "field" ? "(max-width: 760px) 100vw, 30vw" : undefined} />
+              <ArtifactImage artifact={artifact} destination={project.recording} priority={leading && artifact !== desktop} sizes={phone ? phoneCaptureSizes : leading && project.theme === "field" ? "(max-width: 760px) 100vw, 30vw" : undefined} />
               <CaptureCaption artifact={artifact} />
             </figure>
           );
@@ -117,6 +117,7 @@ function CaseDecision({ project }: { project: Project }) {
 }
 
 export function ProjectCase({ project, nextProject }: { project: Project; nextProject: Project }) {
+  const { airportModel } = project;
   const hasLeadArtifacts = Boolean(project.leadArtifacts?.length);
   const isWorkshop = project.theme === "workshop";
   const isStudio = project.theme === "studio";
@@ -166,6 +167,11 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
               {project.liveLabel} <span aria-hidden="true">↗</span>
             </a>
           ) : null}
+          {airportModel ? (
+            <a className="text-link case-concept-link" href="#airport-model">
+              {airportModel.title} <span aria-hidden="true">↓</span>
+            </a>
+          ) : null}
           {project.filmComparison ? (
             <a className="text-link case-concept-link" href="#film-direction">
               Compare the 170-acre titles <span aria-hidden="true">↓</span>
@@ -202,6 +208,22 @@ export function ProjectCase({ project, nextProject }: { project: Project; nextPr
           {brief}
           <CaseDecision project={project} />
         </div>
+      ) : null}
+
+      {airportModel ? (
+        <section className="airport-model" id="airport-model" aria-labelledby="airport-model-title">
+          <div>
+            <h2 id="airport-model-title">{airportModel.title}</h2>
+            <p>{airportModel.description}</p>
+            <a className="text-link" href={airportModel.link.href} target="_blank" rel="noreferrer">
+              {airportModel.link.label} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <figure className="artifact">
+            <ArtifactImage artifact={airportModel.artifact} destination={airportModel.link} sizes="(max-width: 1024px) 100vw, 62vw" />
+            <CaptureCaption artifact={airportModel.artifact} />
+          </figure>
+        </section>
       ) : null}
 
       {project.filmComparison ? (
