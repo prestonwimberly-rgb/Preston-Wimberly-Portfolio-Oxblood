@@ -1,5 +1,37 @@
 # Shared Codex and Claude handoff
 
+## December 17, 2026 · San Marcos lighting and process · Release preparation
+
+- The [portfolio preview](http://127.0.0.1:4172/work/texas-aviation-partners/#airport-model)
+  is on `codex/portfolio-khyi-lighting` in
+  `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood`. The starting
+  checkout, GitHub main and Netlify production for `work.prestonwimberly.com`
+  matched `0d1a32e` (PR #81). Preserved existing AGENTS, Impeccable and
+  local skills work and the older Fontshare worktree. No overrides.
+- Preston requested updated views and production credits. Captured the tower
+  in Late light and the apron and CAF hangar in Daylight from the public
+  model build `v-41425b786994` (TAP `8308170`). The three radio controls
+  work without scripts. Each still opens its corresponding TAP view.
+  The original still remains in source only. No changes to the TAP site.
+- Changed `data/projects.ts`, `components/project-case.tsx`,
+  `app/case-studies.css`, `config/images.json`, `scripts/export-netlify.mjs`,
+  `tests/rendered-html.test.mjs`, `docs/launch-checklist.md` and this handoff.
+  Added `public/images/tap-san-marcos-{tower,apron,caf}.webp`.
+- Locked setup and `npm run quality` passed with 34 tests and no audit
+  findings. All 20 active TypeScript files passed with ignored output copies
+  excluded. Chrome checked the nine routes, three cues and 404 at 1440,
+  390 and 320 px, 58 distinct local links and both redirect targets.
+  Checked all three live destinations, keyboard and emulated touch,
+  reduced motion, print, focus and image loading, also at 820 and 1025 px.
+  The model section had no axe violations in two samples. Screenshots and
+  logs are in `outputs/san-marcos-lighting/`. No physical phone or screen
+  reader test. Hosting rules were reviewed in configuration only.
+- Local scores out of five are authenticity 5, hierarchy 4, material
+  character 4, evidence 5, restraint 5, usability 4, performance 4 and
+  accessibility 4. Preston approved the portfolio update for release to
+  main on December 17. See the release PR for merge, local sync and
+  production verification.
+
 ## December 17, 2026 · San Marcos in 3D · Release preparation
 
 - `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood` for

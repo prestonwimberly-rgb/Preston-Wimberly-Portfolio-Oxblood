@@ -199,14 +199,30 @@ function checkRecordingLinks(html, track, desktop, mobile) {
   assert.match(lead, /class="case-capture-links"[\s\S]*?Enlarge desktop image[\s\S]*?Enlarge phone image/);
 }
 
-test("the San Marcos model links the portfolio still to TAP’s interactive airfield", async () => {
+test("the San Marcos case credits the model work and links each view to its TAP destination", async () => {
   const tap = await (await render("/work/texas-aviation-partners")).text();
   assert.match(tap, /href="#airport-model"/);
   const model = tap.match(/<section\b[^>]*id="airport-model"[^>]*>[\s\S]*?<\/section>/)[0];
-  assert.match(model, /3D model by Preston Wimberly/);
-  assert.match(model, /href="https:\/\/texasaviationpartners\.com\/experience\/#khyi-3d"[^>]*>[\s\S]*?Explore the airfield/);
-  assert.match(model, /<figure\b[^>]*>\s*<a\b[^>]*href="https:\/\/texasaviationpartners\.com\/experience\/#khyi-3d"/);
-  assert.match(model, /src="\/images\/tap-san-marcos-model\.webp"/);
+  assert.match(model, /Illustrative 3D model by Preston Wimberly/);
+  for (const term of ["Blender", "Three.js", "WebGL", "Codex", "Higgsfield", "TxGIO", "USGS"]) {
+    assert.ok(model.includes(term), term);
+  }
+  const viewer = "https://texasaviationpartners.com/experience/#khyi-";
+  assert.ok(model.includes('href="' + viewer + '3d" target="_blank" rel="noreferrer">Explore the airfield'));
+  assert.ok(model.includes('href="' + viewer + 'tour" target="_blank" rel="noreferrer">Take the six-stop tour'));
+  assert.match(model, /<fieldset\b[^>]*aria-label="Choose a view of the airport model"/);
+  const choices = [...model.matchAll(/<input\b[^>]*>/g)].map(([input]) => {
+    assert.match(input, /type="radio"/);
+    assert.match(input, /name="airport-view"/);
+    return [input.match(/value="([^"]+)"/)[1], /\bchecked\b/.test(input)];
+  });
+  assert.deepEqual(choices, [["Tower", true], ["Apron", false], ["Hangar", false]]);
+  const figures = [...model.matchAll(/<figure\b[^>]*>\s*<a\b[^>]*href="([^"]+)"[\s\S]*?<img\b[^>]*\bsrc="([^"]+)"/g)];
+  assert.deepEqual(figures.map(([, href, src]) => [href, src]), [
+    [viewer + "tour", "/images/tap-san-marcos-tower.webp"],
+    [viewer + "3d", "/images/tap-san-marcos-apron.webp"],
+    [viewer + "50", "/images/tap-san-marcos-caf.webp"],
+  ]);
 });
 
 test("project status distinguishes launched work from review and speculative work", async () => {
