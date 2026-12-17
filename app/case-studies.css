@@ -116,7 +116,7 @@
 .case-strategy .case-decision h2 { font-size: clamp(2rem, 3.25vw, 4rem); margin: 12px 0; }
 .case-strategy .case-decision > div > p { margin-bottom: 0; }
 .case-decision .text-link { gap: 12px; }
-.studio-feature {
+.studio-feature, .airport-model {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
   align-items: center;
@@ -125,18 +125,18 @@
   background: var(--ink);
   color: var(--paper);
 }
-.studio-listen h2 {
+.studio-listen h2, .airport-model h2 {
   font: 400 clamp(2.25rem, 4.1vw, 5.5rem)/1.02 var(--font-body);
   text-wrap: balance;
   letter-spacing: -0.035em;
   margin: 0 0 20px;
 }
-.studio-listen p { font-size: var(--text-body); margin: 0 0 12px; max-width: 42ch; }
-.studio-feature .text-link { gap: 14px; }
+.studio-listen p, .airport-model p { font-size: var(--text-body); margin: 0 0 12px; max-width: 42ch; }
+:is(.studio-feature, .airport-model) .text-link { gap: 14px; }
 .studio-feature .case-artifacts-lead { padding: 0; min-width: 0; }
-.studio-feature .artifact figcaption { border-color: #495158; }
-.studio-feature .artifact figcaption > span { color: var(--paper); }
-.studio-feature a:hover { color: var(--white); }
+:is(.studio-feature, .airport-model) .artifact figcaption { border-color: #495158; }
+:is(.studio-feature, .airport-model) .artifact figcaption > span { color: var(--paper); }
+:is(.studio-feature, .airport-model) a:hover { color: var(--white); }
 @media (width > 760px) {
   .studio-feature .case-capture-links { justify-content: flex-end; }
 }
@@ -309,7 +309,7 @@ html:has(.campaign-print:target) { scroll-padding-top: 96px; }
   .case-strategy { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .case-strategy > div { max-width: var(--measure-reading); }
   .case-theme-studio .case-hero h1 { font-size: 5.5vw; }
-  .studio-feature { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .studio-feature, .airport-model { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 
 @media (max-width: 760px) {
@@ -344,7 +344,7 @@ html:has(.campaign-print:target) { scroll-padding-top: 96px; }
   .campaign-letter { grid-template-columns: 1fr; gap: 24px; }
 }
 
-html:has(.film-comparison:target) { scroll-padding-top: 0; }
+html:has(.airport-model:target, .film-comparison:target) { scroll-padding-top: 0; }
 .film-comparison { scroll-margin-top: calc(32px - var(--case-space)); }
 .film-comparison .case-section-heading { margin-bottom: 0; }
 .film-direction-copy { font-size: var(--text-body); line-height: 1.65; max-width: var(--measure-reading); margin: 24px 0 0; }

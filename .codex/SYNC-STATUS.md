@@ -1,5 +1,45 @@
 # Shared Codex and Claude handoff
 
+## December 17, 2026 · San Marcos in 3D · Release preparation
+
+- `prestonwimberly-rgb/Preston-Wimberly-Portfolio-Oxblood` for
+  `work.prestonwimberly.com`. Mac branch `codex/san-marcos-airport-model`
+  started from `main` at `d431172fc08002a269864b32444aa3c576efc168` (PR #80).
+  Preserved existing AGENTS, Impeccable and local skills changes. No overrides.
+  After local review, Preston requested “push and merge to main” for the
+  feature and still. The GitHub account has admin access. Fetched main and
+  Netlify production matched the starting commit. The optional local
+  environment file is absent and the tracked canonical origin applies.
+  The older Fontshare worktree is preserved.
+- Preston requested a feature about his airport model. Selected Work and
+  the TAP header link to [San Marcos in 3D](http://127.0.0.1:4172/work/texas-aviation-partners/#airport-model).
+  The still matches the public TAP homepage by SHA-256. The still and text
+  open TAP’s interactive viewer. Source notes and credits are in the launch
+  checklist. Dated the earlier headline capture December 14. No change to TAP.
+- Files changed in this task are `app/page.tsx`, `app/case-studies.css`,
+  `components/project-case.tsx`, `data/projects.ts`, `config/images.json`,
+  `public/images/tap-san-marcos-model.webp`, `tests/rendered-html.test.mjs`,
+  `docs/launch-checklist.md` and `.codex/SYNC-STATUS.md`.
+- Locked install and `npm run quality` passed, including lint, 9 canonical
+  routes, 3 film cues, all 34 tests and zero audit findings. The additional
+  full TypeScript check failed on obsolete props in two ignored snapshots,
+  `outputs/motion-02/{guitar-campaign,project-case}.tsx`. All 20 active source
+  files passed with only those copies excluded. No config change. Code,
+  TypeScript and React reviews reported no defects in scope.
+- Chrome at 1440, 390 and 320px checked all exported pages and the 404.
+  Checked 209 local links, both redirect targets, skip links, keyboard focus,
+  reduced motion, touch targets, image loading, overflow and application
+  scripts. Both entry points and both links into TAP’s viewer worked. The
+  preview matches the exported case. Evidence is in `outputs/san-marcos-model/`.
+  Netlify headers and redirects were checked in configuration only. No
+  physical device or production portfolio test. Local scores out of five
+  are authenticity 5, hierarchy 4, material character 4, evidence 5, restraint 5,
+  usability 4, performance 4 and accessibility 4. The jump now aligns the
+  model with the top of the phone screen.
+- Next steps are to merge the reviewed feature, sync main, rebuild the
+  local preview and verify the production deployment. Record the final
+  commit and deployment in the release pull request.
+
 ## December 16, 2026 · Portfolio release checks
 
 Preston approved the two local edits recorded below for release to main.

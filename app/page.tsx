@@ -164,6 +164,11 @@ export default function Home() {
                     <Link className="text-link" href={`/work/${project.slug}/`} aria-label={`Case study for ${project.title}`}>
                       Case study <span aria-hidden="true">→</span>
                     </Link>
+                    {project.airportModel ? (
+                      <Link className="text-link" href={`/work/${project.slug}/#airport-model`}>
+                        {project.airportModel.title} <span aria-hidden="true">→</span>
+                      </Link>
+                    ) : null}
                     {projectLink ? (
                       <Link className="text-link" href={`/work/${project.slug}/#${projectLink.anchor}`}>
                         {projectLink.label} <span aria-hidden="true">→</span>

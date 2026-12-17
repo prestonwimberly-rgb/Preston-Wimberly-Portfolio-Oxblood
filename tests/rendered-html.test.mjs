@@ -70,6 +70,7 @@ test("homepage leads with selected work and gives hiring readers direct paths", 
   assert.doesNotMatch(rows[1], /waitlist|Heirloom/i);
   assert.match(rows[2], /I was there\. I still checked the dates\./);
   assert.match(rows[2], /couldn’t date the photograph.*Willie Nelson/);
+  assert.match(rows[0], /href="\/work\/texas-aviation-partners\/#airport-model"/);
   assert.match(rows[0], /href="\/work\/texas-aviation-partners\/#film-direction"/);
   assert.match(rows[1], /href="\/work\/wimberly-guitars\/#print-concept"/);
   for (const [index, title] of ["Texas Aviation Partners", "Wimberly Custom Guitars", "The Wild Feathers"].entries()) {
@@ -198,6 +199,16 @@ function checkRecordingLinks(html, track, desktop, mobile) {
   assert.match(lead, /class="case-capture-links"[\s\S]*?Enlarge desktop image[\s\S]*?Enlarge phone image/);
 }
 
+test("the San Marcos model links the portfolio still to TAP’s interactive airfield", async () => {
+  const tap = await (await render("/work/texas-aviation-partners")).text();
+  assert.match(tap, /href="#airport-model"/);
+  const model = tap.match(/<section\b[^>]*id="airport-model"[^>]*>[\s\S]*?<\/section>/)[0];
+  assert.match(model, /3D model by Preston Wimberly/);
+  assert.match(model, /href="https:\/\/texasaviationpartners\.com\/experience\/#khyi-3d"[^>]*>[\s\S]*?Explore the airfield/);
+  assert.match(model, /<figure\b[^>]*>\s*<a\b[^>]*href="https:\/\/texasaviationpartners\.com\/experience\/#khyi-3d"/);
+  assert.match(model, /src="\/images\/tap-san-marcos-model\.webp"/);
+});
+
 test("project status distinguishes launched work from review and speculative work", async () => {
   const tap = await (await render("/work/texas-aviation-partners")).text();
   assert.match(tap, /<span>Website redesign<\/span><strong>Live<\/strong>/);
@@ -208,7 +219,7 @@ test("project status distinguishes launched work from review and speculative wor
   assert.match(tap, /tap-site-live-2026-09/);
   assert.match(tap, /Public website capture · August 2026/);
   assert.match(tap, /Live website capture · September 2026/);
-  assert.match(tap, /Live website capture · December 2026/);
+  assert.match(tap, /Website capture · December 14, 2026/);
   const film = tap.match(/<section\b[^>]*id="film-direction"[^>]*>[\s\S]*?<\/section>/)[0];
   assert.match(film, /<fieldset\b[^>]*aria-label="Compare the film titles"/);
   const views = [...film.matchAll(/<input\b[^>]*>/g)].map(([input]) => {
@@ -231,6 +242,7 @@ test("project status distinguishes launched work from review and speculative wor
     'class="case-brief"',
     'id="case-decision-title"',
     'href="https://texasaviationpartners.com/capabilities/"',
+    'id="airport-model"',
     'id="film-direction"',
     "producer Jeff Goldblatt",
     'id="field-title"',

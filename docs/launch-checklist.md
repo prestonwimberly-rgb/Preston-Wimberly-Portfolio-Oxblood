@@ -39,6 +39,14 @@ steps remain separate approvals.
 
 ### Texas Aviation Partners
 
+- December 17, 2026. Preston identified the San Marcos 3D model as his work
+  and requested a portfolio feature. The [central apron still](../public/images/tap-san-marcos-model.webp)
+  matches the [TAP homepage](https://texasaviationpartners.com/#san-marcos-title).
+  The [interactive model](https://texasaviationpartners.com/experience/#khyi-3d)
+  documents 63 city building footprints, five aerial traces, TxGIO imagery
+  from 2021 and USGS terrain from 2017. Keep the illustrative label. The
+  December 14 homepage capture predates the current headline. Preston
+  approved the feature and still for release on December 17.
 - On December 1, 2026, Preston approved publishing the two 0:12 frames of
   the 170-acre title card in the TAP case and its Sites mirror. The November 2
   frame is labeled “Original cut” and the November 30 frame “Revised cut.”
